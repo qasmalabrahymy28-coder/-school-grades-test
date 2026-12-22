@@ -329,7 +329,7 @@
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
-    <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
+    <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (تثبيت ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
 
     <div id="pwaSplash" aria-hidden="true">
         <img src="./icon-192.png" width="132" height="132" alt="">
@@ -754,6 +754,7 @@
                 </div>
             </div>
 
+            <p id="reportOrderNotice" class="hidden no-print rounded-lg bg-amber-50 text-amber-900 px-3 py-2 text-sm" role="status"></p>
             <div id="reportsContainer" class="space-y-4"></div>
         </section>
     </div>
@@ -1189,7 +1190,7 @@
             <div class="flex flex-wrap items-center gap-2">
                 <button type="button" id="saveSchoolSubjectOrder" onclick="saveSchoolSubjectOrder()" class="bg-emerald-700 text-white px-3 py-2 rounded-lg font-bold disabled:opacity-40">حفظ ترتيب المواد</button>
                 <button type="button" id="resetSchoolSubjectOrder" onclick="resetSchoolSubjectOrder()" class="bg-white border border-slate-300 px-3 py-2 rounded-lg font-bold disabled:opacity-40">إلغاء تعديل الترتيب</button>
-                <span id="schoolOrderStatus" class="text-sm font-semibold text-slate-600" role="status" aria-live="polite"></span>
+                <span id="schoolOrderStatus" class="text-sm font-semibold text-slate-600 w-full" role="status" aria-live="polite"></span>
             </div>
             <label class="block text-sm">اسم المادة الجديدة <input id="newSubjectLabel" maxlength="64" placeholder="مثال: الفيزياء" class="w-full border rounded-lg p-2"></label>
             <button type="button" onclick="appendSchoolSubject()" class="bg-indigo-700 text-white px-3 py-2 rounded-lg font-bold">إضافة المادة</button>
@@ -1242,6 +1243,7 @@
         let schoolConfig = null, schoolCatalogLoaded = false, schoolMgmtBusy = false;
         let subjectOrderDraft = [];
         let subjectBaseKeys = [];
+        let schoolOrderConfirmed=false, orderReadVersion=0, orderMessage='';
 
         const ACCESS_COLLECTION = "school_subject_access_v1";
         const ROLES_COLLECTION = "school_teacher_roles_v1";
@@ -1315,7 +1317,8 @@
         }
         function normalizeSubjectOrder(order,map) {
             const keys=Object.keys(map);
-            if(order===undefined) return keys;
+            // Firestore maps are not display-order lists. Use a deterministic fallback until an order is saved.
+            if(order===undefined) return [...keys].sort();
             if(!Array.isArray(order)||order.length!==keys.length||
                 new Set(order).size!==keys.length||order.some(key=>typeof key!=='string'||!Object.prototype.hasOwnProperty.call(map,key)))
                 throw new Error('ترتيب المواد المحفوظ غير صالح. راجع إدارة النظام.');
@@ -1339,8 +1342,9 @@
             for(const [value,label] of items) {const opt=document.createElement('option');opt.value=value;opt.textContent=label;el.appendChild(opt);}
             if(items.some(x=>x[0]===old))el.value=old;
         }
-        function installSchoolCatalog(cfg) {
+        function installSchoolCatalog(cfg,confirmed=false) {
             schoolConfig=cfg;
+            schoolOrderConfirmed=confirmed;
             classKeys.splice(0,classKeys.length,...Object.keys(cfg.classes));classesList.splice(0,classesList.length,...Object.values(cfg.classes));
             // ترتيب العرض مستقل عن المعرّفات وترتيب قراءة السجلات الأصلي.
             subjectBaseKeys=Object.keys(cfg.subjects);
@@ -1368,7 +1372,8 @@
             if(!validSchoolId(schoolId))throw new Error('رمز المدرسة غير صحيح. أدخل الرمز الذي أعطتك إياه الإدارة.');
             const snap=await getDocFromServer(schoolRegistryRef(schoolId));
             if(!snap.exists()&&!legacySchool)throw new Error('رمز المدرسة غير موجود.');
-            installSchoolCatalog(normalizeCatalog(snap.exists()?snap.data():legacyCatalog(),schoolId));
+            const raw=snap.exists()?snap.data():legacyCatalog();
+            installSchoolCatalog(normalizeCatalog(raw,schoolId),snap.exists()&&Array.isArray(raw.subjectOrder));
         }
         function linkForSchool(id) {
             if(!validSchoolId(id))throw new Error('رمز مدرسة غير صالح.');
@@ -1420,13 +1425,71 @@
         }
         const sameSubjectOrder=(a,b)=>a.length===b.length&&a.every((key,i)=>key===b[i]);
         const subjectOrderDirty=()=>!!schoolConfig&&!sameSubjectOrder(subjectOrderDraft,schoolConfig.subjectOrder);
+        const equalCatalogMap=(a,b)=>Object.keys(a).length===Object.keys(b).length&&
+            Object.keys(a).every(key=>Object.prototype.hasOwnProperty.call(b,key)&&a[key]===b[key]);
+        const orderedReportSubjects=(sources=null)=>{
+            // Every report uses the confirmed school catalog directly, never a grade document/map order.
+            const order=schoolConfig.subjectOrder;
+            return order.filter(key=>!sources||Object.prototype.hasOwnProperty.call(sources,key))
+                .map(key=>schoolConfig.subjects[key]);
+        };
+        function applyConfirmedSubjectOrder(order) {
+            const next=normalizeSubjectOrder(order,schoolConfig.subjects);
+            const changed=!sameSubjectOrder(next,schoolConfig.subjectOrder);
+            schoolConfig.subjectOrder=next;
+            schoolOrderConfirmed=true;
+            subjectOrderDraft=[...next];
+            subjectKeys.splice(0,subjectKeys.length,...next);
+            subjects.splice(0,subjects.length,...next.map(key=>schoolConfig.subjects[key]));
+            if(changed){
+                // Refresh display selectors without reinitializing any grade/student state.
+                setOptions(schoolUI('subjectSelect'),subjects.map(sub=>[sub,sub]));
+                setOptions(schoolUI('loginSubject'),next.map(key=>[key,schoolConfig.subjects[key]]));
+                setOptions(schoolUI('manageSubjectKey'),[...next.map(key=>[key,schoolConfig.subjects[key]]),[PRINCIPAL_KEY,'مدير المدرسة (اطلاع فقط)']]);
+                if((canViewReports()&&!schoolUI('tab-report').classList.contains('hidden'))||(isStudent()&&studentAccessMeta))generateStudentReport();
+            }
+        }
+        function reportOrderNotice(message){
+            const el=schoolUI('reportOrderNotice');
+            el.textContent=message;
+            el.classList.toggle('hidden',!message);
+        }
+        async function refreshSchoolSubjectOrder(allowDialog=false){
+            if(!schoolConfig||schoolMgmtBusy||(!allowDialog&&schoolUI('schoolManagement').open))return false;
+            const version=++orderReadVersion;
+            try{
+                const snap=await getDocFromServer(schoolRegistryRef(schoolId));
+                if(version!==orderReadVersion||schoolMgmtBusy||(!allowDialog&&schoolUI('schoolManagement').open))return false;
+                if(!snap.exists()){
+                    if(!legacySchool||schoolOrderConfirmed)throw new Error('تعذر العثور على ترتيب المدرسة المحفوظ. حدّث الصفحة.');
+                    reportOrderNotice('ترتيب افتراضي: احفظ ترتيب المواد من إدارة المدرسة لتثبيته.');
+                    return true;
+                }
+                const raw=snap.data(),cfg=normalizeCatalog(raw,schoolId);
+                if(!equalCatalogMap(cfg.subjects,schoolConfig.subjects)||!equalCatalogMap(cfg.classes,schoolConfig.classes)){
+                    reportOrderNotice('تغيّرت مواد المدرسة أو صفوفها من جهاز آخر. حدّث الصفحة لإظهار الإعدادات الجديدة.');
+                    return false;
+                }
+                if(!Array.isArray(raw.subjectOrder)){
+                    if(schoolOrderConfirmed)throw new Error('تعذر التحقق من الترتيب المحفوظ؛ تم الاحتفاظ بآخر ترتيب مؤكد.');
+                    reportOrderNotice('ترتيب افتراضي: احفظ ترتيب المواد من إدارة المدرسة لتثبيته.');
+                    return true;
+                }
+                applyConfirmedSubjectOrder(cfg.subjectOrder);
+                reportOrderNotice('');
+                return true;
+            }catch(e){
+                if(version===orderReadVersion)reportOrderNotice('تعذر التحقق من ترتيب المواد بالسحابة. يُعرض آخر ترتيب معروف.');
+                return false;
+            }
+        }
         function updateSubjectOrderControls() {
             const list=schoolUI('schoolSubjectList');
             list.querySelectorAll('button[data-order-edge]').forEach(btn=>btn.disabled=schoolMgmtBusy||btn.dataset.orderEdge==='true');
             const dirty=subjectOrderDirty();
-            schoolUI('saveSchoolSubjectOrder').disabled=schoolMgmtBusy||!dirty;
+            schoolUI('saveSchoolSubjectOrder').disabled=schoolMgmtBusy||(!dirty&&schoolOrderConfirmed);
             schoolUI('resetSchoolSubjectOrder').disabled=schoolMgmtBusy||!dirty;
-            schoolUI('schoolOrderStatus').textContent=dirty?'تغييرات غير محفوظة':'الترتيب الحالي';
+            schoolUI('schoolOrderStatus').textContent=orderMessage||(dirty?'تغييرات غير محفوظة':schoolOrderConfirmed?'✓ الترتيب مثبت في السحابة':'الترتيب افتراضي — اضغط حفظ لتثبيته.');
         }
         function renderSubjectOrder(focusKey,focusDirection) {
             const list=schoolUI('schoolSubjectList');
@@ -1457,6 +1520,7 @@
                         const at=subjectOrderDraft.indexOf(key),to=at+direction;
                         if(at<0||to<0||to>=subjectOrderDraft.length)return;
                         [subjectOrderDraft[at],subjectOrderDraft[to]]=[subjectOrderDraft[to],subjectOrderDraft[at]];
+                        orderMessage='';
                         renderSubjectOrder(key,direction);
                     });
                     if(focusKey===key&&focusDirection===direction&&!btn.disabled)nextFocus=btn;
@@ -1470,6 +1534,7 @@
         }
         window.resetSchoolSubjectOrder=function(){
             if(!isAdmin()||schoolMgmtBusy)return;
+            orderMessage='';
             subjectOrderDraft=[...schoolConfig.subjectOrder];
             renderSubjectOrder();
         };
@@ -1481,31 +1546,57 @@
             return true;
         }
         window.saveSchoolSubjectOrder=async function(){
-            if(!isAdmin()||accessBusy||!subjectOrderDirty())return;
+            if(!isAdmin()||accessBusy||(!subjectOrderDirty()&&schoolOrderConfirmed))return;
             const base=[...schoolConfig.subjectOrder],desired=[...subjectOrderDraft];
+            const expectedSubjects={...schoolConfig.subjects};
+            const hadConfirmed=schoolOrderConfirmed,uid=sessionUser.uid;
+            ++orderReadVersion; // invalidate reads started before this save
+            orderMessage='جاري حفظ ترتيب المواد في السحابة…';
             setSchoolBusy(true);
             try{
-                await requireSyncedSchool();
+                // Only catalog metadata changes; do not require/alter pending grade writes or reload the page.
+                if(!navigator.onLine)throw new Error('لا يوجد اتصال بالإنترنت. لم يحفظ الترتيب.');
                 if(legacySchool&&isOwner())await ensureLegacyRegistry();
+                const ref=schoolRegistryRef(schoolId);
                 await runTransaction(db,async tx=>{
-                    const ref=schoolRegistryRef(schoolId),snap=await tx.get(ref);
+                    const snap=await tx.get(ref);
+                    if(!isAdmin()||sessionUser.uid!==uid)throw new Error('تغيرت جلسة الدخول.');
                     if(!snap.exists())throw new Error('لم يفعّل مالك النظام إعدادات المدرسة.');
-                    const cfg=normalizeCatalog(snap.data(),schoolId);
-                    if(!sameSubjectOrder(cfg.subjectOrder,base))
-                        throw new Error('تغير ترتيب المواد أو أضيفت مادة من جهاز آخر. حدّث الصفحة ثم أعد ترتيبها.');
+                    const raw=snap.data(),cfg=normalizeCatalog(raw,schoolId);
+                    if(!equalCatalogMap(cfg.subjects,expectedSubjects))
+                        throw new Error('أضيفت أو تغيّرت مواد من جهاز آخر. حدّث الصفحة ثم رتّبها.');
+                    // For an old map without an order, compare membership rather than the unordered map.
+                    // Permit idempotent retry if a previous attempt saved but could not read back the result.
+                    const explicit=Array.isArray(raw.subjectOrder);
+                    if((explicit&&!sameSubjectOrder(cfg.subjectOrder,base)&&!sameSubjectOrder(cfg.subjectOrder,desired))||(!explicit&&hadConfirmed))
+                        throw new Error('تغيّر ترتيب المواد من جهاز آخر. حدّث الصفحة ثم أعد ترتيبها.');
                     normalizeSubjectOrder(desired,cfg.subjects);
-                    tx.update(ref,{subjectOrder:desired});
+                    if(!explicit||!sameSubjectOrder(cfg.subjectOrder,desired))tx.update(ref,{subjectOrder:desired});
                 });
-                schoolConfig.subjectOrder=[...desired];
-                schoolStatus('تم حفظ ترتيب المواد دون تغيير الدرجات. سيعاد تحميل المدرسة.');
-                location.reload();
-            }catch(e){schoolStatus(e.message||'تعذر حفظ الترتيب. تحقق من الاتصال والصلاحيات.');}
-            finally{setSchoolBusy(false);}
+                const confirmed=await getDocFromServer(ref);
+                if(!isAdmin()||sessionUser.uid!==uid)throw new Error('تغيرت جلسة الدخول.');
+                if(!confirmed.exists()||!Array.isArray(confirmed.data().subjectOrder)||
+                    !sameSubjectOrder(normalizeCatalog(confirmed.data(),schoolId).subjectOrder,desired)||
+                    !equalCatalogMap(confirmed.data().subjects,expectedSubjects))
+                    throw new Error('تعذر تأكيد الترتيب من الخادم. حدّث الصفحة وتحقق ثم أعد الحفظ.');
+                applyConfirmedSubjectOrder(desired);
+                orderMessage='✓ تم تثبيت ترتيب المواد في السحابة والنتيجة الشاملة.';
+                reportOrderNotice('');
+                renderSubjectOrder();
+                schoolStatus('');
+            }catch(e){
+                console.warn('Subject order save:',e);
+                orderMessage=e?.code==='permission-denied'?'لم يُحفظ الترتيب: رفضت Firebase الصلاحيات. تحقق من نشر قواعد ترتيب المواد في المشروع التجريبي.':(e.message||'تعذر تأكيد حفظ الترتيب. أعد المحاولة.');
+            }finally{setSchoolBusy(false);}
         };
         window.openSchoolManagement=async function() {
             if(!isAdmin()||accessBusy)return;
             schoolUI('schoolMgmtIdentity').textContent=schoolConfig.name+' — رمز المدرسة: '+schoolId;
             schoolUI('schoolClassList').textContent=classesList.join('\n');
+            // Refresh the order before opening the editor, not while the user is moving rows.
+            await refreshSchoolSubjectOrder();
+            if(!isAdmin()||accessBusy)return;
+            orderMessage='';
             subjectOrderDraft=[...schoolConfig.subjectOrder];
             renderSubjectOrder();
             schoolUI('newClassLabel').value='';schoolUI('newSubjectLabel').value='';
@@ -4294,6 +4385,8 @@
                 document.getElementById('btn-report').className = "bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-medium transition";
                 document.getElementById('btn-entry').className = "bg-indigo-800 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-medium transition opacity-70";
                 
+                await refreshSchoolSubjectOrder();
+                if(!canViewReports()||document.getElementById('tab-report').classList.contains('hidden'))return;
                 updateReportStudentsList();
                 await fetchAllSubjectsDataBackground();
                 updateReportStudentsList();
@@ -4510,6 +4603,7 @@
 
         window.refreshCloudNow = async function() {
             if (isStudent()) { await refreshStudentPortal(); return; }
+            if(currentView().report)await refreshSchoolSubjectOrder();
             if (isViewer()) {
                 if (!await refreshViewFromCloud(currentView(), true)) alert("تعذر تحديث النتائج. تحقق من الاتصال والصلاحية.");
                 return;
@@ -5160,7 +5254,7 @@
                 let gradedSubjectsCount = 0;
                 let hasIncompleteData = false;
 
-                let studentSubjectsEvaluation = (studentOnly ? subjects.filter(s=>Object.prototype.hasOwnProperty.call(studentAccessMeta.sources||{},keyForSubject(s))) : subjects).map(sub => {
+                let studentSubjectsEvaluation = orderedReportSubjects(studentOnly ? (studentAccessMeta.sources||{}) : null).map(sub => {
                     const rawRow = (gradesForClass(selectedClass)[sub] && gradesForClass(selectedClass)[sub][student]) ? gradesForClass(selectedClass)[sub][student] : ['', '', '', '', '', '', '', ''];
                     const metrics = computeStudentSubjectMetrics(rawRow, { stripLegacyZero: false });
                     const g = metrics.sanitized;
@@ -5743,6 +5837,7 @@
         window.addEventListener('focus', async () => {
             if (isStudent()) return;
             if (navigator.onLine && activeYear) {
+                if(currentView().report)await refreshSchoolSubjectOrder();
                 await flushPending();
                 void refreshViewFromCloud(currentView());
             }
@@ -6237,6 +6332,7 @@
             clearStudentReport();
             studentUI('studentPortalStatus').textContent = 'جاري التحقق من أحدث درجات الطالب من السحابة…';
             try {
+                await refreshSchoolSubjectOrder();
                 const access = await getDocFromServer(studentAccessRef(id));
                 if (!access.exists() || access.data().uid !== uid || access.data().enabled !== true) throw new Error('unauthorized');
                 const a = access.data();
