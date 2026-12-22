@@ -329,7 +329,7 @@
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
-    <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
+    <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
 
     <div id="pwaSplash" aria-hidden="true">
         <img src="./icon-192.png" width="132" height="132" alt="">
@@ -419,7 +419,7 @@
 
                 <span id="accessRoleLabel" class="text-xs font-bold bg-indigo-700 px-3 py-1 rounded-full"></span>
                 <span id="activeSchoolBadge" class="text-xs font-bold bg-indigo-950 px-3 py-1 rounded-full"></span>
-                <button type="button" data-admin-only onclick="openSchoolManagement()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold">إدارة المدارس والصفوف</button>
+                <button type="button" data-admin-only onclick="openSchoolManagement()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold">إدارة المدارس والصفوف والمواد</button>
                 <button data-admin-only onclick="openSubjectAccessPanel()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-3 py-2 rounded-xl text-xs font-bold">🔐 رموز المواد والمدير</button>
                 <button data-admin-only onclick="openStudentAccessPanel()" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-xl text-xs font-bold">🔐 رموز الطلاب</button>
                 <button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button>
@@ -1139,7 +1139,7 @@
 
     <dialog id="schoolManagement" class="rounded-2xl bg-white p-5 max-w-2xl w-[95vw] shadow-xl text-slate-900" dir="rtl" style="margin:auto;max-height:88vh;overflow:auto">
         <div class="flex justify-between items-center gap-3 mb-3">
-            <h2 class="text-lg font-black text-indigo-900">إدارة المدارس والصفوف</h2>
+            <h2 class="text-lg font-black text-indigo-900">إدارة المدارس والصفوف والمواد</h2>
             <button type="button" onclick="closeSchoolManagement()" class="rounded-lg bg-slate-200 px-3 py-2 font-bold">إغلاق</button>
         </div>
         <p id="schoolMgmtIdentity" class="font-bold text-indigo-800 mb-3"></p>
@@ -1184,7 +1184,13 @@
         </section>
         <section class="rounded-xl bg-slate-50 p-3 space-y-3">
             <h3 class="font-bold">مواد المدرسة</h3>
-            <p id="schoolSubjectList" class="text-sm whitespace-pre-line"></p>
+            <p class="text-xs text-slate-600">غيّر تسلسل المواد باستخدام الأسهم، ثم احفظ الترتيب. سيظهر هذا الترتيب في السجلات والنتائج والتقارير لجميع مستخدمي هذه المدرسة بعد تحديث الصفحة.</p>
+            <ol id="schoolSubjectList" class="space-y-1.5 list-none" aria-label="ترتيب المواد الدراسية"></ol>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="saveSchoolSubjectOrder" onclick="saveSchoolSubjectOrder()" class="bg-emerald-700 text-white px-3 py-2 rounded-lg font-bold disabled:opacity-40">حفظ ترتيب المواد</button>
+                <button type="button" id="resetSchoolSubjectOrder" onclick="resetSchoolSubjectOrder()" class="bg-white border border-slate-300 px-3 py-2 rounded-lg font-bold disabled:opacity-40">إلغاء تعديل الترتيب</button>
+                <span id="schoolOrderStatus" class="text-sm font-semibold text-slate-600" role="status" aria-live="polite"></span>
+            </div>
             <label class="block text-sm">اسم المادة الجديدة <input id="newSubjectLabel" maxlength="64" placeholder="مثال: الفيزياء" class="w-full border rounded-lg p-2"></label>
             <button type="button" onclick="appendSchoolSubject()" class="bg-indigo-700 text-white px-3 py-2 rounded-lg font-bold">إضافة المادة</button>
             <p class="text-xs text-slate-600">تُضاف المادة لكل صفوف هذه المدرسة. بعد إضافة مادة، حدّث نتائج الطلاب ذوي رموز الدخول من لوحة رموز الطلاب.</p>
@@ -1234,6 +1240,8 @@
         // School ID is included in new synthetic student credentials; old school remains compatible.
         const schoolHashPrefix = legacySchool ? '' : schoolId + ':';
         let schoolConfig = null, schoolCatalogLoaded = false, schoolMgmtBusy = false;
+        let subjectOrderDraft = [];
+        let subjectBaseKeys = [];
 
         const ACCESS_COLLECTION = "school_subject_access_v1";
         const ROLES_COLLECTION = "school_teacher_roles_v1";
@@ -1283,7 +1291,7 @@
         const oldClassNames = Object.fromEntries(classKeys.map((k,i)=>[k,classesList[i]]));
         const oldSubjectNames = Object.fromEntries(subjectKeys.map((k,i)=>[k,subjects[i]]));
         const legacyCatalog = () => ({name:'المدرسة التجريبية الأولى',stage:'primary',enabled:true,
-            classes:{...oldClassNames},subjects:{...oldSubjectNames}});
+            classes:{...oldClassNames},subjects:{...oldSubjectNames},subjectOrder:Object.keys(oldSubjectNames)});
         const isLegacyPair = (c,s) => legacySchool && Object.prototype.hasOwnProperty.call(oldClassNames,c) && Object.prototype.hasOwnProperty.call(oldSubjectNames,s);
         function safeSchoolLabel(input,max=64) {
             const val=String(input??'').trim().replace(/\s+/g,' ');
@@ -1305,10 +1313,19 @@
             }
             return Object.fromEntries(rows);
         }
+        function normalizeSubjectOrder(order,map) {
+            const keys=Object.keys(map);
+            if(order===undefined) return keys;
+            if(!Array.isArray(order)||order.length!==keys.length||
+                new Set(order).size!==keys.length||order.some(key=>typeof key!=='string'||!Object.prototype.hasOwnProperty.call(map,key)))
+                throw new Error('ترتيب المواد المحفوظ غير صالح. راجع إدارة النظام.');
+            return [...order];
+        }
         function normalizeCatalog(raw,id) {
             if(!raw || raw.enabled!==true) throw new Error('هذه المدرسة غير موجودة أو غير مفعّلة.');
             const cfg={ name:safeSchoolLabel(raw.name,100), stage:raw.stage, enabled:true,
                 classes:validCatalogMap(raw.classes,100), subjects:validCatalogMap(raw.subjects,24) };
+            cfg.subjectOrder=normalizeSubjectOrder(raw.subjectOrder,cfg.subjects);
             if(!['primary','middle','secondary','mixed'].includes(cfg.stage))throw new Error('مرحلة مدرسية غير صالحة.');
             if(id===LEGACY_SCHOOL_ID) {
                 for(const [k,v] of Object.entries(oldClassNames)) if(cfg.classes[k]!==v)throw new Error('إعدادات الصفوف الأصلية غير مطابقة.');
@@ -1325,7 +1342,10 @@
         function installSchoolCatalog(cfg) {
             schoolConfig=cfg;
             classKeys.splice(0,classKeys.length,...Object.keys(cfg.classes));classesList.splice(0,classesList.length,...Object.values(cfg.classes));
-            subjectKeys.splice(0,subjectKeys.length,...Object.keys(cfg.subjects));subjects.splice(0,subjects.length,...Object.values(cfg.subjects));
+            // ترتيب العرض مستقل عن المعرّفات وترتيب قراءة السجلات الأصلي.
+            subjectBaseKeys=Object.keys(cfg.subjects);
+            subjectKeys.splice(0,subjectKeys.length,...cfg.subjectOrder);
+            subjects.splice(0,subjects.length,...subjectKeys.map(key=>cfg.subjects[key]));
             globalSchoolName=cfg.name;
             globalPrincipalName=legacySchool?initialState.globalPrincipalName:'';
             globalDirectorate=legacySchool?initialState.globalDirectorate:'';
@@ -1366,6 +1386,7 @@
         function setSchoolBusy(value) {
             schoolMgmtBusy=value;accessBusy=value;
             schoolUI('schoolManagement').querySelectorAll('button,input,select,textarea').forEach(e=>e.disabled=value);
+            updateSubjectOrderControls();
         }
         async function requireSyncedSchool() {
             if(!isAdmin())throw new Error('هذه العملية للمدير فقط.');
@@ -1397,11 +1418,96 @@
             const a=await getDocFromServer(schoolAdminRef(schoolId));
             schoolUI('schoolAdminState').textContent=a.exists()&&a.data().enabled===true?'مدير فرعي مفعّل لهذه المدرسة':'لم يُفعّل مدير فرعي لهذه المدرسة.';
         }
+        const sameSubjectOrder=(a,b)=>a.length===b.length&&a.every((key,i)=>key===b[i]);
+        const subjectOrderDirty=()=>!!schoolConfig&&!sameSubjectOrder(subjectOrderDraft,schoolConfig.subjectOrder);
+        function updateSubjectOrderControls() {
+            const list=schoolUI('schoolSubjectList');
+            list.querySelectorAll('button[data-order-edge]').forEach(btn=>btn.disabled=schoolMgmtBusy||btn.dataset.orderEdge==='true');
+            const dirty=subjectOrderDirty();
+            schoolUI('saveSchoolSubjectOrder').disabled=schoolMgmtBusy||!dirty;
+            schoolUI('resetSchoolSubjectOrder').disabled=schoolMgmtBusy||!dirty;
+            schoolUI('schoolOrderStatus').textContent=dirty?'تغييرات غير محفوظة':'الترتيب الحالي';
+        }
+        function renderSubjectOrder(focusKey,focusDirection) {
+            const list=schoolUI('schoolSubjectList');
+            list.replaceChildren();
+            let nextFocus=null;
+            subjectOrderDraft.forEach((key,i)=>{
+                const row=document.createElement('li');
+                row.className='flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5';
+                const number=document.createElement('span');
+                number.className='text-slate-500 text-sm min-w-6';
+                number.textContent=String(i+1);
+                const name=document.createElement('span');
+                name.className='flex-1 min-w-0 text-sm font-bold break-words';
+                name.textContent=schoolConfig.subjects[key];
+                row.append(number,name);
+                for(const direction of [-1,1]){
+                    const btn=document.createElement('button');
+                    const label=(direction===-1?'رفع ':'خفض ')+name.textContent;
+                    btn.type='button';
+                    btn.className='rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 font-bold text-indigo-900 disabled:opacity-30';
+                    btn.textContent=direction===-1?'↑':'↓';
+                    btn.setAttribute('aria-label',label);
+                    btn.title=label;
+                    btn.dataset.orderEdge=String(i+direction<0||i+direction>=subjectOrderDraft.length);
+                    btn.disabled=schoolMgmtBusy||btn.dataset.orderEdge==='true';
+                    btn.addEventListener('click',()=>{
+                        if(!isAdmin()||schoolMgmtBusy)return;
+                        const at=subjectOrderDraft.indexOf(key),to=at+direction;
+                        if(at<0||to<0||to>=subjectOrderDraft.length)return;
+                        [subjectOrderDraft[at],subjectOrderDraft[to]]=[subjectOrderDraft[to],subjectOrderDraft[at]];
+                        renderSubjectOrder(key,direction);
+                    });
+                    if(focusKey===key&&focusDirection===direction&&!btn.disabled)nextFocus=btn;
+                    if(focusKey===key&&focusDirection!==direction&&!btn.disabled&&!nextFocus)nextFocus=btn;
+                    row.appendChild(btn);
+                }
+                list.appendChild(row);
+            });
+            updateSubjectOrderControls();
+            if(nextFocus)nextFocus.focus({preventScroll:true});
+        }
+        window.resetSchoolSubjectOrder=function(){
+            if(!isAdmin()||schoolMgmtBusy)return;
+            subjectOrderDraft=[...schoolConfig.subjectOrder];
+            renderSubjectOrder();
+        };
+        function discardSubjectOrderIfNeeded(){
+            if(!subjectOrderDirty())return true;
+            if(!confirm('هناك تعديل غير محفوظ لترتيب المواد. هل تريد تجاهله؟'))return false;
+            subjectOrderDraft=[...schoolConfig.subjectOrder];
+            renderSubjectOrder();
+            return true;
+        }
+        window.saveSchoolSubjectOrder=async function(){
+            if(!isAdmin()||accessBusy||!subjectOrderDirty())return;
+            const base=[...schoolConfig.subjectOrder],desired=[...subjectOrderDraft];
+            setSchoolBusy(true);
+            try{
+                await requireSyncedSchool();
+                if(legacySchool&&isOwner())await ensureLegacyRegistry();
+                await runTransaction(db,async tx=>{
+                    const ref=schoolRegistryRef(schoolId),snap=await tx.get(ref);
+                    if(!snap.exists())throw new Error('لم يفعّل مالك النظام إعدادات المدرسة.');
+                    const cfg=normalizeCatalog(snap.data(),schoolId);
+                    if(!sameSubjectOrder(cfg.subjectOrder,base))
+                        throw new Error('تغير ترتيب المواد أو أضيفت مادة من جهاز آخر. حدّث الصفحة ثم أعد ترتيبها.');
+                    normalizeSubjectOrder(desired,cfg.subjects);
+                    tx.update(ref,{subjectOrder:desired});
+                });
+                schoolConfig.subjectOrder=[...desired];
+                schoolStatus('تم حفظ ترتيب المواد دون تغيير الدرجات. سيعاد تحميل المدرسة.');
+                location.reload();
+            }catch(e){schoolStatus(e.message||'تعذر حفظ الترتيب. تحقق من الاتصال والصلاحيات.');}
+            finally{setSchoolBusy(false);}
+        };
         window.openSchoolManagement=async function() {
             if(!isAdmin()||accessBusy)return;
             schoolUI('schoolMgmtIdentity').textContent=schoolConfig.name+' — رمز المدرسة: '+schoolId;
             schoolUI('schoolClassList').textContent=classesList.join('\n');
-            schoolUI('schoolSubjectList').textContent=subjects.join('، ');
+            subjectOrderDraft=[...schoolConfig.subjectOrder];
+            renderSubjectOrder();
             schoolUI('newClassLabel').value='';schoolUI('newSubjectLabel').value='';
             schoolUI('schoolAdminSecret').value='';schoolUI('schoolAdminSecret').type='password';
             schoolStatus('');
@@ -1412,11 +1518,12 @@
                 catch(e){schoolStatus('تعذر قراءة قائمة المدارس. تحقق من الاتصال وقواعد الحماية.');}
             }
         };
-        window.closeSchoolManagement=function(){if(!schoolMgmtBusy){schoolUI('schoolAdminSecret').value='';schoolUI('schoolManagement').close();}};
+        window.closeSchoolManagement=function(){if(!schoolMgmtBusy&&discardSubjectOrderIfNeeded()){schoolUI('schoolAdminSecret').value='';schoolUI('schoolManagement').close();}};
         window.switchToManagedSchool=async function() {
             if(!isOwner()||accessBusy)return;
             const id=schoolUI('schoolMgmtSelect').value;
             if(id===schoolId)return schoolStatus('هذه هي المدرسة المفتوحة حالياً.');
+            if(!discardSubjectOrderIfNeeded())return;
             setSchoolBusy(true);
             try{await requireSyncedSchool();location.assign(linkForSchool(id));}
             catch(e){schoolStatus(e.message);}finally{setSchoolBusy(false);}
@@ -1438,7 +1545,8 @@
                 const stage=schoolUI('newSchoolStage').value;
                 const names=schoolUI('newSchoolSubjects').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(x=>safeSchoolLabel(x));
                 if(!names.length||names.length>24||new Set(names).size!==names.length)throw new Error('أدخل من مادة واحدة إلى ٢٤ مادة دون تكرار.');
-                const cfg=normalizeCatalog({name,stage,enabled:true,classes:{['c'+secureHex(6)]:label},subjects:Object.fromEntries(names.map(n=>['s'+secureHex(6),n]))},id);
+                const subjectMap=Object.fromEntries(names.map(n=>['s'+secureHex(6),n]));
+                const cfg=normalizeCatalog({name,stage,enabled:true,classes:{['c'+secureHex(6)]:label},subjects:subjectMap,subjectOrder:Object.keys(subjectMap)},id);
                 if(!confirm('إنشاء مدرسة مستقلة: '+name+'؟'))return;
                 await runTransaction(db,async tx=>{
                     const ref=schoolRegistryRef(id);
@@ -1451,7 +1559,7 @@
             }catch(e){schoolStatus(e.message||'لم تُنشأ المدرسة. تحقق من الاتصال.');}finally{setSchoolBusy(false);}
         };
         async function appendCatalogItem(field,inputId,prefix,limit) {
-            if(!isAdmin()||accessBusy)return;
+            if(!isAdmin()||accessBusy||!discardSubjectOrderIfNeeded())return;
             setSchoolBusy(true);
             try {
                 const label=safeSchoolLabel(schoolUI(inputId).value);
@@ -1464,7 +1572,11 @@
                     const cfg=normalizeCatalog(snap.data(),schoolId),map=cfg[field];
                     if(Object.values(map).includes(label))throw new Error('هذا الاسم موجود بالفعل.');
                     if(Object.keys(map).length>=limit)throw new Error('بلغت الحد الأقصى.');
-                    tx.update(ref,{[field]:{...map,[prefix+secureHex(6)]:label}});
+                    const key=prefix+secureHex(6);
+                    if(Object.prototype.hasOwnProperty.call(map,key))throw new Error('تعذر إنشاء معرف جديد. أعد المحاولة.');
+                    const patch={[field]:{...map,[key]:label}};
+                    if(field==='subjects')patch.subjectOrder=[...cfg.subjectOrder,key];
+                    tx.update(ref,patch);
                 });
                 schoolStatus('تم الحفظ. سيعاد تحميل المدرسة دون تغيير الدرجات السابقة.');
                 location.reload();
@@ -4305,7 +4417,7 @@
             if (!force && editingInput()) return false;
             const token = ++fetchToken;
             const generation = writeGeneration;
-            const subs = view.report ? subjects : [view.sub];
+            const subs = view.report ? subjectBaseKeys.map(subjectForKey) : [view.sub];
             try {
                 const headerId = "global_headers_" + buildYearSafeKey(view.year);
                 const ids = [headerId, ...subs.map(sub => cloudDocId(view.year, view.cls, sub))];
@@ -5081,7 +5193,9 @@
                         if (b.finalGrade !== a.finalGrade) {
                             return b.finalGrade - a.finalGrade;
                         }
-                        return (a.annual || 0) - (b.annual || 0);
+                        // في حالة التعادل، لا يغيّر ترتيب العرض أولوية تطبيق القرار.
+                        return (a.annual || 0) - (b.annual || 0) ||
+                            subjectBaseKeys.indexOf(keyForSubject(a.sub))-subjectBaseKeys.indexOf(keyForSubject(b.sub));
                     });
 
                     failingItems.forEach(item => {
@@ -5376,7 +5490,7 @@
         }
         async function initializeLogin() {
             document.getElementById('schoolLoginCode').value=validSchoolId(schoolId)?schoolId:'';
-            document.getElementById('schoolManagement').addEventListener('cancel',e=>{if(schoolMgmtBusy)e.preventDefault();else schoolUI('schoolAdminSecret').value='';});
+            document.getElementById('schoolManagement').addEventListener('cancel',e=>{if(schoolMgmtBusy||!discardSubjectOrderIfNeeded())e.preventDefault();else schoolUI('schoolAdminSecret').value='';});
             try { await loadSchoolCatalog(); }
             catch(e){ document.getElementById('schoolLoginName').textContent='تعذر تحديد المدرسة';loginStatus(e.message||'تحقق من اتصالك وإعدادات المدرسة.');return; }
             fillSubjectSelect(document.getElementById('loginSubject'));
@@ -5520,7 +5634,7 @@
             // تهيئة سجل الشعبة المختارة فقط. لا تستبدل أي سجل أو درجة موجودة.
             for (const cls of [selectedClass]) {
                 const ref = schoolDoc("school_system_v12", cloudDocId(year, cls, sub));
-                const snapshots = await Promise.all(subjects.map(other => getDocFromServer(schoolDoc("school_system_v12", cloudDocId(year, cls, other)))));
+                const snapshots = await Promise.all(subjectBaseKeys.map(subjectForKey).map(other => getDocFromServer(schoolDoc("school_system_v12", cloudDocId(year, cls, other)))));
                 const existing = snapshots.filter(s => s.exists() && Array.isArray(s.data().students)).map(s => s.data());
                 const seed = existing.find(d => d.students.length) || existing[0];
                 const names = seed ? seed.students : (classStudentsMap[cls] || []);
@@ -5614,7 +5728,7 @@
 
         window.addEventListener('beforeunload', event => {
             try {
-                if (storageFailure || readPending().length) {
+                if (storageFailure || readPending().length || (schoolUI('schoolManagement').open && subjectOrderDirty())) {
                     event.preventDefault();
                     event.returnValue = '';
                 }
