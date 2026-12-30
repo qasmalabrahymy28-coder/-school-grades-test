@@ -82,23 +82,7 @@
                 if (typeof help.close === 'function') help.close(); else help.removeAttribute('open');
             });
             updateInstallControls();
-            // The original select remains the sole source of login mode, not a new auth mechanism.
-            const select = document.getElementById('loginMode');
-            const tiles = document.getElementById('pwaRoleTiles');
-            const original = document.getElementById('pwaOriginalRole');
-            if (select && tiles && original && typeof window.updateLoginFields === 'function') {
-                const syncTiles = () => tiles.querySelectorAll('[data-pwa-role]').forEach(button =>
-                    button.setAttribute('aria-pressed', String(button.dataset.pwaRole === select.value)));
-                tiles.querySelectorAll('[data-pwa-role]').forEach(button => button.addEventListener('click', () => {
-                    select.value = button.dataset.pwaRole;
-                    select.dispatchEvent(new Event('change', {bubbles:true}));
-                    syncTiles();
-                }));
-                select.addEventListener('change', syncTiles);
-                syncTiles();
-                original.hidden = true;
-                tiles.hidden = false;
-            }
+
         };
         // Module scripts have executed by DOMContentLoaded; leave the native select if they fail to load.
         document.addEventListener('DOMContentLoaded', init, {once:true});
@@ -678,6 +662,66 @@ body{background:#f1f5f9;font-family:"Tajawal",system-ui,sans-serif;color:#172033
 button{transition:filter .12s}button:hover{filter:brightness(.96)}
 }
 @media print{#gradeContextMenu,.workspace-open{display:none!important}}
+</style><style>
+#accessGate{max-width:460px;margin:36px auto;padding:28px;background:#fff;border:1px solid #dfe5ee;border-radius:20px;box-shadow:0 12px 35px #0f172a12;color:#17233c;font-family:inherit}
+#accessGate[hidden],#accessGate [hidden]{display:none!important}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.auth-brand img{border-radius:14px;flex-shrink:0}.auth-brand h1{font-size:21px;font-weight:850;margin:0;color:#142952}.auth-brand p{font-size:13px;color:#526174;margin:5px 0 0}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #dce5f0;margin-bottom:20px}.auth-tabs button{font-weight:750;padding:12px 4px;color:#526174;border-bottom:3px solid transparent}.auth-tabs button[aria-pressed=true]{color:#1d4ed8;border-color:#1d4ed8}
+.auth-field{display:block;font-size:14px;font-weight:700;margin:14px 0;color:#233651}.auth-field input,.auth-field select{display:block;width:100%;margin-top:7px;min-height:44px;background:#f8fafc;border:1px solid #cad5e3;border-radius:9px;padding:10px 12px;font:inherit;font-weight:400}.auth-field input:focus,.auth-field select:focus{outline:2px solid #93c5fd;outline-offset:1px}
+.auth-google,.auth-primary,.auth-outline{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 10px;min-height:46px;font-weight:750;border-radius:10px}.auth-google{background:#fff;border:1px solid #b9c9dd;color:#142952}.auth-g{font:bold 23px Arial;color:#4285F4}.auth-primary{background:#1d4ed8;color:#fff;margin-top:16px}.auth-outline{border:1px solid #b9c9dd;color:#234679}.auth-google:disabled,.auth-primary:disabled{opacity:.55;cursor:not-allowed}
+.auth-separator{display:flex;align-items:center;gap:12px;font-size:12px;color:#64748b;margin:20px 0}.auth-separator:before,.auth-separator:after{content:'';height:1px;background:#dce5f0;flex:1}
+.auth-recovery{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:8px;margin:12px 0 18px}.auth-recovery button,.auth-code-body button{color:#1d4ed8;font-weight:700}.auth-note{font-size:13px;line-height:1.75;color:#526174;margin:8px 0}.auth-code-body{padding:10px 0}#authCodeOptions{margin-top:20px;padding-top:14px;border-top:1px solid #dce5f0}#authCodeOptions summary{cursor:pointer;color:#395775;font-size:13px;font-weight:700}#loginStatus{font-size:13px;color:#395775;line-height:1.6;margin:14px 0;overflow-wrap:anywhere}
+.auth-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#64748b;font-size:12px;border-top:1px solid #e6ecf4;padding-top:12px}
+@media(max-width:480px){#accessGate{margin:14px auto;padding:20px}.auth-brand h1{font-size:18px}}
+</style><style>
+/* Comprehensive result: independent, fixed column widths and register-style headers. */
+.ctl-comprehensive{width:870px;max-width:100%;margin:12px auto;padding:18px 20px;min-height:0}
+.ctl-comprehensive .ctl-heading-main{background:#edf6fc;border-radius:3px;padding:8px 4px}
+.ctl-comprehensive .ctl-heading-main strong{font-size:16px}
+.ctl-comprehensive .report-meta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:end;margin:10px 0;font-size:12px;line-height:1.55}
+.ctl-comprehensive .report-identity{border:1px solid #444;padding:6px 9px;min-width:0;overflow-wrap:anywhere}
+.ctl-comprehensive .report-meta input{max-width:100%;min-width:0}
+.ctl-comprehensive .report-scale{text-align:left;font-weight:bold}
+.ctl-comprehensive .report-scroll{overflow-x:auto;max-width:100%;direction:rtl}
+.ctl-comprehensive .report-grid{min-width:680px;table-layout:fixed;width:100%;font-size:11px}
+.ctl-comprehensive .report-grid th,.ctl-comprehensive .report-grid td{padding:4px 2px;box-sizing:border-box;overflow-wrap:anywhere;vertical-align:middle}
+.ctl-comprehensive .report-grid th.report-v{height:94px;padding:4px 1px;text-align:center;overflow:hidden}
+.ctl-comprehensive .report-grid th.report-v span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1.2;font-size:11px}
+.ctl-comprehensive .report-grid .report-group{height:24px;padding:3px 1px}
+.ctl-comprehensive .report-grid tbody td,.ctl-comprehensive .report-grid tbody th{height:30px}
+.ctl-comprehensive .report-grid .report-notes{font-size:10px;line-height:1.3}
+.ctl-comprehensive .report-grid .ctl-retake{width:100%;min-width:0;max-width:100%;border:1px solid #9db8a7;padding:2px 0;font-size:inherit;box-sizing:border-box}
+.ctl-comprehensive .report-grid .ctl-fail sup{display:block;white-space:normal;line-height:1.25;font-size:9px}
+:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid .rep-subject,:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid .rep-first{background:#dceef9!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid .rep-second{background:#e6f2e8!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid .rep-exam{background:#fff1d7!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid .rep-annual{background:#f1ecf9!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid .rep-final{background:#e6f2e8!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid .rep-note{background:#f2f4f7!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid tbody .rep-first{background:#f1f8fd!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid tbody .rep-second,:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid tbody .rep-final{background:#f1f8f1!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-comprehensive .report-grid tbody .rep-exam{background:#fffaed!important}
+.ctl-comprehensive .report-grid .report-total>*{background:#fffbea!important;font-weight:700}
+.ctl-comprehensive .report-summary{border:1px solid #c5d2df;margin-top:8px;padding:8px;display:grid;gap:4px;font-size:12px;line-height:1.4}
+.ctl-comprehensive .report-summary p{margin:0;overflow-wrap:anywhere}
+.ctl-comprehensive .ctl-footer{margin-top:16px}
+@media screen and (max-width:700px){.ctl-comprehensive{padding:12px}.ctl-comprehensive .ctl-heading{font-size:10px;gap:4px}.ctl-comprehensive .ctl-heading-main strong{font-size:13px}.ctl-comprehensive .report-meta{font-size:11px}.ctl-comprehensive .report-scroll{padding-bottom:4px}}
+@media print{
+ .ctl-comprehensive{width:100%!important;max-width:100%!important;padding:0!important;margin:0!important;min-height:0!important}
+ .ctl-comprehensive .report-scroll{overflow:visible!important;max-width:100%!important}
+ .ctl-comprehensive .report-grid{min-width:0!important;width:100%!important;table-layout:fixed!important}
+ .ctl-sheet.ctl-comprehensive .report-grid td,.ctl-sheet.ctl-comprehensive .report-grid th{font-size:8pt!important;padding:.65mm .35mm!important;line-height:1.15!important}
+ .ctl-sheet.ctl-comprehensive .report-grid th.report-v{height:28mm!important;overflow:hidden!important}
+ .ctl-sheet.ctl-comprehensive .report-grid th.report-v span{font-size:8pt!important;white-space:nowrap!important;line-height:1.1!important}
+ .ctl-sheet.ctl-comprehensive .report-grid .report-group{height:6mm!important}
+ .ctl-sheet.ctl-comprehensive .report-grid tbody td,.ctl-sheet.ctl-comprehensive .report-grid tbody th{height:5.5mm!important}
+ .ctl-sheet.ctl-comprehensive .report-grid td.report-notes{font-size:7.5pt!important}
+ .ctl-sheet.ctl-comprehensive .report-grid .ctl-fail sup{font-size:7pt!important;color:#000!important}
+ .ctl-comprehensive .report-summary{font-size:9pt!important;border-color:#444;padding:2mm!important}
+ .ctl-comprehensive .report-meta{font-size:9pt!important;margin:2mm 0!important}
+ .ctl-comprehensive .ctl-footer{margin-top:4mm!important}
+ #studentReportsContainer:has(.ctl-comprehensive){display:block!important}
+}
 </style></head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
     <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (تثبيت ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
@@ -694,72 +738,53 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
     </dialog>
 
 
-    <section id="accessGate" class="max-w-md mx-auto mt-10 bg-white p-6 rounded-2xl shadow-lg space-y-4" dir="rtl">
-        <div class="pwa-brand">
-            <img src="./icon-192.png" width="64" height="64" alt="">
-            <div>
-                <h1 class="text-xl font-black text-indigo-900">نظام الدرجات — اختبار</h1>
-                <p class="text-sm text-slate-600 mt-1">الدخول الآمن إلى السجلات</p>
-            </div>
+    <section id="accessGate" dir="rtl" aria-label="تسجيل الدخول إلى نظام الدرجات">
+        <div class="auth-brand">
+            <img src="./icon-192.png" width="56" height="56" alt="" onerror="this.hidden=true">
+            <div><h1>برنامج رصد ونتائج الطلاب</h1><p>سجلاتك ونتائجك في مكان واحد</p></div>
         </div>
-        <div class="rounded-xl bg-indigo-50 p-3 space-y-2">
-            <p id="schoolLoginName" class="font-bold text-indigo-900">جاري تحديد المدرسة…</p>
-            <label class="block text-sm font-bold">رمز المدرسة (المدرسة الأصلية: legacy)</label>
-            <div class="flex gap-2"><input id="schoolLoginCode" dir="ltr" class="min-w-0 flex-1 border rounded-lg p-2" value="legacy" maxlength="32" autocomplete="off">
-            <button type="button" onclick="openSchoolLogin()" class="bg-indigo-700 rounded-lg px-3 py-2 text-white font-bold">فتح المدرسة</button></div>
-            <p class="text-xs text-slate-700">أدخل الرمز أو افتح رابط المدرسة الذي أرسلته لك الإدارة، ثم سجّل الدخول.</p>
+        <div class="auth-tabs" role="group" aria-label="نوع العملية">
+            <button type="button" id="authLoginTab" aria-pressed="true" onclick="setAuthPage('login')">تسجيل الدخول</button>
+            <button type="button" id="authRegisterTab" aria-pressed="false" onclick="setAuthPage('register')">إنشاء حساب جديد</button>
         </div>
-        <p class="text-sm text-slate-600">اختر صفتك للدخول إلى السجلات المصرح بها.</p>
-        <p id="studentLoginHint" hidden class="text-xs text-indigo-800">اختر طريقة الدخول التي حددتها لك الإدارة. لا حاجة لبريد إلكتروني.</p>
-        <div class="workspace-open no-print" style="border:1px solid #c7d2fe;background:#eef2ff;padding:14px;border-radius:16px;margin:12px 0">
-            <h2 class="font-black text-indigo-950">حساب مستقل باستخدام Google</h2>
-            <p class="text-sm text-slate-600">للمدير الجديد: اختر نظام المدرسة. لحساب سابق: ستفتح مساحتك المحفوظة.</p>
-            <label class="block text-sm mt-2">اسم المدرسة (اختياري)<input id="googleSchoolName" class="w-full border rounded-lg p-2" placeholder="مدرستي"></label>
-            <label class="block text-sm mt-2">النظام المدرسي<select id="googleSchoolStage" onchange="updateVocationalFields()" class="w-full border rounded-lg p-2"><option value="primary">ابتدائية</option><option value="basic">أساسية</option><option value="middle">متوسطة</option><option value="preparatory">إعدادية</option><option value="secondary">ثانوية</option><option value="vocational">مهنية</option></select></label>
-            <div id="googleVocational" hidden class="space-y-2"><label>الفرع<select id="googleBranch" onchange="updateVocationalSpecialties()" class="w-full border rounded-lg p-2"></select></label><label>الاختصاص<select id="googleSpecialty" class="w-full border rounded-lg p-2"></select></label></div>
-            <button type="button" id="googleOpenButton" onclick="openGoogleWorkspace()" class="w-full rounded-xl bg-indigo-700 text-white font-bold p-3 mt-3">الدخول أو إنشاء مساحتي بـ Google</button>
-            </div>
-        <form id="loginForm" class="space-y-4">
-            <div id="pwaRoleTiles" hidden role="group" aria-label="صفة الدخول">
-                <p class="block text-sm font-bold mb-2">اختر صفة الدخول</p>
-                <div class="pwa-role-grid">
-                    <button type="button" data-pwa-role="admin" class="pwa-role-tile" aria-pressed="true"><strong>المدير العام للنظام</strong><small>إدارة جميع المدارس</small></button>
-                    <button type="button" data-pwa-role="subadmin" class="pwa-role-tile" aria-pressed="false"><strong>المدير العام الفرعي</strong><small>إدارة مدرسة واحدة</small></button>
-                    <button type="button" data-pwa-role="teacher" class="pwa-role-tile" aria-pressed="false"><strong>معلم المادة</strong><small>إدخال درجات المادة</small></button>
-                    <button type="button" data-pwa-role="viewer" class="pwa-role-tile" aria-pressed="false"><strong>مدير المدرسة</strong><small>اطلاع فقط</small></button>
-                    <button type="button" data-pwa-role="student" class="pwa-role-tile" aria-pressed="false"><strong>الطالب أو ولي الأمر</strong><small>الاطلاع على النتيجة</small></button>
-                </div>
-            </div>
-            <label id="pwaOriginalRole" class="block text-sm font-bold">صفة الدخول
-                <select id="loginMode" class="block w-full mt-1 border rounded-xl p-3" onchange="updateLoginFields()">
-                    <option value="admin">المدير العام للنظام</option><option value="subadmin">المدير العام الفرعي</option><option value="teacher">معلم مادة</option><option value="viewer">مدير المدرسة (اطلاع فقط)</option><option value="student">الطالب أو ولي الأمر</option>
-                </select>
-            </label>
-            <label id="loginEmailRow" class="block text-sm font-bold">البريد الإلكتروني (للحساب المرتبط ببريد حقيقي، وإلا اتركه فارغاً)
-                <input id="loginEmail" type="email" autocomplete="username" class="block w-full mt-1 border rounded-xl p-3" dir="ltr">
-            </label>
-            <label id="loginClassRow" hidden class="block text-sm font-bold">الصف والشعبة
-                <select id="loginClass" class="block w-full mt-1 border rounded-xl p-3"></select>
-            </label>
-            <label id="loginSubjectRow" hidden class="block text-sm font-bold">المادة الدراسية
-                <select id="loginSubject" class="block w-full mt-1 border rounded-xl p-3"></select>
-            </label>
-            <label id="loginStudentMethodRow" hidden class="block text-sm font-bold">طريقة دخول الطالب
-                <select id="loginStudentMethod" onchange="updateLoginFields()" class="block w-full mt-1 border rounded-xl p-3">
-                    <option value="card">رقم البطاقة الموحدة فقط</option><option value="code">رمز الطالب الخاص (أو الرمز السابق)</option><option value="email">بريد ولي الأمر + رمز الدخول</option>
-                </select>
-            </label>
-            <label id="loginStudentCardRow" hidden class="block text-sm font-bold">رقم البطاقة الموحدة
-                <input id="loginStudentCard" type="password" inputmode="numeric" dir="ltr" autocomplete="off" maxlength="20" class="block w-full mt-1 border rounded-xl p-3">
-            </label>
-            <label id="loginPasswordRow" class="block text-sm font-bold"><span id="loginPasswordLabel">كلمة مرور حساب المدير</span>
-                <input id="loginPassword" type="password" autocomplete="current-password" required class="block w-full mt-1 border rounded-xl p-3">
-            </label>
-            <button type="button" onclick="recoverGradeAccount()" class="w-full text-indigo-700 font-bold py-2">نسيت رمز الدخول؟</button>
-            <button id="loginButton" type="submit" disabled class="w-full bg-indigo-700 text-white rounded-xl p-3 font-bold">تسجيل الدخول</button>
-        </form>
-        <p id="loginStatus" role="status" class="text-sm font-bold text-slate-700">جاري التحقق من جلسة الدخول…</p>
-        <div class="pt-2 border-t border-slate-200 no-print"><button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button></div>
+        <div id="authRegistration" hidden>
+            <p class="auth-note">أنشئ مساحة مستقلة لمدرستك باستخدام حساب Google. يمكنك إدارة الصفوف والمواد وإصدار رموز الدخول بعد التسجيل.</p>
+            <label class="auth-field">اسم المدرسة<input id="googleSchoolName" placeholder="مدرستي" maxlength="100"></label>
+            <label class="auth-field">النظام المدرسي<select id="googleSchoolStage" onchange="updateVocationalFields()"><option value="primary">ابتدائية</option><option value="basic">أساسية</option><option value="middle">متوسطة</option><option value="preparatory">إعدادية</option><option value="secondary">ثانوية</option><option value="vocational">مهنية</option></select></label>
+            <div id="googleVocational" hidden><label class="auth-field">الفرع<select id="googleBranch" onchange="updateVocationalSpecialties()"></select></label><label class="auth-field">الاختصاص<select id="googleSpecialty"></select></label></div>
+        </div>
+        <button type="button" id="googleOpenButton" onclick="openGoogleWorkspace()" class="auth-google"><span class="auth-g" aria-hidden="true">G</span><span id="authGoogleLabel">المتابعة باستخدام Google</span></button>
+        <div id="authLoginFields">
+            <div class="auth-separator"><span>أو بالبريد الإلكتروني والرمز</span></div>
+            <form id="loginForm">
+                <label id="loginEmailRow" class="auth-field">البريد الإلكتروني<input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com" dir="ltr"></label>
+                <label id="loginPasswordRow" class="auth-field"><span id="loginPasswordLabel">كلمة المرور / رمز الدخول</span><input id="loginPassword" type="password" autocomplete="current-password" required dir="ltr"></label>
+                <div class="auth-recovery"><label><input id="authShowPassword" type="checkbox" onchange="document.getElementById('loginPassword').type=this.checked?'text':'password'"> إظهار الرمز</label><button type="button" onclick="recoverGradeAccount()">نسيت كلمة المرور؟</button></div>
+                <details id="authCodeOptions">
+                    <summary>الدخول برمز مُعطى من المدرسة أو رابط المدرسة</summary>
+                    <div class="auth-code-body">
+                        <p id="schoolLoginName" class="auth-note">جاري تحديد المدرسة…</p>
+                        <label class="auth-field">رمز المدرسة<input id="schoolLoginCode" dir="ltr" value="legacy" maxlength="130" autocomplete="off"></label>
+                        <button type="button" onclick="openSchoolLogin()" class="auth-outline">فتح المدرسة</button>
+                        <label class="auth-field">طريقة الدخول<select id="loginMode" onchange="updateLoginFields()">
+                            <option value="email">بريد إلكتروني ورمز الدخول</option>
+                            <option value="subadmin">رمز إدارة البرنامج</option>
+                            <option value="teacher">رمز المادة</option>
+                            <option value="viewer">رمز الاطلاع على السجلات</option>
+                            <option value="student">رمز الطالب أو ولي الأمر</option>
+                        </select></label>
+                        <p id="studentLoginHint" hidden class="auth-note"></p>
+                        <label id="loginClassRow" hidden class="auth-field">الصف والشعبة<select id="loginClass"></select></label>
+                        <label id="loginSubjectRow" hidden class="auth-field">المادة الدراسية<select id="loginSubject"></select></label>
+                        <label id="loginStudentMethodRow" hidden class="auth-field">طريقة الدخول<select id="loginStudentMethod" onchange="updateLoginFields()"><option value="code">رمز الطالب الخاص</option><option value="card">رقم البطاقة الموحدة</option><option value="email">بريد ولي الأمر ورمز الدخول</option></select></label>
+                        <label id="loginStudentCardRow" hidden class="auth-field">رقم البطاقة الموحدة<input id="loginStudentCard" type="password" inputmode="numeric" dir="ltr" autocomplete="off" maxlength="20"></label>
+                    </div>
+                </details>
+                <button id="loginButton" type="submit" disabled class="auth-primary">دخول إلى حسابي</button>
+            </form>
+        </div>
+        <p id="loginStatus" role="status" aria-live="polite">جاري التحقق من جلسة الدخول…</p>
+        <footer class="auth-footer"><span>الدخول حسب صلاحية الحساب</span><button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button></footer>
     </section>
 
     <div id="protectedApp" class="max-w-7xl mx-auto" hidden>
@@ -780,7 +805,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
 
                 <span id="accessRoleLabel" class="text-xs font-bold bg-indigo-700 px-3 py-1 rounded-full"></span>
                 <span id="activeSchoolBadge" class="text-xs font-bold bg-indigo-950 px-3 py-1 rounded-full"></span>
-                <button type="button" data-admin-only onclick="openSchoolManagement()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold">إدارة المدارس والصفوف والمواد</button>
+                <button type="button" data-admin-only onclick="openSchoolManagement()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold">إدارة البرنامج والصفوف والمواد</button>
                 <button data-admin-only onclick="openSubjectAccessPanel()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-3 py-2 rounded-xl text-xs font-bold">🔐 رموز المواد والمدير</button>
                 <button data-admin-only onclick="openStudentAccessPanel()" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-xl text-xs font-bold">🔐 رموز الطلاب</button>
                 <button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button>
@@ -6135,9 +6160,6 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             const mode = studentOnly ? 'single' : document.getElementById('reportPrintMode').value;
             const selectedClass = studentOnly ? studentAccessMeta.cls : document.getElementById('reportClassFilter').value;
             const academicYear = studentOnly ? studentAccessMeta.year : document.getElementById('globalAcademicYear').value;
-            const maxFailureLimit = studentOnly ? (Number(studentAccessMeta.policy?.maxFailureAllowed) || 2) : (parseInt(document.getElementById('maxFailureAllowed').value) || 2);
-            const decisionMode = studentOnly ? (studentAccessMeta.policy?.decisionGraceMode || 'enabled') : document.getElementById('decisionGraceMode').value;
-            const currentClassGuide = classGuidesMap[selectedClass] || (legacySchool ? 'مدرس تجريبي' : '');
             const selectedPolicy=studentOnly?{...defaultPolicy,...studentAccessMeta.policy}:controlPolicy(selectedClass);
             const container = document.getElementById(studentOnly ? 'studentReportsContainer' : 'reportsContainer');
             container.innerHTML = '';
@@ -6165,161 +6187,68 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 ctlUI('controlStage').disabled=ctlUI('controlDocKind').value==='register'&&!primaryClass(selectedClass);
                 if(renderControlDocuments(container,selectedClass,academicYear,targetStudents,selectedPolicy))return;
             }
-            targetStudents.forEach(student => {
-                const studentIndex = classStudents.indexOf(student) + 1;
-                const cardDiv = document.createElement('div');
-                cardDiv.className = "bg-white rounded-xl p-2 md:p-3 shadow-sm print-card border-2 border-slate-800 space-y-0.5";
-                
-                let totalSum = 0;
-                let gradedSubjectsCount = 0;
-                const evaluated=evaluateControlStudent(selectedClass,student,'first',selectedPolicy);
-                const evaluatedSecond=evaluateControlStudent(selectedClass,student,'second',selectedPolicy);
-                const studentSubjectsEvaluation=evaluated.rows;
-                const finalFailedCount=evaluated.failed.length;
-                const isAllPassed=evaluated.status==='ناجح';
-
-                let tableRowsHtml = '';
-                studentSubjectsEvaluation.forEach(item => {
-                    let annualTxt = item.specialStatus || (item.annual !== null ? toArabicDigits(item.annual) : '');
-                    let finalTxt = item.specialStatus || (item.finalGrade !== null ? toArabicDigits(item.finalGrade) : '');
-                    let note = '--';
-                    let noteColor = "text-slate-500 font-medium";
-
-                    if (item.invalid) { note='راجع الدرجة';noteColor='text-red-700 font-bold'; } else if (item.specialStatus) {
-                        note = item.specialStatus;
-                        noteColor = item.specialStatus === 'نقل' ? "text-purple-700 font-bold" : "text-red-700 font-bold";
-                    } else if (item.hasGrade) {
-                        if (item.isPassed) {
-                            if (item.byGrace) {
-                                note = "ناجح بقرار";
-                                noteColor = "text-blue-700 font-medium";
-                            } else {
-                                note = "ناجح";
-                                noteColor = "text-emerald-700 font-medium";
-                            }
-                        } else {
-                            if (finalFailedCount > maxFailureLimit) {
-                                note = "راسب";
-                                noteColor = "text-rose-600 font-medium";
-                            } else {
-                                note = "مكمل";
-                                noteColor = "text-amber-600 font-medium";
-                            }
-                        }
-                    }
-
-                    if (item.hasGrade) {
-                        totalSum += item.effective;
-                        gradedSubjectsCount++;
-                    }
-
-                    const c0 = formatGradeForDisplay(item.g[0]);
-                    const c1 = formatGradeForDisplay(item.g[1]);
-                    const c2 = formatGradeForDisplay(item.g[2]);
-                    const c3 = formatGradeForDisplay(item.g[3]);
-                    const c4 = formatGradeForDisplay(item.g[4]);
-                    const c5 = formatGradeForDisplay(item.g[5]);
-                    const c6 = formatGradeForDisplay(item.g[6]);
-                    const c7 = formatGradeForDisplay(item.g[7]);
-                    const retakeRow=evaluatedSecond.rows.find(row=>row.sub===item.sub);
-
-                    tableRowsHtml += `
-                        <tr>
-                            <td class="p-1 border border-slate-600 font-bold text-right text-slate-900 text-[11px] md:text-[12px] w-[19%]">${escapeHTML(subjectLabel(item.sub,selectedClass))}</td>
-                            <td class="p-1 border border-slate-600 font-normal text-slate-900 text-[11px] md:text-[12px] w-[6%]">${escapeHTML(c0)}</td>
-                            <td class="p-1 border border-slate-600 font-normal text-slate-900 text-[11px] md:text-[12px] w-[6%]">${escapeHTML(c1)}</td>
-                            <td class="p-1 border border-slate-600 font-normal text-slate-900 text-[11px] md:text-[12px] w-[6%]">${escapeHTML(c2)}</td>
-                            <td class="p-1 border border-slate-600 font-normal text-blue-950 bg-blue-50/60 text-[11px] md:text-[12px] w-[6%]">${item.m1 !== null ? toArabicDigits(item.m1) : ''}</td>
-                            <td class="p-1 border border-slate-600 bg-amber-50 font-normal text-slate-950 text-[11px] md:text-[12px] w-[6%]">${escapeHTML(c3)}</td>
-                            <td class="p-1 border border-slate-600 font-normal text-slate-900 text-[11px] md:text-[12px] w-[6%]">${escapeHTML(c4)}</td>
-                            <td class="p-1 border border-slate-600 font-normal text-slate-900 text-[11px] md:text-[12px] w-[6%]">${escapeHTML(c5)}</td>
-                            <td class="p-1 border border-slate-600 font-normal text-slate-900 text-[11px] md:text-[12px] w-[6%]">${escapeHTML(c6)}</td>
-                            <td class="p-1 border border-slate-600 font-normal text-emerald-950 bg-emerald-50/60 text-[11px] md:text-[12px] w-[6%]">${item.m2 !== null ? toArabicDigits(item.m2) : ''}</td>
-                            <td class="p-1 border border-slate-600 font-normal text-purple-950 bg-purple-50/60 text-[11px] md:text-[12px] w-[6%]">${escapeHTML(annualTxt)}</td>
-                            <td class="p-1 border border-slate-600 bg-rose-50 font-normal text-slate-950 text-[11px] md:text-[12px] w-[6%]">${escapeHTML(c7)}</td>
-                            <td class="p-1 border border-slate-600 bg-indigo-50 font-normal text-indigo-950 text-[11px] md:text-[12px] w-[6%]">${item.byGrace?decisionGradeMarkup(item,displayMode):escapeHTML(finalTxt)}</td>
-                            <td class="p-1 border border-slate-600 bg-teal-50">${retakeRow?.eligible?secondInput(selectedClass,student,retakeRow):''}</td>
-                            <td class="p-1 border border-slate-600 bg-teal-100">${retakeRow?.eligible?gradeText(retakeRow.effective):''}</td>
-                            <td class="p-1 border border-slate-600 ${noteColor} text-[10px] md:text-[11px] w-[9%]">${note}</td>
-                        </tr>
-                    `;
-                });
-
-                const avgVal = evaluated.status==='مكمل'&&evaluatedSecond.status!=='غير مكتملة'?evaluatedSecond.average:evaluated.average;
-                const finalAverageDisplay = avgVal !== null ? toArabicDigits(avgVal) : '';
-
-                cardDiv.innerHTML = `
-                    <div class="text-center border-b border-slate-800 pb-0.5 flex flex-col items-center justify-center relative">
-                        <div class="flex items-center justify-between w-full px-2 mb-0.5">
-                            <span class="text-[10px] font-bold text-slate-700">${escapeHTML(globalDirectorate)}</span>
-                            <h2 class="text-[11px] md:text-[11.5px] font-black text-slate-900 border border-slate-800 px-2.5 py-0.5 rounded bg-slate-100">${escapeHTML(globalSchoolName)}</h2>
-                            <span class="text-[10px] font-bold text-slate-700">السنة الدراسية: ${escapeHTML(academicYear)}</span>
-                        </div>
-                        <div class="w-full flex justify-between items-center px-2 text-[11px] font-bold text-indigo-900 mt-0.5">
-                            <span>اسم الطالب: ${escapeHTML(student)} (تسلسل: ${toArabicDigits(studentIndex)}) ${examNumberUI(selectedClass,student)}</span>
-                            <span>الصف والشعبة: ${escapeHTML(selectedClass)}</span>
-                        </div>
-                    </div>
-
-                    <div class="overflow-x-auto my-0.5">
-                        <table class="w-full text-center border-collapse text-[10.5px] border border-slate-800 table-fixed">
-                            <thead>
-                                <tr class="bg-slate-200 text-slate-900 font-bold border-b border-slate-400">
-                                    <th rowspan="2" class="p-1 border border-slate-600 w-[19%]">${escapeHTML(customHeaders.rep_sub || 'الدروس')}</th>
-                                    <th colspan="4" class="p-0.5 border border-slate-600 bg-blue-100 font-bold w-[24%]">${escapeHTML(customHeaders.top_1 || 'النصف الأول')}</th>
-                                    <th rowspan="2" class="p-1 border border-slate-600 font-bold bg-amber-100 text-slate-900 w-[6%]">نصف<br>السنة</th>
-                                    <th colspan="4" class="p-0.5 border border-slate-600 bg-emerald-100 font-bold w-[24%]">${escapeHTML(customHeaders.top_3 || 'النصف الثاني')}</th>
-                                    <th rowspan="2" class="p-1 border border-slate-600 font-bold bg-purple-100 text-slate-900 w-[6%]">المعدل<br>السنوي</th>
-                                    <th rowspan="2" class="p-1 border border-slate-600 font-bold bg-rose-100 text-slate-900 w-[6%]">امتحان<br>الدور الأول</th>
-                                    <th rowspan="2" class="p-1 border border-slate-600 font-bold bg-indigo-100 text-indigo-950 w-[6%]">النهائية<br>الدور الأول</th>
-                                    <th rowspan="2" class="p-1 border border-slate-600 bg-teal-50">امتحان<br>الدور الثاني</th>
-                                    <th rowspan="2" class="p-1 border border-slate-600 bg-teal-100">النهائية<br>الدور الثاني</th>
-                                    <th rowspan="2" class="p-1 border border-slate-600 w-[9%]">${escapeHTML(customHeaders.rep_note || 'الملاحظات')}</th>
-                                </tr>
-                                <tr class="bg-slate-100 text-slate-800 border-b border-slate-400 text-[9.5px]">
-                                    <th class="p-0.5 border border-slate-600 bg-blue-50 w-[6%]">${escapeHTML(customHeaders.bot_1 || 'ت ١')}</th>
-                                    <th class="p-0.5 border border-slate-600 bg-blue-50 w-[6%]">${escapeHTML(customHeaders.bot_2 || 'ت ٢')}</th>
-                                    <th class="p-0.5 border border-slate-600 bg-blue-50 w-[6%]">${escapeHTML(customHeaders.bot_3 || 'ك ١')}</th>
-                                    <th class="p-0.5 border border-slate-600 bg-blue-200 font-bold w-[6%]">${escapeHTML(customHeaders.bot_4 || 'المعدل')}</th>
-                                    <th class="p-0.5 border border-slate-600 bg-emerald-50 w-[6%]">${escapeHTML(customHeaders.bot_5 || 'آذار')}</th>
-                                    <th class="p-0.5 border border-slate-600 bg-emerald-50 w-[6%]">${escapeHTML(customHeaders.bot_6 || 'نيسان')}</th>
-                                    <th class="p-0.5 border border-slate-600 bg-emerald-50 w-[6%]">${escapeHTML(customHeaders.bot_7 || 'أيار')}</th>
-                                    <th class="p-0.5 border border-slate-600 bg-emerald-200 font-bold w-[6%]">${escapeHTML(customHeaders.bot_8 || 'المعدل')}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${tableRowsHtml}
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="flex justify-between items-center px-1 my-0">
-                        <div class="flex gap-2">
-                            ${finalAverageDisplay !== '' ? `
-                            <div class="bg-amber-100 border border-amber-400 px-2.5 py-0.5 rounded text-[12px] font-normal text-amber-950 shadow-sm">
-                                المعدل: ${finalAverageDisplay}
-                            </div>` : ''}
-                        </div>
-                    </div>
-
-                    ${controlSummaryUI(selectedClass,student,evaluated,evaluatedSecond)}
-                    <div class="flex justify-between items-end pt-1 border-t border-slate-800 text-[10.5px] md:text-[11px] font-bold text-slate-800 mt-auto">
-                        <div class="text-center">
-                            <p class="text-slate-700">توقيع مدير المدرسة:</p>
-                            <input type="text" value="${escapeHTML(globalPrincipalName)}" readonly class="text-center font-black text-slate-900 bg-transparent border-none outline-none w-32 text-[10.5px]">
-                        </div>
-                        <div class="text-center bg-indigo-50 px-2.5 py-0.5 rounded border border-indigo-200">
-                            <p class="text-[8.5px] text-slate-500 font-normal">إعداد المعلم:</p>
-                            <p class="font-black text-indigo-900 text-[9.5px]">${escapeHTML(currentClassGuide)}</p>
-                        </div>
-                        <div class="text-center">
-                            <p class="text-slate-700">توقيع مرشد الصف:</p>
-                            <input type="text" value="${escapeHTML(currentClassGuide)}" readonly class="text-center font-black text-slate-900 bg-transparent border-none outline-none w-32 text-[10.5px]">
-                        </div>
-                    </div>
-                `;
-                container.appendChild(cardDiv);
+            targetStudents.forEach((student,pageIndex) => {
+                const card = document.createElement('article');
+                card.className = 'ctl-sheet ctl-portrait ctl-comprehensive';
+                card.innerHTML = comprehensiveReport(selectedClass,student,academicYear,classStudents.indexOf(student)+1,selectedPolicy,displayMode,pageIndex+1,targetStudents.length,studentOnly);
+                container.appendChild(card);
             });
+        }
+
+        function comprehensiveReport(cls,student,year,index,policy,displayMode,page,pages,studentOnly=false){
+            const first=evaluateControlStudent(cls,student,'first',policy);
+            const second=evaluateControlStudent(cls,student,'second',policy);
+            const annual=evaluateControlStudent(cls,student,'annual',policy);
+            const retakeApplicable=first.status==='مكمل';
+            const secondBySub=new Map(second.rows.map(r=>[r.sub,r]));
+            const gradeFinal=(r,css)=>{
+                if(r.invalid)return '<td class="ctl-fail '+css+'">راجع الدرجة</td>';
+                if(r.specialStatus)return '<td class="'+css+'">'+html(r.specialStatus)+'</td>';
+                if(r.byGrace)return '<td class="'+css+'">'+decisionGradeMarkup(r,displayMode)+'</td>';
+                return gradeCell(r.effective,cls,css);
+            };
+            const vertical=(label,css,span=1)=>'<th rowspan="'+span+'" class="report-v '+css+'"><span>'+html(label)+'</span></th>';
+            const group=(label,cols,css)=>'<th colspan="'+cols+'" class="report-group '+css+'">'+html(label)+'</th>';
+            const month=(key,abbrev,full)=>!customHeaders[key]||customHeaders[key]===abbrev?full:customHeaders[key];
+            const headers='<tr><th rowspan="2" class="rep-subject">'+html(customHeaders.rep_sub==='الدروس'?'المواد الدراسية':customHeaders.rep_sub||'المواد الدراسية')+'</th>'+
+                group(customHeaders.top_1||'النصف الأول',3,'rep-first')+
+                vertical('معدل الفصل الأول','rep-first',2)+vertical('امتحان نصف السنة','rep-exam',2)+
+                group(customHeaders.top_3||'النصف الثاني',3,'rep-second')+
+                vertical('معدل الفصل الثاني','rep-second',2)+vertical('معدل السعي السنوي','rep-annual',2)+
+                group('الدور الأول',2,'rep-first')+group('الدور الثاني',2,'rep-second')+
+                '<th rowspan="2" class="rep-note">'+html(customHeaders.rep_note||'الملاحظات')+'</th></tr>'+
+                '<tr>'+[month('bot_1','ت ١','تشرين الأول'),month('bot_2','ت ٢','تشرين الثاني'),month('bot_3','ك ١','كانون الأول')].map(x=>vertical(x,'rep-first')).join('')+
+                [customHeaders.bot_5||'آذار',customHeaders.bot_6||'نيسان',customHeaders.bot_7||'أيار'].map(x=>vertical(x,'rep-second')).join('')+
+                vertical('الامتحان النهائي','rep-exam')+vertical('الدرجة النهائية','rep-final')+
+                vertical('امتحان الدور الثاني','rep-exam')+vertical('الدرجة النهائية','rep-final')+'</tr>';
+            const rows=first.rows.map(row=>{
+                const last=secondBySub.get(row.sub);
+                const eligible=Boolean(last?.eligible);
+                let note='';
+                if(row.invalid)note='راجع الدرجة';
+                else if(row.specialStatus)note=row.specialStatus;
+                else if(eligible){
+                    if(last.retake==='غائب')note='غائب – الدور الثاني';
+                    else if(last.effective!==null)note=last.isPassed?'ناجح – الدور الثاني':'راسب – الدور الثاني';
+                    else note='مكمل';
+                }else if(row.hasGrade)note=row.byGrace?'ناجح بقرار':row.isPassed?'ناجح':first.status==='راسب'?'راسب':first.status==='مكمل'?'مكمل':'لم تحسم';
+                const grades=[row.g[0],row.g[1],row.g[2],row.m1,row.g[3],row.g[4],row.g[5],row.g[6],row.m2,row.annual,row.g[7]];
+                const colors=['','','','rep-first','rep-exam','','','','rep-second','rep-annual','rep-exam'];
+                return '<tr><th scope="row" class="ctl-name rep-subject">'+html(subjectLabel(row.sub,cls))+'</th>'+
+                    grades.map((v,i)=>gradeCell(v,cls,colors[i])).join('')+gradeFinal(row,'rep-final')+
+                    '<td class="rep-exam">'+(eligible?secondInput(cls,student,last):'')+'</td>'+
+                    (eligible?gradeFinal(last,'rep-final'):'<td class="rep-final"></td>')+
+                    '<td class="report-notes">'+html(note)+'</td></tr>';
+            }).join('');
+            const totals='<tr class="report-total"><th scope="row">المجموع</th><td colspan="9"></td><td>'+gradeText(annual.total)+'</td><td></td><td>'+gradeText(first.total)+'</td><td></td><td>'+gradeText(retakeApplicable?second.total:null)+'</td><td></td></tr>';
+            const summary=(label,e)=>'<p><strong>'+label+': '+html(e.result)+'</strong>'+(e.total!==null?' — المجموع: '+gradeText(e.total)+' ('+html(arabicNumberWords(e.total))+') — المعدل: '+gradeText(e.average):'')+'</p>';
+            const identity='<div class="report-meta"><div class="report-identity">'+(studentOnly?'':'التسلسل: '+toArabicDigits(index)+'<br>')+
+                '<strong>اسم الطالب: '+html(student)+'</strong><br>الصف والشعبة: '+html(cls)+
+                (studentOnly?'':'<br>'+examNumberUI(cls,student).replace(/^ — /,''))+'</div><div class="report-scale">الدرجة العظمى: '+toArabicDigits(gradeMax(cls))+'<br>درجة النجاح: '+toArabicDigits(passMark(cls))+'</div></div>';
+            return ctlHeader(cls,year,'نتيجة الطالب الشاملة')+identity+
+                '<div class="report-scroll" tabindex="0" aria-label="جدول الدرجات، مرر أفقياً عند الحاجة"><table class="ctl-grid report-grid"><colgroup><col style="width:23%">'+Array.from({length:14},()=>'<col style="width:4.642857%">').join('')+'<col style="width:12%"></colgroup><thead>'+headers+'</thead><tbody>'+rows+totals+'</tbody></table></div>'+
+                '<div class="report-summary">'+summary('نتيجة الدور الأول',first)+(retakeApplicable?summary('نتيجة الدور الثاني',second):'')+'</div>'+
+                decisionUI(cls,student,'first',first)+resetDecisionUI(cls,student,'first')+ctlFooter(cls,page,pages);
         }
 
         // التعريف الفعلي للمدير يأتي من Firebase Auth، وليس من رمز في واجهة المتصفح.
@@ -6343,28 +6272,37 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 el.appendChild(option);
             });
         }
+        let authPage='login';
+        window.setAuthPage=function(page){
+            if(googleOpening)return;
+            authPage=page==='register'?'register':'login';
+            const register=authPage==='register';
+            schoolUI('authRegistration').hidden=!register;
+            schoolUI('authLoginFields').hidden=register;
+            schoolUI('authLoginTab').setAttribute('aria-pressed',String(!register));
+            schoolUI('authRegisterTab').setAttribute('aria-pressed',String(register));
+            schoolUI('authGoogleLabel').textContent=register?'إنشاء حساب باستخدام Google':'المتابعة باستخدام Google';
+            loginStatus('');
+        };
         window.updateLoginFields = function() {
-            const mode = document.getElementById('loginMode').value;
-            document.getElementById('loginEmailRow').hidden = mode==='student' && document.getElementById('loginStudentMethod').value!=='email';
-            document.getElementById('loginEmail').required = mode === 'admin'||(mode==='student'&&schoolUI('loginStudentMethod').value==='email');
-            document.getElementById('loginSubjectRow').hidden = mode !== 'teacher';
-            document.getElementById('loginClassRow').hidden = mode !== 'teacher';
-            const cardMode = mode === 'student' && document.getElementById('loginStudentMethod').value === 'card';
-            const card = document.getElementById('loginStudentCard');
-            document.getElementById('loginStudentMethodRow').hidden = mode !== 'student';
-            document.getElementById('loginStudentCardRow').hidden = !cardMode;
-            card.required = cardMode;
-            card.disabled = !cardMode;
-            if (!cardMode) card.value = '';
-            const secret = document.getElementById('loginPassword');
-            document.getElementById('loginPasswordRow').hidden = cardMode;
-            secret.required = !cardMode;
-            secret.disabled = cardMode;
-            if (cardMode) secret.value = '';
-            secret.removeAttribute('inputmode');
-            document.getElementById('loginPasswordLabel').textContent = mode === 'subadmin' ? 'رمز المدير العام الفرعي' : mode === 'teacher' ? 'رمز الصف والشعبة والمادة' : mode === 'viewer' ? 'رمز مدير المدرسة' : mode === 'student' ? 'رمز الطالب الخاص' : 'كلمة مرور حساب المدير';
-            document.getElementById('studentLoginHint').hidden = mode !== 'student';
-            document.getElementById('studentLoginHint').textContent = cardMode ? 'أدخل رقم البطاقة الموحدة الذي فعّلته الإدارة للطالب. لا حاجة إلى رمز أو بريد إلكتروني.' : 'أدخل الرمز الكامل الذي سلّمته لك الإدارة، دون بريد إلكتروني.';
+            const mode = schoolUI('loginMode').value;
+            const method=schoolUI('loginStudentMethod').value;
+            const cardMode=mode==='student'&&method==='card';
+            const emailMode=mode==='email'||(mode==='student'&&method==='email');
+            schoolUI('loginEmailRow').hidden=mode==='student'&&!emailMode;
+            schoolUI('loginEmail').required=emailMode;
+            schoolUI('loginEmail').disabled=mode==='student'&&!emailMode;
+            schoolUI('loginSubjectRow').hidden=schoolUI('loginClassRow').hidden=mode!=='teacher';
+            schoolUI('loginStudentMethodRow').hidden=mode!=='student';
+            schoolUI('loginStudentCardRow').hidden=!cardMode;
+            const card=schoolUI('loginStudentCard');card.required=cardMode;card.disabled=!cardMode;
+            if(!cardMode)card.value='';
+            const secret=schoolUI('loginPassword');secret.required=!cardMode;secret.disabled=cardMode;
+            schoolUI('loginPasswordRow').hidden=cardMode;
+            if(cardMode)secret.value='';
+            schoolUI('loginPasswordLabel').textContent=mode==='email'?'كلمة المرور / رمز الدخول':mode==='teacher'?'رمز المادة':mode==='student'?'رمز الطالب الخاص':'رمز الدخول';
+            schoolUI('studentLoginHint').hidden=mode!=='student';
+            schoolUI('studentLoginHint').textContent=cardMode?'أدخل رقم البطاقة الذي فعّلته الإدارة.':method==='email'?'أدخل البريد ورمز الدخول.':'أدخل الرمز الكامل الذي سلّمته لك المدرسة.';
         };
         function applyAccessUI() {
             const teacher = isTeacher(), viewer = isViewer();
@@ -6379,7 +6317,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             document.querySelectorAll('.header-input, .student-name-input, #teacherNameEntry, #principalNameEntry, #schoolNameInput, #directorateInput, #classGuideInput')
                 .forEach(el => { el.readOnly = teacher || viewer; });
             ['maxFailureAllowed', 'decisionGraceMode'].forEach(id => { document.getElementById(id).disabled = viewer; });
-            document.getElementById('accessRoleLabel').textContent = teacher ? 'معلم: ' + sessionSubject + ' — ' + sessionClass : viewer ? 'مدير المدرسة — اطلاع فقط' : (isOwner() ? 'المدير العام للنظام' : 'المدير العام الفرعي');
+            document.getElementById('accessRoleLabel').textContent = teacher ? 'معلم: ' + sessionSubject + ' — ' + sessionClass : viewer ? 'مدير المدرسة — اطلاع فقط' : (isOwner() ? 'المدير العام للنظام' : 'مدير البرنامج');
         }
         async function optionalRouteRead(ref){
             try{return await getDocFromServer(ref);}
@@ -6400,7 +6338,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 sessionUser = null; sessionRole = null; sessionSubject = null; sessionSubjectKey = null; sessionClassKey = null; sessionClass = null; sessionStudentId = null; studentAccessMeta = null;
                 appEl.hidden = true; gate.hidden = false;
                 document.getElementById('loginButton').disabled = false;
-                loginStatus('اختر نوع الحساب وسجّل الدخول.');
+                if(schoolUI('loginStatus').textContent==='جاري التحقق من جلسة الدخول…')loginStatus('');
                 return;
             }
             loginStatus('جاري التحقق من الصلاحية…');
@@ -6469,7 +6407,13 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             document.getElementById('schoolLoginCode').value=validSchoolId(schoolId)?schoolId:'';
             document.getElementById('schoolManagement').addEventListener('cancel',e=>{if(schoolMgmtBusy||!discardSubjectOrderIfNeeded())e.preventDefault();else schoolUI('schoolAdminSecret').value='';});
             try { if(auth.authStateReady)await auth.authStateReady(); await loadSchoolCatalog(); }
-            catch(e){ document.getElementById('schoolLoginName').textContent='تعذر تحديد المدرسة';loginStatus(e.message||'تحقق من اتصالك وإعدادات المدرسة.');return; }
+            catch(e){
+                if(!legacySchool&&!new URL(location.href).searchParams.has('school')){
+                    location.replace(linkForSchool(LEGACY_SCHOOL_ID));return;
+                }
+                schoolUI('schoolLoginName').textContent='تعذر تحديد المدرسة';schoolUI('authCodeOptions').open=true;
+                loginStatus(e.message||'تحقق من اتصالك وإعدادات المدرسة.');return;
+            }
             fillSubjectSelect(document.getElementById('loginSubject'));
             fillClassSelect(document.getElementById('loginClass'));
             fillClassSelect(document.getElementById('manageClassKey'));
@@ -6492,11 +6436,16 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 document.getElementById(c).addEventListener('change',()=>updateSubjectLabels(c,sub));updateSubjectLabels(c,sub);
             }
             updateLoginFields();
+            schoolUI('authCodeOptions').addEventListener('toggle',()=>{
+                if(!schoolUI('authCodeOptions').open){schoolUI('loginMode').value='email';updateLoginFields();}
+            });
             document.getElementById('loginForm').addEventListener('submit', async event => {
                 event.preventDefault();
                 const button = document.getElementById('loginButton');
+                if(googleOpening)return;
+                googleOpening=true;
                 let password = document.getElementById('loginPassword').value;
-                button.disabled = true;
+                button.disabled = true;schoolUI('googleOpenButton').disabled=true;
                 loginStatus('جاري تسجيل الدخول…');
                 try {
                     let email = document.getElementById('loginEmail').value.trim();
@@ -6511,26 +6460,25 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                         const route=await optionalRouteRead(schoolAdminRef(schoolId));
                         if(!route?.exists()||route.data().enabled!==true)throw new Error('email-required');
                         email=route.data().email;
-                    } else if (mode !== 'admin' && mode!=='subadmin' && !email) {
+                    } else if ((mode==='teacher'||mode==='viewer') && !email) {
                         const key = mode === 'viewer' ? PRINCIPAL_KEY : document.getElementById('loginSubject').value;
                         const classKey = mode === 'teacher' ? document.getElementById('loginClass').value : null;
                         const snap = await optionalRouteRead(managedAccessRef(key, classKey));
                         if (!snap?.exists() || snap.data().enabled !== true) throw new Error('email-required');
                         email = snap.data().email;
                     }
+                    googleOpening=true;
                     await setPersistence(auth, mode === 'student' ? browserSessionPersistence : browserLocalPersistence);
                     const credential = await signInWithEmailAndPassword(auth, email, password);
-                    if (mode === 'admin' && credential.user.uid !== ADMIN_UID) {
-                        await signOut(auth);
-                        throw new Error('unauthorized');
-                    }
+                    await finishUnifiedLogin(credential.user, mode==='email');
                     document.getElementById('loginPassword').value = '';
                     document.getElementById('loginStudentCard').value = '';
                 } catch (error) {
                     loginStatus(error?.message==='email-required'?'إذا كان حسابك مرتبطاً ببريد حقيقي فأدخل البريد ورمز الدخول معاً، أو راجع مدير المدرسة.':document.getElementById('loginMode').value === 'student' && document.getElementById('loginStudentMethod').value === 'card' ? 'تعذر الدخول. تأكد من رقم البطاقة الموحدة وتفعيل دخول الطالب والاتصال بالإنترنت.' : 'تعذر تسجيل الدخول. راجع البريد وكلمة المرور أو رمز الدخول والاتصال بالإنترنت.');
-                } finally { button.disabled = false; }
+                    if(googleOpening&&auth.currentUser&&!sessionUser){try{await signOut(auth)}catch(_){}}
+                } finally { googleOpening=false;button.disabled = false;schoolUI('googleOpenButton').disabled=false; }
             });
-            onAuthStateChanged(auth, user => { void activateSession(user); });
+            onAuthStateChanged(auth, user => { if(googleOpening)return; if(user&&!new URL(location.href).searchParams.has('school')){googleOpening=true;void finishUnifiedLogin(user).catch(async()=>{try{await signOut(auth)}finally{loginStatus('تعذر فتح الحساب. راجع رابط المدرسة.');}}).finally(()=>{googleOpening=false;});}else void activateSession(user); });
         }
         window.signOutOfGrades = async function() {
             if (!loggedIn() || accessBusy) return;
@@ -7342,16 +7290,65 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
           }
           return {name,stage,enabled:true,ownerUid:uid,classes,subjects:map,subjectOrder:order,classSubjects,classArchived:[]};
         }
+        async function currentSchoolRoleExists(user){
+          if(ownerAccount(user))return true;
+          const admin=await optionalRouteRead(schoolAdminRef(schoolId));
+          if(admin?.exists()&&admin.data().enabled===true&&admin.data().uid===user.uid)return true;
+          const teacher=await optionalRouteRead(schoolDoc(ROLES_COLLECTION,user.uid));
+          if(teacher?.exists()){
+            const {subjectKey,classKey}=teacher.data();
+            if(subjectForKey(subjectKey)&&classForKey(classKey)){
+              const route=await optionalRouteRead(managedAccessRef(subjectKey,classKey));
+              if(route?.exists()&&route.data().uid===user.uid&&route.data().enabled===true)return true;
+            }
+          }
+          const viewer=await optionalRouteRead(managedAccessRef(PRINCIPAL_KEY));
+          if(viewer?.exists()&&viewer.data().uid===user.uid&&viewer.data().enabled===true)return true;
+          const role=await optionalRouteRead(studentRoleRef(user.uid));
+          const id=role?.exists()?role.data().studentId:null;
+          if(typeof id==='string'&&/^[a-f0-9]{64}$/.test(id)){
+            const student=await optionalRouteRead(studentAccessRef(id));
+            if(student?.exists()&&student.data().enabled===true&&student.data().uid===user.uid)return true;
+          }
+          return false;
+        }
+        async function ownWorkspace(user){
+          const id='u-'+user.uid;
+          if(!validSchoolId(id))return null;
+          const snap=await getDocFromServer(schoolRegistryRef(id));
+          if(!snap.exists())return null;
+          if(snap.data().ownerUid!==user.uid||snap.data().enabled!==true)throw Error('مساحة حسابك غير مفعّلة. راجع الدعم.');
+          return id;
+        }
+        async function finishUnifiedLogin(user,discoverOwn=true){
+          if(!ownerAccount(user)&&discoverOwn){
+            const explicit=new URL(location.href).searchParams.has('school');
+            if(!explicit||!await currentSchoolRoleExists(user)){
+              const own=await ownWorkspace(user);
+              if(own&&own!==schoolId){location.assign(linkForSchool(own));return;}
+            }
+          }
+          googleOpening=false;
+          await activateSession(user);
+        }
         window.openGoogleWorkspace=async function(){
-          if(googleOpening)return;
-          googleOpening=true;schoolUI('googleOpenButton').disabled=true;
+          if(googleOpening||!schoolCatalogLoaded)return;
+          const registering=authPage==='register';
+          googleOpening=true;schoolUI('googleOpenButton').disabled=schoolUI('loginButton').disabled=true;
           const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
           try{
             await setPersistence(auth,browserLocalPersistence);
             const credential=await signInWithPopup(auth,provider),u=credential.user;
             if(!u.emailVerified||!u.email)throw Error('يلزم حساب Google ببريد موثّق.');
-            // The existing fixed owner identity still has its original access. Never transfer its privileges to another UID.
-            if(ownerAccount(u)){location.assign(linkForSchool(schoolId));return;}
+            if(ownerAccount(u)){await finishUnifiedLogin(u,false);return;}
+            const explicit=new URL(location.href).searchParams.has('school');
+            if(!registering&&explicit&&await currentSchoolRoleExists(u)){await finishUnifiedLogin(u,false);return;}
+            const existing=await ownWorkspace(u);
+            if(existing){if(existing===schoolId)await finishUnifiedLogin(u,false);else location.assign(linkForSchool(existing));return;}
+            if(!registering){
+              if(await currentSchoolRoleExists(u)){await finishUnifiedLogin(u,false);return;}
+              throw Error('لا يوجد حساب مستقل لهذا البريد. اختر إنشاء حساب جديد، أو افتح رابط المدرسة المرسل إليك.');
+            }
             const id='u-'+u.uid;
             if(!validSchoolId(id))throw Error('تعذر إنشاء معرف مساحة العمل.');
             const ref=schoolRegistryRef(id);
@@ -7371,11 +7368,11 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             location.assign(linkForSchool(id));
           }catch(e){
             try{await signOut(auth)}catch(_){}
-            loginStatus('تعذر فتح الحساب المستقل. '+(e.code==='permission-denied'?'يلزم نشر قواعد Firebase الخاصة بإنشاء المساحات.':e.message||'تحقق من Google وتفعيل النطاق.'));
-          }finally{googleOpening=false;schoolUI('googleOpenButton').disabled=false;}
+            loginStatus('تعذر الدخول. '+(e.code==='permission-denied'?'تحقق من صلاحية الحساب والمدرسة.':e.message||'تحقق من Google وتفعيل النطاق.'));
+          }finally{googleOpening=false;schoolUI('googleOpenButton').disabled=schoolUI('loginButton').disabled=false;}
         };
         window.recoverGradeAccount=async function(){
-          const email=prompt('أدخل بريد الحساب الحقيقي المسجل. الحسابات القديمة ذات الرموز فقط تحتاج إلى إعادة إصدار الرمز من المدير.');
+          const email=prompt('أدخل بريد الحساب الحقيقي المسجل. الحسابات ذات الرموز فقط تحتاج إلى إعادة إصدار الرمز من مدير البرنامج.',schoolUI('loginEmail').value.trim());
           if(email===null)return;
           const address=email.trim();
           if(!/^\S+@\S+\.\S+$/.test(address))return loginStatus('أدخل بريداً إلكترونياً صحيحاً.');
