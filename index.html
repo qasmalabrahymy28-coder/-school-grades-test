@@ -975,7 +975,42 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
 .direct-share-buttons button:disabled{opacity:.48;cursor:not-allowed}
 </style>
 
-</head>
+<style id="formalEntry2027">
+.registration-account{padding:10px;border:1px solid #c3d2dc;border-radius:8px;background:#f1f5f8;font-weight:700}
+#authRegisterTab{color:#124d65;font-weight:900;background:#eef5f7;border-radius:8px 8px 0 0}
+#authRegisterTab[aria-pressed=true]{background:#dfeaf0;border-bottom-color:#173c55}
+#registrationActions{margin:12px 0}
+#entryPrintArea{display:none}
+@media screen{
+#subjectTable{min-width:1400px}
+#protectedApp #tab-entry #subjectTable thead th{background:#e8edf2!important;color:#243a4d!important;border-color:#b7c2cc!important}
+#protectedApp #tab-entry #subjectTable thead th:is(.entry-round-one,.entry-round-two){background:#d8e4ed!important}
+#protectedApp #tab-entry #subjectTable thead textarea{background:transparent!important;color:#243a4d!important}
+#protectedApp #tab-entry #subjectTable tbody td:not(.grade-cell-selected):not(.name-cell-selected){background:#fff!important;color:#263746!important;border-color:#d1d9e0!important}
+#protectedApp #tab-entry #subjectTable tbody tr:nth-child(even) td:not(.grade-cell-selected):not(.name-cell-selected){background:#f7f9fb!important}
+#protectedApp #tab-entry #subjectTable tbody td:is(.calc-m1,.calc-m2,.calc-annual,.calc-final,.entry-second-final){background:#eef2f5!important;font-weight:800}
+#protectedApp #tab-entry #subjectTable tbody input:not([type=checkbox]){color:#23394b!important;background:transparent!important}
+#protectedApp #tab-entry #subjectTable tfoot tr,#protectedApp #tab-entry #subjectTable tfoot td{background:#f0f3f6!important;color:#293d4e!important}
+#cellSelectionToolbar button:not(.workspace-danger){background:#f4f6f8!important;color:#294154!important;border:1px solid #d0dae2!important}
+#cellSelectionToolbar button.workspace-danger{background:#fff2f2!important;color:#992b32!important}
+}
+@page entry-register-a4{size:A4 landscape;margin:10mm 10mm 10mm 10mm!important}
+@media print{
+body.entry-register-print{page:entry-register-a4}
+body.entry-register-print > :not(#protectedApp){display:none!important}
+body.entry-register-print #protectedApp > :not(#entryPrintArea){display:none!important}
+body.entry-register-print #accessGate,body.entry-register-print #ownerOverview,body.entry-register-print #studentPortal{display:none!important}
+body.entry-register-print #entryPrintArea{display:block!important;page:entry-register-a4;width:100%!important;overflow:visible!important}
+.entry-official-print{border-collapse:collapse!important;width:100%!important;table-layout:fixed!important}
+.entry-official-print thead{display:table-header-group!important}.entry-official-print tfoot{display:table-footer-group!important}#entryPrintArea .entry-official-print tfoot td{border:0!important;background:transparent!important}
+#entryPrintArea .entry-official-print :is(th,td){font-size:9pt!important;line-height:1.2!important;min-height:5mm!important;padding:1.3mm .6mm!important;border:.25mm solid #333!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important}
+#entryPrintArea .entry-official-print th{background:#e8edf2!important;print-color-adjust:economy!important;-webkit-print-color-adjust:economy!important}
+#entryPrintArea .entry-official-print .entry-print-title{font-size:11pt!important;background:transparent!important;padding:2.5mm!important}
+#entryPrintArea .entry-print-name{text-align:right!important;font-weight:600}
+#entryPrintArea .entry-official-print tr{break-inside:avoid!important;page-break-inside:avoid!important}
+.entry-print-signatures{display:flex!important;justify-content:space-around;padding:6mm 0 1mm;break-inside:avoid!important;font-size:10pt;text-align:center}
+}
+</style></head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
     <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (تثبيت ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
 
@@ -1012,17 +1047,21 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
 <datalist id="iraqDirectorates"><option value="بغداد الكرخ الأولى"></option><option value="بغداد الكرخ الثانية"></option><option value="بغداد الكرخ الثالثة"></option><option value="بغداد الرصافة الأولى"></option><option value="بغداد الرصافة الثانية"></option><option value="بغداد الرصافة الثالثة"></option><option value="تربية النجف الأشرف"></option><option value="تربية كربلاء المقدسة"></option><option value="تربية بابل"></option><option value="تربية القادسية"></option><option value="تربية المثنى"></option><option value="تربية ذي قار"></option><option value="تربية ميسان"></option><option value="تربية واسط"></option><option value="تربية البصرة"></option><option value="تربية الأنبار"></option><option value="تربية صلاح الدين"></option><option value="تربية ديالى"></option><option value="تربية كركوك"></option><option value="تربية نينوى"></option><option value="تربية أربيل"></option><option value="تربية السليمانية"></option><option value="تربية دهوك"></option><option value="تربية حلبجة"></option></datalist>
         <div class="auth-tabs" role="group" aria-label="نوع العملية">
             <button type="button" id="authLoginTab" aria-pressed="true" onclick="setAuthPage('login')">تسجيل الدخول</button>
-            <button type="button" id="authRegisterTab" aria-pressed="false" onclick="setAuthPage('register')">إنشاء حساب جديد</button>
+            <button type="button" id="authRegisterTab" aria-pressed="false" onclick="setAuthPage('register')">تسجيل مدرسة لأول مرة</button>
         </div>
+        <p id="registerIntro" hidden class="auth-note">اختر حساب Gmail أولاً. إن كانت المدرسة مسجلة بهذا الحساب ستفتح تلقائياً، وإلا تظهر استمارة تسجيل المدرسة.</p>
         <div id="authRegistration" hidden>
-            <p class="auth-note">أنشئ مساحة مستقلة لمدرستك باستخدام حساب Google. يمكنك إدارة الصفوف والمواد وإصدار رموز الدخول بعد التسجيل.</p>
-            <label class="auth-field">اسم المدرسة<input id="googleSchoolName" placeholder="مدرستي" maxlength="100"></label>
+            <p id="registrationAccount" class="registration-account" dir="auto"></p>
+            <p class="auth-note">أكمل بيانات المدرسة ثم اضغط حفظ المدرسة وإنشاء الحساب. لن تظهر المدرسة في الدليل قبل تأكيد الحفظ في السحابة.</p>
+            <label class="auth-field">اسم المدرسة<input id="googleSchoolName" placeholder="اكتب الاسم الرسمي للمدرسة" maxlength="100"></label>
             <label class="auth-field">المحافظة<select id="registerProvince" onchange="suggestDirectorate('register')"><option value="">اختر المحافظة</option><option>بغداد</option><option>النجف الأشرف</option><option>كربلاء المقدسة</option><option>بابل</option><option>القادسية</option><option>المثنى</option><option>ذي قار</option><option>ميسان</option><option>واسط</option><option>البصرة</option><option>الأنبار</option><option>صلاح الدين</option><option>ديالى</option><option>كركوك</option><option>نينوى</option><option>أربيل</option><option>السليمانية</option><option>دهوك</option><option>حلبجة</option></select></label>
 <label class="auth-field">مديرية التربية<input id="registerDirectorate" list="iraqDirectorates" maxlength="100" placeholder="مديرية التربية"></label>
 <label class="auth-field">القضاء / الناحية<input id="registerDistrict" maxlength="80" placeholder="اسم القضاء أو الناحية"></label><label class="auth-field">النظام المدرسي<select id="googleSchoolStage" onchange="updateVocationalFields()"><option value="primary">ابتدائية</option><option value="basic">أساسية</option><option value="middle">متوسطة</option><option value="preparatory">إعدادية</option><option value="secondary">ثانوية</option><option value="vocational">مهنية</option></select></label>
             <div id="googleVocational" hidden><label class="auth-field">الفرع<select id="googleBranch" onchange="updateVocationalSpecialties()"></select></label><label class="auth-field">الاختصاص<select id="googleSpecialty" onchange="renderVocationalPreview()"></select></label><details class="vocational-preview"><summary>معاينة مواد الصفوف المهنية</summary><div id="vocationalPreview"></div></details></div>
         </div>
+        <div id="registrationActions" hidden><button type="button" id="registerSaveButton" onclick="saveNewGoogleSchool()" class="auth-primary">حفظ المدرسة وإنشاء الحساب</button><button type="button" onclick="cancelGoogleRegistration()" class="auth-outline" style="margin-top:8px">تغيير الحساب / إلغاء التسجيل</button></div>
         <button type="button" id="googleOpenButton" onclick="openGoogleWorkspace()" class="auth-google"><span class="auth-g" aria-hidden="true">G</span><span id="authGoogleLabel">المتابعة باستخدام Google</span></button>
+        <button type="button" id="returnLoginHome" hidden onclick="returnGeneralLogin()" class="auth-outline">العودة إلى صفحة الدخول العامة</button>
         <div id="authLoginFields">
             <div class="auth-separator"><span>أو بالبريد الإلكتروني والرمز</span></div>
             <form id="loginForm">
@@ -1166,7 +1205,8 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                     </div>
                     <div class="workspace-actions-group workspace-output">
                         <button id="cloudSaveButton" onclick="saveDataToCloud()" class="workspace-save bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition">☁ حفظ في السحابة</button>
-                        <button onclick="window.print()" class="workspace-secondary bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🖨️ طباعة السجل</button>
+                        <button onclick="copyFullSubjectRegister()" class="workspace-secondary bg-white border rounded-xl px-4 py-2">نسخ سجل الصف كاملاً</button>
+                        <button onclick="printFullSubjectRegister()" class="workspace-secondary bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🖨️ طباعة السجل</button>
                         <details class="workspace-menu">
                             <summary>إجراءات أخرى ▾</summary>
                             <div>
@@ -1260,7 +1300,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                     <span class="text-xs text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200 no-print">حفظ تلقائي مستمر</span>
                 </div>
                 
-                <div class="workspace-table-scroll overflow-x-auto">
+                <p class="no-print text-xs text-slate-600 px-2">تظهر درجات الدور الثاني المسجلة في الكنترول والسجلات؛ إدخالها وتعديلها من هناك وفق أهلية الطالب.</p><div class="workspace-table-scroll overflow-x-auto">
                     <table class="w-full text-center border-collapse text-xs md:text-sm border border-slate-400" id="subjectTable">
                         <colgroup>
                             <col class="col-check no-print">
@@ -1278,6 +1318,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                             <col class="col-grade">
                             <col class="col-grade">
                             <col class="col-grade">
+                            <col class="col-grade"><col class="col-grade">
                             <col class="col-del no-print">
                         </colgroup>
                         <thead>
@@ -1311,16 +1352,8 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                                     <textarea id="head_top_4" oninput="updateHeader('top_4', this.value)" class="header-input h-20 text-[11px] font-bold">المعدل السنوي</textarea>
                                     <span class="print-header-text">المعدل السنوي</span>
                                 </th>
-                                <th rowspan="2" class="p-0 border-r border-slate-400 bg-rose-100 hover:bg-rose-200 transition-colors align-middle">
-                                    <button type="button" onclick="selectGradeColumn(7)" title="تحديد عمود الامتحان النهائي" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_top_5" oninput="updateHeader('top_5', this.value)" class="header-input h-16 text-[11px] font-bold">الامتحان النهائي</textarea>
-                                    <span class="print-header-text">الامتحان النهائي</span>
-                                </th>
-                                <th rowspan="2" class="p-0 border-r border-slate-400 bg-indigo-100 hover:bg-indigo-200 transition-colors align-middle">
-                                    <textarea id="head_top_6" oninput="updateHeader('top_6', this.value)" class="header-input h-20 text-indigo-950 text-[11px] font-bold">الدرجة النهائية</textarea>
-                                    <span class="print-header-text">الدرجة النهائية</span>
-                                </th>
-                                <th rowspan="2" class="p-2 no-print">حذف</th>
+                                <th colspan="2" class="entry-round-one">الدور الأول</th>
+                                <th colspan="2" class="p-2 entry-round-two">الدور الثاني</th><th rowspan="2" class="p-2 no-print">حذف</th>
                             </tr>
                             <tr class="bg-slate-100 text-slate-800 border-b border-slate-400 align-middle">
                                 <th class="p-0 border-r border-slate-400 bg-blue-50 hover:bg-blue-100 transition-colors">
@@ -1360,7 +1393,15 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                                 <th class="p-0 border-r border-slate-400 bg-emerald-200 hover:bg-emerald-300 transition-colors">
                                     <textarea id="head_bot_8" oninput="updateHeader('bot_8', this.value)" class="header-input h-12 text-[11px] font-bold">المعدل</textarea>
                                     <span class="print-header-text">المعدل</span>
+                                </th><th  class="p-0 border-r border-slate-400 bg-rose-100 hover:bg-rose-200 transition-colors align-middle">
+                                    <button type="button" onclick="selectGradeColumn(7)" title="تحديد عمود الامتحان النهائي" class="col-select-btn no-print">تحديد</button>
+                                    <textarea id="head_top_5" oninput="updateHeader('top_5', this.value)" class="header-input h-16 text-[11px] font-bold">امتحان الدور الأول</textarea>
+                                    <span class="print-header-text">امتحان الدور الأول</span>
                                 </th>
+                                <th  class="p-0 border-r border-slate-400 bg-indigo-100 hover:bg-indigo-200 transition-colors align-middle">
+                                    <textarea id="head_top_6" oninput="updateHeader('top_6', this.value)" class="header-input h-20 text-indigo-950 text-[11px] font-bold">نهائية الدور الأول</textarea>
+                                    <span class="print-header-text">نهائية الدور الأول</span>
+                                </th><th class="entry-round-two">امتحان الدور الثاني</th><th class="entry-round-two">نهائية الدور الثاني</th>
                             </tr>
                         </thead>
                         <tbody id="tableBody"></tbody>
@@ -1383,6 +1424,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         </section>
 
         <!-- قسم النتيجة الشاملة -->
+        <section id="entryPrintArea" aria-hidden="true"></section>
         <section id="tab-report" class="space-y-6 hidden">
             <div class="bg-white rounded-2xl p-6 shadow-sm no-print flex flex-col md:flex-row gap-4 items-center justify-between">
                 <div class="flex flex-wrap gap-4 items-center w-full md:w-3/4">
@@ -1924,19 +1966,19 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
 <section class="rounded-xl bg-slate-50 p-3 mb-3" data-admin-only>
 <h3 class="font-bold">بطاقة المدرسة في دليل المدارس</h3>
 <p class="text-sm">انشر اسم المدرسة ونظامها وموقعها الإداري ليتمكن العاملون من اختيارها. لا تُنشر درجات أو رموز أو أسماء طلاب.</p>
-<label class="auth-field">المحافظة<select id="profileProvince" onchange="suggestDirectorate('profile')"><option value="">اختر المحافظة</option><option>بغداد</option><option>النجف الأشرف</option><option>كربلاء المقدسة</option><option>بابل</option><option>القادسية</option><option>المثنى</option><option>ذي قار</option><option>ميسان</option><option>واسط</option><option>البصرة</option><option>الأنبار</option><option>صلاح الدين</option><option>ديالى</option><option>كركوك</option><option>نينوى</option><option>أربيل</option><option>السليمانية</option><option>دهوك</option><option>حلبجة</option></select></label>
+<label class="auth-field">اسم المدرسة الرسمي<input id="profileSchoolName" maxlength="100"></label><label class="auth-field">المحافظة<select id="profileProvince" onchange="suggestDirectorate('profile')"><option value="">اختر المحافظة</option><option>بغداد</option><option>النجف الأشرف</option><option>كربلاء المقدسة</option><option>بابل</option><option>القادسية</option><option>المثنى</option><option>ذي قار</option><option>ميسان</option><option>واسط</option><option>البصرة</option><option>الأنبار</option><option>صلاح الدين</option><option>ديالى</option><option>كركوك</option><option>نينوى</option><option>أربيل</option><option>السليمانية</option><option>دهوك</option><option>حلبجة</option></select></label>
 <label class="auth-field">مديرية التربية<input id="profileDirectorate" list="iraqDirectorates" maxlength="100" placeholder="مديرية التربية"></label>
 <label class="auth-field">القضاء / الناحية<input id="profileDistrict" maxlength="80" placeholder="اسم القضاء أو الناحية"></label><button type="button" onclick="publishSchoolDirectory()" class="bg-teal-700 text-white rounded-lg p-2">حفظ بطاقة المدرسة ونشرها</button>
 <button type="button" onclick="copyCurrentSchoolLink()" class="bg-white border rounded-lg p-2">نسخ رابط المدرسة</button>
 <p id="schoolDirectoryProfileStatus" role="status"></p></section>
 <section class="rounded-xl bg-teal-50 p-3 mb-3" data-admin-only><h3 class="font-bold">إحصاءات المنصة والخصوصية</h3><p class="text-sm">يُرسل عدد الطلاب وحسابات المدرسين النشطة للعام المختار فقط، دون أسمائهم أو درجاتهم. يمكنك مشاركة اسم مدير البرنامج اختيارياً مع مصمم المنصة فقط.</p><label class="auth-field">اسم مدير البرنامج (اختياري، بموافقته)<input id="statsManagerName" maxlength="100" placeholder="اتركه فارغاً للخصوصية"></label><button type="button" id="publishStatsButton" onclick="publishSchoolStats(true)" class="bg-teal-700 text-white rounded-lg p-2">تحديث الإحصاءات الآن</button><p id="schoolStatsStatus" role="status"></p></section>
         <section class="rounded-xl bg-indigo-50 p-3 space-y-2 mb-3">
-         <h3 class="font-bold">إعداد الصف ومواده</h3>
+         <h3 class="font-bold">إضافة وإزالة مواد الصف</h3>
          <label>الصف والشعبة<select id="catalogClassScope" onchange="showClassCurriculum()" class="w-full border p-2 rounded-lg"></select></label>
          <label>مواد هذا الصف، كل مادة في سطر<textarea id="catalogClassSubjects" rows="7" class="w-full border rounded-lg p-2"></textarea></label>
          <div class="flex flex-wrap gap-2"><button onclick="saveClassCurriculum()" type="button" class="bg-indigo-700 text-white rounded-lg p-2">حفظ مواد الصف</button>
-          <button onclick="toggleClassArchive()" id="archiveClassButton" type="button" class="bg-slate-200 rounded-lg p-2">أرشفة / استعادة الصف</button></div>
-         <p class="text-xs text-slate-600">إزالة مادة من هذه القائمة أو أرشفة صف لا تحذف درجاته السابقة. يمكن استعادته بإعادة المادة أو إلغاء الأرشفة.</p>
+          <button onclick="toggleClassArchive()" id="archiveClassButton" type="button" class="bg-slate-200 rounded-lg p-2">إزالة / استعادة الصف</button></div>
+         <label class="block text-sm">المادة المراد إضافتها أو استعادتها<select id="catalogRestoreSubject" class="w-full border rounded-lg p-2"></select></label><div class="flex flex-wrap gap-2"><button type="button" onclick="addExistingClassSubject()" class="bg-white border rounded-lg p-2">إضافة / استعادة المادة المختارة</button></div><label class="block text-sm">إزالة مادة من الصف<select id="catalogRemoveSubject" class="w-full border rounded-lg p-2"></select></label><button type="button" onclick="removeClassSubject()" class="bg-white border rounded-lg p-2">إزالة المادة المختارة</button><p class="text-xs text-slate-600">إزالة مادة من هذه القائمة أو أرشفة صف لا تحذف درجاته السابقة. يمكن استعادته بإعادة المادة أو إلغاء الأرشفة.</p>
         </section>
         <section data-owner-only class="rounded-xl bg-indigo-50 p-3 space-y-3 mb-3">
             <h3 class="font-bold">إدارة المدارس (مالك النظام)</h3>
@@ -1979,7 +2021,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             <button type="button" onclick="addVocationalClass()" class="bg-indigo-700 text-white rounded-lg p-2">إضافة صف مهني بمواده</button>
             <p id="schoolClassList" class="text-sm whitespace-pre-line"></p>
             <label class="block text-sm">اسم الصف والشعبة الجديدة <input id="newClassLabel" maxlength="64" placeholder="مثال: الثالث المتوسط - ب" class="w-full border rounded-lg p-2"></label>
-            <button type="button" onclick="appendSchoolClass()" class="bg-emerald-700 text-white px-3 py-2 rounded-lg font-bold">إضافة الصف والشعبة</button>
+            <label class="block text-sm">نسخ مواد صف موجود إلى الصف الجديد<select id="newClassTemplate" class="w-full border rounded-lg p-2"></select></label><button type="button" onclick="appendSchoolClass()" class="bg-emerald-700 text-white px-3 py-2 rounded-lg font-bold">إضافة الصف والشعبة</button>
         </section>
         <section class="rounded-xl bg-slate-50 p-3 space-y-3">
             <h3 class="font-bold">مواد المدرسة</h3>
@@ -1991,8 +2033,8 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 <span id="schoolOrderStatus" class="text-sm font-semibold text-slate-600 w-full" role="status" aria-live="polite"></span>
             </div>
             <label class="block text-sm">اسم المادة الجديدة <input id="newSubjectLabel" maxlength="64" placeholder="مثال: الفيزياء" class="w-full border rounded-lg p-2"></label>
-            <button type="button" onclick="appendSchoolSubject()" class="bg-indigo-700 text-white px-3 py-2 rounded-lg font-bold">إضافة المادة</button>
-            <p class="text-xs text-slate-600">تُضاف المادة لكل صفوف هذه المدرسة. بعد إضافة مادة، حدّث نتائج الطلاب ذوي رموز الدخول من لوحة رموز الطلاب.</p>
+            <button type="button" onclick="appendSchoolSubject()" class="bg-indigo-700 text-white px-3 py-2 rounded-lg font-bold">إضافة المادة للصف المختار</button>
+            <p class="text-xs text-slate-600">اختر أولاً الصف من قسم «إضافة وإزالة مواد الصف». تضاف المادة إليه فقط، ويمكن إضافتها إلى صف آخر دون تكرارها.</p>
         </section>
         <p id="schoolMgmtStatus" class="mt-3 font-bold text-indigo-900 text-sm whitespace-pre-line" role="status"></p>
     </dialog>
@@ -2182,7 +2224,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             setOptions(document.getElementById('subjectSelect'),subjects.map(s=>[s,s]));
             document.getElementById('schoolLoginCode').value=schoolId;
             document.getElementById('schoolLoginName').textContent=cfg.name;
-            document.getElementById('activeSchoolBadge').textContent=cfg.name+' · '+schoolId;
+            document.getElementById('activeSchoolBadge').textContent=cfg.name;
             schoolCatalogLoaded=true;
 
         }
@@ -2536,7 +2578,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         let customHeaders = {
             col_no: 'ت', col_name: 'اسم الطالب', rep_sub: 'الدروس', rep_note: 'الملاحظات',
             top_1: 'النصف الأول', top_2: 'نصف السنة', top_3: 'النصف الثاني',
-            top_4: 'المعدل السنوي', top_5: 'الامتحان النهائي', top_6: 'الدرجة النهائية',
+            top_4: 'المعدل السنوي', top_5: 'امتحان الدور الأول', top_6: 'نهائية الدور الأول',
             bot_1: 'ت ١', bot_2: 'ت ٢', bot_3: 'ك ١', bot_4: 'المعدل',
             bot_5: 'آذار', bot_6: 'نيسان', bot_7: 'أيار', bot_8: 'المعدل'
         };
@@ -5539,7 +5581,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             }
 
             const totalCount = studentsInClass.length;
-            const columnStats = Array(12).fill().map(() => ({
+            const columnStats = Array(14).fill().map(() => ({
                 participants: 0,
                 passed: 0,
                 failed: 0
@@ -5556,7 +5598,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                     g[0], g[1], g[2], metrics.m1,
                     g[3],
                     g[4], g[5], g[6], metrics.m2,
-                    metrics.annual, g[7], metrics.finalGrade
+                    metrics.annual, g[7], metrics.finalGrade, ...entryRetakeValues(currentClass,student,currentSub,rawRow)
                 ];
 
                 columnValues.forEach((val, colIndex) => {
@@ -5628,6 +5670,58 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             `;
         }
 
+        function entryRetakeValues(cls,student,sub,g){
+          const raw=studentControlValue(cls,student,'second',sub),m=computeStudentSubjectMetrics(g);
+          if(raw===null||raw===undefined||raw===''||m.specialStatus||m.finalGrade===null||m.finalGrade>=passMark(cls))return [null,null];
+          if(raw==='غائب')return ['غائب',null];
+          if(typeof raw!=='number'||raw<0||raw>gradeMax(cls)||m.annual===null)return [raw,null];
+          return [raw,schoolRound((m.annual+raw)/2)];
+        }
+        function updateEntryRetake(tr,cls,name,sub,g){
+          const values=entryRetakeValues(cls,name,sub,g);
+          const a=tr.querySelector('.entry-second-exam'),b=tr.querySelector('.entry-second-final');
+          if(a)a.textContent=values[0]===null?'':formatGradeForDisplay(values[0]);
+          if(b)b.textContent=values[1]===null?'':formatGradeForDisplay(values[1]);
+        }
+        function registerSnapshot(){
+          if(!(isAdmin()||isTeacher()))throw Error('لا توجد صلاحية لنسخ السجل.');
+          const cls=schoolUI('classSectionSelect').value,sub=schoolUI('subjectSelect').value,year=schoolUI('globalAcademicYear').value;
+          if(isTeacher()&&(cls!==sessionClass||sub!==sessionSubject))throw Error('السجل ليس ضمن صلاحيتك.');
+          const heads=['ت','اسم الطالب',customHeaders.bot_1||'تشرين الأول',customHeaders.bot_2||'تشرين الثاني',customHeaders.bot_3||'كانون الأول','معدل النصف الأول','نصف السنة',customHeaders.bot_5||'آذار',customHeaders.bot_6||'نيسان',customHeaders.bot_7||'أيار','معدل النصف الثاني','المعدل السنوي','امتحان الدور الأول','نهائية الدور الأول','امتحان الدور الثاني','نهائية الدور الثاني'];
+          const rows=(classStudentsMap[cls]||[]).map((student,i)=>{
+            const raw=gradesForClass(cls)[sub]?.[student],m=computeStudentSubjectMetrics(raw),g=m.sanitized;
+            return [i+1,student,g[0],g[1],g[2],m.m1,g[3],g[4],g[5],g[6],m.m2,m.annual,g[7],m.finalGrade,...entryRetakeValues(cls,student,sub,raw)];
+          });
+          return {cls,sub,year,heads,rows};
+        }
+        function safeSpreadsheetCell(v){
+          if(v===null||v===undefined)return '';
+          const s=String(v).replace(/[\t\r\n]/g,' ');
+          return typeof v==='string'&&/^[=+\-@]/.test(s)?"'"+s:s;
+        }
+        window.copyFullSubjectRegister=async function(){
+          try{const d=registerSnapshot();if(!d.rows.length)return alert('لا توجد أسماء في الصف.');
+            const tsv=[d.heads,...d.rows].map(row=>row.map(safeSpreadsheetCell).join('\t')).join('\n');
+            await copyDirectText(tsv);
+          }catch(e){alert(e.message);}
+        };
+        function buildEntryPrint(){
+          const d=registerSnapshot();if(!d.rows.length)throw Error('لا توجد أسماء في الصف.');
+          const area=schoolUI('entryPrintArea');
+          const val=v=>v===null||v===undefined?'':html(typeof v==='number'?formatGradeForDisplay(v):String(v));
+          const title=html(schoolConfig?.name||globalSchoolName),sub=html(d.sub),cls=html(d.cls),year=html(d.year);
+          const cols='<col style="width:4%"><col style="width:24%">'+Array.from({length:14},()=>'<col style="width:'+72/14+'%">').join('');
+          // One flowing table with repeating header and unsplit rows. The final signature section stays together.
+          area.innerHTML='<table class="entry-official-print"><colgroup>'+cols+'</colgroup><thead><tr><th colspan="16" class="entry-print-title"><strong>'+title+'</strong><br>سجل درجات مادة '+sub+' — '+cls+'<br>العام الدراسي: '+year+' — الدرجة العظمى: '+gradeMax(d.cls)+'</th></tr><tr><th rowspan="2">ت</th><th rowspan="2">اسم الطالب</th><th colspan="4">النصف الأول</th><th rowspan="2">نصف السنة</th><th colspan="4">النصف الثاني</th><th rowspan="2">المعدل السنوي</th><th colspan="2">الدور الأول</th><th colspan="2">الدور الثاني</th></tr><tr>'+[2,3,4,5,7,8,9,10,12,13,14,15].map(i=>'<th>'+html(d.heads[i])+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(row=>'<tr>'+row.map((v,i)=>'<td'+(i===1?' class="entry-print-name"':'')+'>'+val(v)+'</td>').join('')+'</tr>').join('')+'</tbody><tfoot><tr><td colspan="16"><div class="entry-print-signatures"><span>توقيع معلم المادة: '+html(teachersMap[d.sub]||'')+'<br>___________________</span><span>توقيع مدير المدرسة: '+html(globalPrincipalName||'')+'<br>___________________</span></div></td></tr></tfoot></table>';
+          document.body.classList.add('entry-register-print');
+        }
+        window.printFullSubjectRegister=function(){
+          try{buildEntryPrint();window.print();}catch(e){alert(e.message);}
+        };
+        window.addEventListener('beforeprint',()=>{
+          if(loggedIn()&&(isAdmin()||isTeacher())&&!schoolUI('tab-entry').classList.contains('hidden'))try{buildEntryPrint();}catch(_){}
+        });
+        window.addEventListener('afterprint',()=>{document.body.classList.remove('entry-register-print');schoolUI('entryPrintArea').replaceChildren();});
         window.renderTable = function() {
             if (!loggedIn() || isReadOnly()) return;
             const currentSub = document.getElementById('subjectSelect').value;
@@ -5639,7 +5733,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             const studentsInClass = classStudentsMap[currentClass] || [];
 
             if (studentsInClass.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="16" class="p-6 text-slate-400 font-bold">لا توجد أسماء طلاب مسجلة في هذا الصف. يمكنك استخدام زر "استيراد وإضافة بيانات" لإضافة الطلاب.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="18" class="p-6 text-slate-400 font-bold">لا توجد أسماء طلاب مسجلة في هذا الصف. يمكنك استخدام زر "استيراد وإضافة بيانات" لإضافة الطلاب.</td></tr>`;
                 document.getElementById('tableFooter').innerHTML = '';
                 refreshSelectedCellsUI();
                 return;
@@ -5677,6 +5771,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                     <td class="p-1 border-b border-r border-slate-400 font-black text-purple-900 bg-purple-50/50 calc-annual text-lg"></td>
                     ${buildGradeInputCell(currentSub, index, 7, g[7], 'bg-rose-50 text-lg')}
                     <td class="p-1 border-b border-r border-slate-400 font-black text-indigo-950 bg-slate-100 calc-final text-lg"></td>
+                    <td class="entry-second-exam p-1 border-b border-r border-slate-400"></td><td class="entry-second-final p-1 border-b border-r border-slate-400 font-bold"></td>
                     <td class="p-1 border-b no-print"><button data-admin-only onclick="deleteStudentByIndex('${currentClass}', ${index})" class="text-red-500 hover:text-red-700 font-bold">✕</button></td>
                 `;
 
@@ -5738,6 +5833,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
 
                 tbody.appendChild(tr);
                 calcRowValues(tr, g);
+                updateEntryRetake(tr,currentClass,student,currentSub,g);
             });
 
             applyAccessUI();
@@ -5810,7 +5906,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             }
 
             const row = input.closest('tr');
-            calcRowValues(row, gradesForClass(currentClass)[subject][student]);
+            calcRowValues(row, gradesForClass(currentClass)[subject][student]);updateEntryRetake(row,currentClass,student,subject,gradesForClass(currentClass)[subject][student]);
             
             updateFooterStats(subject, currentClass);
             persistLocally();
@@ -6643,16 +6739,19 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 el.appendChild(option);
             });
         }
-        let authPage='login';
+        let authPage='login',registrationUser=null;
+        window.returnGeneralLogin=()=>location.assign(linkForSchool(LEGACY_SCHOOL_ID));
         window.setAuthPage=function(page){
-            if(googleOpening)return;
+            if(googleOpening||registrationUser)return;
             authPage=page==='register'?'register':'login';
             const register=authPage==='register';
-            schoolUI('authRegistration').hidden=!register;
+            schoolUI('authRegistration').hidden=true;
+            schoolUI('registerIntro').hidden=!register;
+            schoolUI('registrationActions').hidden=true;schoolUI('googleOpenButton').hidden=false;
             schoolUI('authLoginFields').hidden=register;
             schoolUI('authLoginTab').setAttribute('aria-pressed',String(!register));
             schoolUI('authRegisterTab').setAttribute('aria-pressed',String(register));
-            schoolUI('authGoogleLabel').textContent=register?'إنشاء حساب باستخدام Google':'المتابعة باستخدام Google';
+            schoolUI('authGoogleLabel').textContent=register?'اختيار Gmail للتسجيل':'المتابعة باستخدام Google';
             loginStatus('');
         };
         window.updateLoginFields = function() {
@@ -6733,7 +6832,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                     key = roleSnap.exists() ? roleSnap.data().subjectKey : null;
                     if (subjectForKey(key)) {
                         classKey = roleSnap.data().classKey;
-                        if (!classForKey(classKey)) throw new Error('legacy-teacher-code');
+                        if (!classForKey(classKey)||!visibleClasses().includes(classForKey(classKey))||!subjectsForClass(classForKey(classKey)).includes(subjectForKey(key))) throw new Error('legacy-teacher-code');
                         const route = await getDocFromServer(managedAccessRef(key, classKey));
                         const routeData = route.exists() ? route.data() : {};
                         if (routeData.enabled !== true || routeData.uid !== user.uid) throw new Error('unauthorized');
@@ -6796,7 +6895,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             document.querySelectorAll('[data-login-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.loginRole===(mode==='subadmin'?'email':mode))));
         }
         window.chooseIraqRole=function(mode){
-            if(googleOpening)return;
+            if(googleOpening||registrationUser)return;
             setAuthPage('login');schoolUI('authCodeOptions').open=mode!=='email';schoolUI('loginMode').value=mode;
             updateLoginFields();markIraqRole();
         };
@@ -6845,6 +6944,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         async function loadDirectoryProfile(){
             if(!isAdmin()||ownerAccount(sessionUser))return;
             try{
+                schoolUI('profileSchoolName').value=schoolConfig.name;
                 const snap=await getDocFromServer(doc(db,SCHOOL_DIRECTORY,schoolId));
                 if(!snap.exists())return;
                 const d=snap.data();schoolUI('profileProvince').value=d.province;schoolUI('profileDirectorate').value=d.directorate;schoolUI('profileDistrict').value=d.district;
@@ -6854,10 +6954,22 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             if(!isAdmin()||ownerAccount(sessionUser)||!schoolConfig)return;
             const status=schoolUI('schoolDirectoryProfileStatus');
             try{
-                const d=directoryMeta('profile',schoolConfig.name,schoolConfig.stage);
-                await ensureDirectoryUnique(d,schoolId);
-                await setDoc(doc(db,SCHOOL_DIRECTORY,schoolId),d);
-                status.textContent='تم نشر البطاقة التعريفية فقط في دليل المدارس.';
+                const name=safeSchoolLabel(schoolUI('profileSchoolName').value,100),d=directoryMeta('profile',name,schoolConfig.stage);
+                await requireSyncedSchool();await ensureDirectoryUnique(d,schoolId);
+                await runTransaction(db,async tx=>{
+                  const ref=schoolRegistryRef(schoolId),snap=await tx.get(ref);
+                  if(!snap.exists())throw Error('لم توجد المدرسة.');
+                  if(!isAdmin())throw Error('تغير الحساب.');
+                  if(snap.data().name!==name)tx.update(ref,{name});
+                  tx.set(doc(db,SCHOOL_DIRECTORY,schoolId),d);
+                });
+                schoolConfig.name=name;globalSchoolName=name;globalDirectorate=d.directorate;
+                initialState.globalSchoolName=name;initialState.globalDirectorate=d.directorate;
+                schoolUI('activeSchoolBadge').textContent=name;
+                schoolUI('schoolMgmtIdentity').textContent=name;
+                persistLocally();const saved=await flushPending();
+                status.textContent=saved?'تم حفظ الاسم والبطاقة التعريفية في السحابة.':'تم حفظ بطاقة المدرسة؛ تحديث رؤوس السجلات معلق لحين المزامنة.';
+                syncHeaderInputsFromState();
             }catch(e){status.textContent=e.message||'تعذر نشر المدرسة.';}
         };
         window.copyCurrentSchoolLink=async function(){
@@ -8335,7 +8447,9 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
                     location.replace(linkForSchool(LEGACY_SCHOOL_ID));return;
                 }
                 schoolUI('schoolLoginName').textContent='تعذر تحديد المدرسة';schoolUI('authCodeOptions').open=true;
-                loginStatus(e.message||'تحقق من اتصالك وإعدادات المدرسة.');if(auth.currentUser&&ownerAccount(auth.currentUser))await activateSession(auth.currentUser);return;
+                loginStatus('تعذر فتح المدرسة المحددة. يمكنك الدخول بحساب Google لاستعادة مدرستك أو الرجوع إلى صفحة الدخول العامة.');
+                schoolUI('returnLoginHome').hidden=false;
+                observeGradeAuth();return;
             }
             fillSubjectSelect(document.getElementById('loginSubject'));
             fillClassSelect(document.getElementById('loginClass'));
@@ -8405,7 +8519,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
                     if(googleOpening&&auth.currentUser&&!sessionUser){try{await signOut(auth)}catch(_){}}
                 } finally { googleOpening=false;button.disabled = false;schoolUI('googleOpenButton').disabled=false; }
             });
-            onAuthStateChanged(auth, user => { if(googleOpening)return; if(user&&!new URL(location.href).searchParams.has('school')){googleOpening=true;void finishUnifiedLogin(user).catch(async()=>{try{await signOut(auth)}finally{loginStatus('تعذر فتح الحساب. راجع رابط المدرسة.');}}).finally(()=>{googleOpening=false;});}else void activateSession(user); });
+            observeGradeAuth();
         }
         window.signOutOfGrades = async function() {
             if (!loggedIn() || accessBusy) return;
@@ -9276,49 +9390,110 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
           googleOpening=false;
           await activateSession(user);
         }
+        function googleStatusMessage(e){
+          if(e?.code==='permission-denied'||e?.code==='firestore/permission-denied')return 'رفضت Firebase عملية الحفظ أو القراءة. تأكد من نشر أحدث القواعد في مشروع School Grades Test.';
+          if(e?.code==='auth/popup-blocked')return 'منع المتصفح نافذة Google. اسمح بالنوافذ المنبثقة أو افتح الرابط في Chrome.';
+          if(e?.code==='auth/unauthorized-domain')return 'نطاق الموقع غير مصرح به في Firebase Authentication.';
+          return e?.message||'تعذر الاتصال. أعد المحاولة.';
+        }
+        function showRegistration(user){
+          registrationUser=user;authPage='register';schoolUI('authRegistration').hidden=false;
+          schoolUI('registerIntro').hidden=true;schoolUI('authLoginFields').hidden=true;
+          schoolUI('registrationActions').hidden=false;schoolUI('googleOpenButton').hidden=true;
+          schoolUI('authRegisterTab').setAttribute('aria-pressed','true');schoolUI('authLoginTab').setAttribute('aria-pressed','false');
+          schoolUI('registrationAccount').textContent='الحساب المختار: '+user.email;
+          loginStatus('هذا الحساب لا يملك مدرسة مسجلة بعد. أكمل البيانات واضغط حفظ المدرسة.');
+        }
+        async function openVerifiedWorkspace(user,id){
+          if(auth.currentUser?.uid!==user.uid)throw Error('تغيّر حساب الدخول. أعد اختيار الحساب.');
+          try{localStorage.setItem('qasim_test_school_choice_v1',id);localStorage.setItem('grade-verified-school:'+user.uid,id);}catch(_){}
+          if(id!==schoolId){location.assign(linkForSchool(id));return;}
+          if(!schoolCatalogLoaded)throw Error('وجدنا مدرستك، لكن تعذر فتح إعداداتها. حدّث الصفحة مرة واحدة ثم حاول مجدداً.');
+          await finishUnifiedLogin(user,false);
+        }
+        async function routeGoogleUser(user,preferRegistration=false){
+          if(!user.emailVerified||!user.email)throw Error('يلزم حساب Google موثّق.');
+          if(ownerAccount(user)){
+            if(preferRegistration)throw Error('الحساب الذي اخترته مخصص لإدارة المنصة. لتسجيل مدرسة تجريبية اختر حساب Gmail آخر.');
+            await finishUnifiedLogin(user,false);return;
+          }
+          const existing=await ownWorkspace(user);
+          if(existing){await openVerifiedWorkspace(user,existing);return;}
+          if(!preferRegistration&&schoolCatalogLoaded&&await currentSchoolRoleExists(user)){await finishUnifiedLogin(user,false);return;}
+          showRegistration(user);
+        }
+        function observeGradeAuth(){
+          onAuthStateChanged(auth, user=>{
+            if(googleOpening||registrationUser?.uid===user?.uid&&registrationUser)return;
+            if(!user){void activateSession(null);return;}
+            const url=new URL(location.href);
+            if(url.searchParams.get('invite')==='1'){void activateSession(user);return;}
+            googleOpening=true;
+            void (async()=>{
+              try{
+                const token=await user.getIdTokenResult();
+                if(token.signInProvider==='google.com'){await routeGoogleUser(user);return;}
+                await finishUnifiedLogin(user,!url.searchParams.has('school'));
+              }catch(e){try{await signOut(auth)}catch(_){}loginStatus(googleStatusMessage(e));}
+              finally{googleOpening=false;}
+            })();
+          });
+        }
         window.openGoogleWorkspace=async function(){
-          if(googleOpening||!schoolCatalogLoaded)return;
+          if(googleOpening||registrationUser)return;
+          if(new URL(location.href).searchParams.get('invite')==='1')return loginStatus('ارجع إلى خيارات الدخول العامة أولاً.');
           const registering=authPage==='register';
           googleOpening=true;schoolUI('googleOpenButton').disabled=schoolUI('loginButton').disabled=true;
+          loginStatus('جاري اختيار حساب Google…');
           const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
           try{
             await setPersistence(auth,browserLocalPersistence);
-            const credential=await signInWithPopup(auth,provider),u=credential.user;
-            if(!u.emailVerified||!u.email)throw Error('يلزم حساب Google ببريد موثّق.');
-            if(ownerAccount(u)){await finishUnifiedLogin(u,false);return;}
-            const explicit=new URL(location.href).searchParams.has('school');
-            if(!registering&&explicit&&await currentSchoolRoleExists(u)){await finishUnifiedLogin(u,false);return;}
+            const credential=await signInWithPopup(auth,provider);
+            await routeGoogleUser(credential.user,registering);
+          }catch(e){try{await signOut(auth)}catch(_){}loginStatus(googleStatusMessage(e));}
+          finally{googleOpening=false;schoolUI('googleOpenButton').disabled=schoolUI('loginButton').disabled=false;}
+        };
+        window.cancelGoogleRegistration=async function(){
+          if(googleOpening)return;
+          googleOpening=true;
+          try{await signOut(auth);registrationUser=null;}catch(e){loginStatus(googleStatusMessage(e));return;}
+          finally{googleOpening=false;}
+          setAuthPage('register');loginStatus('اختر حساب Google للتسجيل من جديد.');
+        };
+        window.saveNewGoogleSchool=async function(){
+          if(googleOpening||!registrationUser)return;
+          const u=registrationUser;
+          if(auth.currentUser?.uid!==u.uid||ownerAccount(u))return loginStatus('تغيّر الحساب. اختر Gmail الصحيح.');
+          googleOpening=true;schoolUI('registerSaveButton').disabled=true;
+          try{
             const existing=await ownWorkspace(u);
-            if(existing){if(existing===schoolId)await finishUnifiedLogin(u,false);else location.assign(linkForSchool(existing));return;}
-            if(!registering){
-              if(await currentSchoolRoleExists(u)){await finishUnifiedLogin(u,false);return;}
-              throw Error('لا يوجد حساب مستقل لهذا البريد. اختر إنشاء حساب جديد، أو افتح رابط المدرسة المرسل إليك.');
-            }
+            if(existing){registrationUser=null;await openVerifiedWorkspace(u,existing);return;}
             const id='u-'+u.uid;
-            if(!validSchoolId(id))throw Error('تعذر إنشاء معرف مساحة العمل.');
-            const ref=schoolRegistryRef(id);
-            const stage=schoolUI('googleSchoolStage').value,branch=schoolUI('googleBranch').value,
-                specialty=schoolUI('googleSpecialty').value, name=safeSchoolLabel(schoolUI('googleSchoolName').value||'مدرستي',100);
-            if(!schoolUI('googleSchoolName').value.trim())throw Error('أدخل اسم المدرسة.');
-            const catalog=starterCatalog(stage,name,specialty,branch,u.uid);
-            const directory=directoryMeta('register',name,stage);
+            if(!validSchoolId(id))throw Error('معرف الحساب غير صالح.');
+            const name=safeSchoolLabel(schoolUI('googleSchoolName').value,100);
+            const stage=schoolUI('googleSchoolStage').value,branch=schoolUI('googleBranch').value,specialty=schoolUI('googleSpecialty').value;
+            if(!['primary','basic','middle','preparatory','secondary','vocational'].includes(stage))throw Error('اختر النظام المدرسي.');
+            if(stage==='vocational'&&!vocationalBranches[branch]?.includes(specialty))throw Error('اختر الفرع والاختصاص المهني.');
+            const catalog=starterCatalog(stage,name,specialty,branch,u.uid),directory=directoryMeta('register',name,stage);
+            normalizeCatalog(catalog,id);
+            loginStatus('جاري حفظ المدرسة في السحابة…');
             await ensureDirectoryUnique(directory,id);
-            if(stage==='vocational'&&[0,1,2].some(i=>!vocationalCurricula[specialty]?.[i]?.length))alert('بعض الصفوف لا تملك قائمة منشورة كاملة. ستبدأ بمواد أولية قابلة للتعديل؛ راجعها قبل تسجيل الدرجات.');
+            if(stage==='vocational'&&[0,1,2].some(i=>!vocationalCurricula[specialty]?.[i]?.length))alert('بعض الصفوف المهنية تبدأ بمواد أولية قابلة للتعديل؛ راجعها قبل اعتماد الدرجات.');
+            const ref=schoolRegistryRef(id);
             await runTransaction(db,async tx=>{
               const old=await tx.get(ref);
-              if(old.exists()){
-                if(old.data().ownerUid!==u.uid||old.data().enabled!==true)throw Error('هذه المساحة غير مفعلة.');
-              }else{
-                tx.set(ref,{...catalog,registeredAt:serverTimestamp()});
-                tx.set(doc(db,SCHOOL_DIRECTORY,id),directory);
-                tx.set(schoolAdminRef(id),{uid:u.uid,email:u.email,enabled:true,updatedAt:serverTimestamp()});
-              }
+              if(auth.currentUser?.uid!==u.uid)throw Error('تغيّر حساب الدخول.');
+              if(old.exists()){if(old.data().ownerUid!==u.uid||old.data().enabled!==true)throw Error('هذه المساحة غير مفعّلة.');return;}
+              tx.set(ref,{...catalog,registeredAt:serverTimestamp()});
+              tx.set(doc(db,SCHOOL_DIRECTORY,id),directory);
+              tx.set(schoolAdminRef(id),{uid:u.uid,email:u.email,enabled:true,updatedAt:serverTimestamp()});
             });
-            location.assign(linkForSchool(id));
-          }catch(e){
-            try{await signOut(auth)}catch(_){}
-            loginStatus('تعذر الدخول. '+(e.code==='permission-denied'?'تحقق من صلاحية الحساب والمدرسة.':e.message||'تحقق من Google وتفعيل النطاق.'));
-          }finally{googleOpening=false;schoolUI('googleOpenButton').disabled=schoolUI('loginButton').disabled=false;}
+            const [reg,profile,admin]=await Promise.all([getDocFromServer(ref),getDocFromServer(doc(db,SCHOOL_DIRECTORY,id)),getDocFromServer(schoolAdminRef(id))]);
+            if(!reg.exists()||reg.data().ownerUid!==u.uid||!profile.exists()||!admin.exists()||admin.data().uid!==u.uid||admin.data().enabled!==true)throw Error('لم يتأكد حفظ بيانات المدرسة من الخادم. أعد المحاولة دون تغيير الحساب.');
+            loginStatus('تم حفظ المدرسة: '+reg.data().name+' — جاري فتحها…');
+            registrationUser=null;await openVerifiedWorkspace(u,id);
+          }catch(e){loginStatus(googleStatusMessage(e));}
+          finally{googleOpening=false;schoolUI('registerSaveButton').disabled=false;}
         };
         window.recoverGradeAccount=async function(){
           const email=prompt('أدخل بريد الحساب الحقيقي المسجل. الحسابات ذات الرموز فقط تحتاج إلى إعادة إصدار الرمز من مدير البرنامج.',schoolUI('loginEmail').value.trim());
@@ -9339,7 +9514,11 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
           const k=schoolUI('catalogClassScope').value;
           const cls=classForKey(k);
           schoolUI('catalogClassSubjects').value=subjectsForClass(cls).join('\n');
-          schoolUI('archiveClassButton').textContent=(schoolConfig.classArchived||[]).includes(k)?'استعادة الصف':'أرشفة الصف';
+          schoolUI('archiveClassButton').textContent=(schoolConfig.classArchived||[]).includes(k)?'استعادة الصف':'إزالة الصف (أرشفة)';
+          const current=subjectsForClass(cls);
+          setOptions(schoolUI('catalogRestoreSubject'),[['','اختر مادة'],...subjects.filter(s=>!current.includes(s)).map(s=>[keyForSubject(s),s])]);
+          setOptions(schoolUI('catalogRemoveSubject'),[['','اختر مادة'],...current.map(s=>[keyForSubject(s),s])]);
+          setOptions(schoolUI('newClassTemplate'),visibleClasses().map(s=>[keyForClass(s),s]),k);
         };
         function materialKeys(cfg,materials){
           const map={...cfg.subjects},order=[...cfg.subjectOrder],keys=[];
@@ -9380,6 +9559,45 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
             // freeze the other existing class lists before adding new subjects
             const cs=Object.fromEntries(Object.keys(cfg.classes).map(k=>[k,cfg.classSubjects[k]||cfg.subjectOrder]));
             cs[key]=keys;return {subjects:map,subjectOrder:order,classSubjects:cs};
+          });
+        };
+        function subjectMembershipPatch(cfg,classKey,subjectKey,adding){
+          if(!cfg.classes[classKey]||!cfg.subjects[subjectKey])throw Error('اختر صفاً ومادة صالحين.');
+          const lists=Object.fromEntries(Object.keys(cfg.classes).map(k=>[k,[...(cfg.classSubjects[k]||cfg.subjectOrder)]]));
+          const selected=new Set(lists[classKey]);if(adding)selected.add(subjectKey);else selected.delete(subjectKey);
+          if(!selected.size||selected.size>24)throw Error('يجب أن يضم الصف من مادة واحدة إلى 24 مادة.');
+          lists[classKey]=[...selected];return {classSubjects:lists};
+        }
+        window.addExistingClassSubject=async function(){
+          const k=schoolUI('catalogClassScope').value,s=schoolUI('catalogRestoreSubject').value;
+          if(!s)return schoolStatus('اختر المادة التي تريد إعادتها.');
+          await editCatalog(cfg=>subjectMembershipPatch(cfg,k,s,true));
+        };
+        window.removeClassSubject=async function(){
+          const k=schoolUI('catalogClassScope').value,s=schoolUI('catalogRemoveSubject').value;
+          if(!s)return schoolStatus('اختر المادة التي تريد إزالتها.');
+          if(!confirm('إزالة المادة من الصف المختار؟ تبقى درجاتها محفوظة وتتوقف صلاحية المعلم لهذا النطاق حتى تعاد المادة.'))return;
+          await editCatalog(cfg=>subjectMembershipPatch(cfg,k,s,false));
+        };
+        window.appendSchoolSubject=async function(){
+          const k=schoolUI('catalogClassScope').value;let label;
+          try{label=safeSchoolLabel(schoolUI('newSubjectLabel').value);}catch(e){return schoolStatus(e.message);}
+          await editCatalog(cfg=>{
+            const {map,order,keys}=materialKeys(cfg,[label]);
+            const next={...cfg,subjects:map,subjectOrder:order};
+            const lists=Object.fromEntries(Object.keys(cfg.classes).map(id=>[id,[...(cfg.classSubjects[id]||cfg.subjectOrder)]]));
+            next.classSubjects=lists;
+            return {subjects:map,subjectOrder:order,...subjectMembershipPatch(next,k,keys[0],true)};
+          });
+        };
+        window.appendSchoolClass=async function(){
+          let label;try{label=safeSchoolLabel(schoolUI('newClassLabel').value);}catch(e){return schoolStatus(e.message);}
+          const template=schoolUI('newClassTemplate').value;
+          await editCatalog(cfg=>{
+            if(Object.values(cfg.classes).includes(label))throw Error('الصف موجود. إذا كان مؤرشفاً استعده من القائمة.');
+            if(Object.keys(cfg.classes).length>=100||!cfg.classes[template])throw Error('اختر صفاً لنسخ مواده أو تحقق من الحد الأقصى للصفوف.');
+            const k='c'+secureHex(8),lists=Object.fromEntries(Object.keys(cfg.classes).map(id=>[id,[...(cfg.classSubjects[id]||cfg.subjectOrder)]]));
+            lists[k]=[...lists[template]];return {classes:{...cfg.classes,[k]:label},classSubjects:lists};
           });
         };
         window.toggleClassArchive=async function(){
@@ -9498,3 +9716,6 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
     </script>
 </body>
 </html>
+
+
+
