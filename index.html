@@ -1010,7 +1010,45 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 #entryPrintArea .entry-official-print tr{break-inside:avoid!important;page-break-inside:avoid!important}
 .entry-print-signatures{display:flex!important;justify-content:space-around;padding:6mm 0 1mm;break-inside:avoid!important;font-size:10pt;text-align:center}
 }
-</style></head>
+</style>
+<style id="teacherWorkspace2027">
+#catalogVocationalOnly[hidden],#teacherAssignmentsBar[hidden],#multiScopePanel[hidden]{display:none!important}
+#teacherAssignmentsBar{margin:0 0 12px;padding:14px 18px;border:1px solid #c4dcd9;background:#edf7f5;border-radius:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#214d49}
+#teacherAssignmentsBar label{font-weight:800;font-size:14px}
+#teacherAssignmentSelect{flex:1;min-width:200px;max-width:650px;border:1px solid #a4c7c3;border-radius:8px;padding:9px;background:white;color:#153b43;font-size:14px}
+#multiScopePanel{border:1px solid #c7dcd9;border-radius:12px;background:#f0f8f7;padding:12px;display:grid;gap:8px}
+#multiScopeDraftList{display:grid;gap:6px;max-height:210px;overflow:auto}
+.scope-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid #d2e3e1;border-radius:7px;background:#fff;font-size:13px}
+.scope-item button{color:#9e3441;padding:3px 8px;border:1px solid #ead1d5;border-radius:5px}
+.scope-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.scope-buttons button{border:1px solid #bfd6d3;padding:7px 10px;border-radius:8px;color:#215951;background:#fff;font-weight:750}
+#scopeExistingHint{font-size:12px;color:#315c58}
+@media screen{
+#protectedApp #tab-entry #subjectTable thead th{background:#edf3f7!important;color:#1c3b50!important;border-color:#c4d1dc!important}
+#protectedApp #tab-entry #subjectTable thead th:is(.bg-blue-100,.bg-blue-50,.bg-blue-200,.calc-m1){background:#dceaf6!important;color:#214b70!important}
+#protectedApp #tab-entry #subjectTable thead th:is(.bg-emerald-100,.bg-emerald-50,.bg-emerald-200,.calc-m2){background:#e1f0eb!important;color:#275e50!important}
+#protectedApp #tab-entry #subjectTable thead th:is(.bg-amber-100,.bg-amber-50){background:#f7edda!important;color:#73582f!important}
+#protectedApp #tab-entry #subjectTable thead th:is(.bg-purple-100,.bg-purple-50){background:#e8edf4!important}
+#protectedApp #tab-entry #subjectTable thead th:is(.entry-round-one,.entry-first-cell,.bg-rose-100,.bg-indigo-100){background:#dce7f2!important;color:#284d70!important}
+#protectedApp #tab-entry #subjectTable thead th.entry-round-two{background:#e3eee9!important;color:#315e53!important}
+#protectedApp #tab-entry #subjectTable thead th.student-name-cell{background:#e2ebf0!important}
+#protectedApp #tab-entry #subjectTable thead textarea{color:inherit!important;font-size:12px!important}
+#protectedApp #tab-entry #subjectTable tbody td:is(.calc-m1,.calc-m2,.calc-annual,.calc-final,.entry-second-final):not(.grade-cell-selected){font-weight:800}
+#protectedApp #tab-entry #subjectTable tbody td.calc-m1:not(.grade-cell-selected){background:#edf5fb!important;color:#244b6b!important}
+#protectedApp #tab-entry #subjectTable tbody td.calc-m2:not(.grade-cell-selected){background:#edf7f2!important;color:#28594d!important}
+#protectedApp #tab-entry #subjectTable tbody td:is(.calc-annual,.calc-final):not(.grade-cell-selected){background:#eef3f8!important;color:#183d57!important}
+#protectedApp #tab-entry #subjectTable tbody td.entry-second-final:not(.grade-cell-selected){background:#eaf5ef!important;color:#265347!important}
+#protectedApp #tab-entry #subjectTable tbody td.student-name-cell:not(.name-cell-selected){background:#f0f5f8!important}
+#protectedApp #tab-entry #subjectTable tbody tr:hover td:not(.grade-cell-selected):not(.name-cell-selected){box-shadow:inset 0 0 0 999px rgba(31,88,118,.035)}
+#protectedApp #tab-entry #subjectTable .grade-cell-selected,#protectedApp #tab-entry #subjectTable .name-cell-selected{background:#c7e1f4!important;outline:1px solid #4984b0;outline-offset:-1px;color:#163e60!important}
+#cellSelectionToolbar button:not(.workspace-danger){background:#edf4f7!important;color:#234c63!important;border-color:#c6dae3!important}
+#cellSelectionToolbar button:is([onclick*="paste"],[onclick*="Paste"]){background:#e5f1ed!important;color:#245b4b!important;border-color:#bfd9cf!important}
+#protectedApp #tab-entry #subjectTable thead th{border-inline:1px solid #c4d1dc!important}
+}
+@media(max-width:600px){#teacherAssignmentsBar{padding:10px;gap:7px}#teacherAssignmentSelect{width:100%;max-width:none}}
+@media print{#teacherAssignmentsBar{display:none!important}}
+</style>
+</head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
     <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (تثبيت ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
 
@@ -1150,7 +1188,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                         <summary>إدارة الصلاحيات ▾</summary>
                         <div><button type="button" data-admin-only onclick="openSchoolManagement()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold">إدارة البرنامج والصفوف والمواد</button><button data-admin-only onclick="openSubjectAccessPanel()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-3 py-2 rounded-xl text-xs font-bold">🔐 رموز المواد والمدير</button><button data-admin-only onclick="openStudentAccessPanel()" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-xl text-xs font-bold">🔐 رموز الطلاب</button></div>
                     </details>
-                    <button type="button" id="copyOwnTeacherLink" hidden onclick="copyMySubjectLink()">نسخ رابط مادتي</button><button type="button" id="myTeacherQR" hidden onclick="showMyLinkQR()">QR مادتي</button>
+                    <button type="button" id="copyOwnTeacherLink" hidden onclick="copyMySubjectLink()">نسخ رابط دخولي</button><button type="button" id="myTeacherQR" hidden onclick="showMyLinkQR()">QR مادتي</button>
                     <button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button>
                     <button onclick="signOutOfGrades()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-xl text-xs font-bold">خروج</button>
                 </div>
@@ -1158,7 +1196,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         </header>
 
         <!-- قسم إدخال الدرجات والمواد -->
-        <section id="tab-entry" class="space-y-6">
+        <section id="tab-entry" class="space-y-6"><div id="teacherAssignmentsBar" hidden><label for="teacherAssignmentSelect">سجلاتي</label><select id="teacherAssignmentSelect" onchange="switchTeacherAssignment(this.value)"></select><span id="teacherAssignmentCount" class="text-xs"></span><button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button></div>
             <div class="workspace-toolbar no-print">
                 <div class="workspace-toolbar-top">
                     <h2>إدخال الدرجات</h2>
@@ -1358,18 +1396,18 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                             <tr class="bg-slate-100 text-slate-800 border-b border-slate-400 align-middle">
                                 <th class="p-0 border-r border-slate-400 bg-blue-50 hover:bg-blue-100 transition-colors">
                                     <button type="button" onclick="selectGradeColumn(0)" title="تحديد العمود" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_bot_1" oninput="updateHeader('bot_1', this.value)" class="header-input h-11 text-[11px] font-bold">ت ١</textarea>
-                                    <span class="print-header-text">ت ١</span>
+                                    <textarea id="head_bot_1" oninput="updateHeader('bot_1', this.value)" class="header-input h-11 text-[11px] font-bold">تشرين الأول</textarea>
+                                    <span class="print-header-text">تشرين الأول</span>
                                 </th>
                                 <th class="p-0 border-r border-slate-400 bg-blue-50 hover:bg-blue-100 transition-colors">
                                     <button type="button" onclick="selectGradeColumn(1)" title="تحديد العمود" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_bot_2" oninput="updateHeader('bot_2', this.value)" class="header-input h-11 text-[11px] font-bold">ت ٢</textarea>
-                                    <span class="print-header-text">ت ٢</span>
+                                    <textarea id="head_bot_2" oninput="updateHeader('bot_2', this.value)" class="header-input h-11 text-[11px] font-bold">تشرين الثاني</textarea>
+                                    <span class="print-header-text">تشرين الثاني</span>
                                 </th>
                                 <th class="p-0 border-r border-slate-400 bg-blue-50 hover:bg-blue-100 transition-colors">
                                     <button type="button" onclick="selectGradeColumn(2)" title="تحديد العمود" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_bot_3" oninput="updateHeader('bot_3', this.value)" class="header-input h-11 text-[11px] font-bold">ك ١</textarea>
-                                    <span class="print-header-text">ك ١</span>
+                                    <textarea id="head_bot_3" oninput="updateHeader('bot_3', this.value)" class="header-input h-11 text-[11px] font-bold">كانون الأول</textarea>
+                                    <span class="print-header-text">كانون الأول</span>
                                 </th>
                                 <th class="p-0 border-r border-slate-400 bg-blue-200 hover:bg-blue-300 transition-colors">
                                     <textarea id="head_bot_4" oninput="updateHeader('bot_4', this.value)" class="header-input h-12 text-[11px] font-bold">المعدل</textarea>
@@ -1640,7 +1678,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 <h2 class="text-lg font-black text-indigo-900">إدارة رموز المواد والمدير</h2>
                 <button onclick="closeSubjectAccessPanel()" class="text-slate-600 font-bold">إغلاق ✕</button>
             </div>
-            <p class="text-sm text-slate-600">لكل صف وشعبة ومادة رمز مستقل. اختر المادة والصف والشعبة، أو اختر مدير المدرسة للاطلاع فقط. عند تغيير الرمز يفقد الحساب السابق صلاحية السحابة. الرموز لا تُحفظ داخل ملف البرنامج.</p>
+            <p class="text-sm text-slate-600">يمكن تخصيص رمز مستقل لسجل واحد، أو رمز واحد لمعلم لديه عدة صفوف ومواد. حدد السجلات أدناه. مدير المدرسة له صلاحية اطلاع مستقلة. لا تحفظ الرموز داخل ملف البرنامج.</p>
             <label class="block text-sm font-bold">المادة أو الصلاحية
                 <select id="manageSubjectKey" onchange="onManageAccessSelectionChange()" class="w-full border rounded-xl p-2 mt-1"></select>
             </label>
@@ -1648,9 +1686,17 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 <select id="manageClassKey" onchange="onManageAccessSelectionChange()" class="w-full border rounded-xl p-2 mt-1"></select>
             </label>
             <p id="subjectAccessState" class="text-sm font-bold"></p>
+<div id="multiScopePanel">
+ <strong>تكليفات المعلم</strong>
+ <p class="text-xs">لاختيار عدة سجلات: اختر الصف والمادة أعلاه، ثم اضغط إضافة، وكرر ذلك. إن تركت القائمة فارغة سيستخدم السجل المحدد فقط.</p>
+ <div class="scope-buttons"><button id="scopeAdd" type="button" onclick="addTeacherDraft()">+ إضافة السجل إلى القائمة</button><button id="scopeClear" type="button" onclick="clearTeacherDraft()">مسح القائمة</button></div>
+ <div id="multiScopeDraftList"></div>
+ <div id="scopeExistingHint"></div>
+ <button id="scopeExtend" type="button" onclick="extendTeacherAssignments()" class="rounded-lg bg-teal-700 text-white font-bold p-2">إضافة القائمة إلى حساب المعلم المحدد (نفس الرمز)</button>
+</div>
 <div class="direct-share-box">
  <h3>رابط الدخول المباشر</h3>
- <p>يفتح الرابط المدرسة والصف والشعبة والمادة المحددة تلقائيًا. الرمز يُرسل منفصلًا.</p>
+ <p>يفتح الرابط السجل المحدد أولاً، ثم تظهر جميع تكليفات المعلم بعد الدخول. الرمز يُرسل منفصلًا.</p>
  <input id="subjectDirectLink" dir="ltr" readonly aria-label="الرابط المباشر" class="w-full border rounded-lg p-2 text-xs" />
  <div class="direct-share-buttons">
   <button type="button" id="copyDirectLinkButton" onclick="copySubjectDirectLink()" class="rounded-lg bg-teal-700 text-white px-3 py-2 font-bold">نسخ رابط الدخول</button>
@@ -1659,9 +1705,9 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
  <button type="button" onclick="showSelectedLinkQR()" class="rounded-lg bg-teal-700 text-white px-3 py-2 font-bold">QR رابط الدخول</button><p id="directLinkFeedback" role="status" aria-live="polite"></p>
 </div>
             <label class="block text-sm font-bold">الرمز الجديد (٨ أحرف أو أرقام على الأقل)
-                <label class="block text-sm">البريد الحقيقي للمعلم / المطّلع (لاستعادة الرمز، اختياري)<input type="email" id="managedRecoveryEmail" class="w-full border rounded-lg p-2" dir="ltr"></label>
                 <input type="password" id="newSubjectCode" autocomplete="new-password" class="w-full border rounded-xl p-2 mt-1" dir="ltr">
             </label>
+            <label class="block text-sm">البريد الحقيقي للمعلم / المطّلع (لاستعادة الرمز، اختياري)<input type="email" id="managedRecoveryEmail" class="w-full border rounded-lg p-2" dir="ltr"></label>
             <div class="flex flex-wrap gap-2">
                 <button onclick="generateSubjectCode()" class="bg-slate-100 border rounded-xl px-3 py-2 text-sm font-bold">اقتراح رمز قوي</button>
                 <button onclick="toggleSubjectCodeVisibility()" class="bg-slate-100 border rounded-xl px-3 py-2 text-sm font-bold">إظهار / إخفاء</button>
@@ -2015,10 +2061,10 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         </section>
         <section class="rounded-xl bg-emerald-50 p-3 space-y-3 mb-3">
             <h3 class="font-bold">صفوف وشعب المدرسة المفتوحة</h3>
-            <label class="block text-sm">قالب مهني للصف الجديد (راجع المواد قبل اعتمادها)<select id="catalogBranch" onchange="updateCatalogSpecialties()" class="w-full border p-2 rounded-lg"></select></label>
+            <div id="catalogVocationalOnly" hidden class="space-y-3"><label class="block text-sm">قالب مهني للصف الجديد (راجع المواد قبل اعتمادها)<select id="catalogBranch" onchange="updateCatalogSpecialties()" class="w-full border p-2 rounded-lg"></select></label>
             <label class="block text-sm">الاختصاص<select id="catalogSpecialty" class="w-full border p-2 rounded-lg"></select></label>
             <label class="block text-sm">الصف المهني<select id="catalogVocGrade" class="w-full border p-2 rounded-lg"><option value="0">الأول</option><option value="1">الثاني</option><option value="2">الثالث</option></select></label>
-            <button type="button" onclick="addVocationalClass()" class="bg-indigo-700 text-white rounded-lg p-2">إضافة صف مهني بمواده</button>
+            <button type="button" onclick="addVocationalClass()" class="bg-indigo-700 text-white rounded-lg p-2">إضافة صف مهني بمواده</button></div>
             <p id="schoolClassList" class="text-sm whitespace-pre-line"></p>
             <label class="block text-sm">اسم الصف والشعبة الجديدة <input id="newClassLabel" maxlength="64" placeholder="مثال: الثالث المتوسط - ب" class="w-full border rounded-lg p-2"></label>
             <label class="block text-sm">نسخ مواد صف موجود إلى الصف الجديد<select id="newClassTemplate" class="w-full border rounded-lg p-2"></select></label><button type="button" onclick="appendSchoolClass()" class="bg-emerald-700 text-white px-3 py-2 rounded-lg font-bold">إضافة الصف والشعبة</button>
@@ -2041,7 +2087,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 
     <script type="module">
         import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, collection, getDocs, getDocsFromServer, runTransaction, getDocFromServer, serverTimestamp, writeBatch, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, doc, collection, getDocs, getDocsFromServer, runTransaction, getDocFromServer, serverTimestamp, writeBatch, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, createUserWithEmailAndPassword, setPersistence, inMemoryPersistence, browserSessionPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
@@ -2106,6 +2152,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         const managedAccessLabel = (key, classKey) => key === PRINCIPAL_KEY ? "مدير المدرسة (اطلاع فقط)" : subjectForKey(key) + ' — ' + classForKey(classKey);
         let sessionUser = null, sessionRole = null, sessionSubject = null, sessionSubjectKey = null, sessionClassKey = null, sessionClass = null;
         let authGeneration = 0, accessBusy = false;
+        let sessionAssignments=[],multiScopeDraft=[],scopeSwitchBusy=false;
         const isOwner = () => false; // Legacy administrative controls are deliberately disabled for the platform owner.
         const isAdmin = () => sessionRole === 'admin' && !!sessionUser && !ownerAccount(sessionUser);
         const isTeacher = () => sessionRole === 'teacher' && !!sessionSubject && !!sessionClass;
@@ -2579,7 +2626,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             col_no: 'ت', col_name: 'اسم الطالب', rep_sub: 'الدروس', rep_note: 'الملاحظات',
             top_1: 'النصف الأول', top_2: 'نصف السنة', top_3: 'النصف الثاني',
             top_4: 'المعدل السنوي', top_5: 'امتحان الدور الأول', top_6: 'نهائية الدور الأول',
-            bot_1: 'ت ١', bot_2: 'ت ٢', bot_3: 'ك ١', bot_4: 'المعدل',
+            bot_1: 'تشرين الأول', bot_2: 'تشرين الثاني', bot_3: 'كانون الأول', bot_4: 'المعدل',
             bot_5: 'آذار', bot_6: 'نيسان', bot_7: 'أيار', bot_8: 'المعدل'
         };
 
@@ -3522,9 +3569,9 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             const finalExamTitle = getCurrentHeaderLabel('top_5', 'الامتحان النهائي');
 
             const optionsSpec = [
-                { value: '0', label: `${getCurrentHeaderLabel('bot_1', 'ت ١')} (${term1Title})` },
-                { value: '1', label: `${getCurrentHeaderLabel('bot_2', 'ت ٢')} (${term1Title})` },
-                { value: '2', label: `${getCurrentHeaderLabel('bot_3', 'ك ١')} (${term1Title})` },
+                { value: '0', label: `${getCurrentHeaderLabel('bot_1', 'تشرين الأول')} (${term1Title})` },
+                { value: '1', label: `${getCurrentHeaderLabel('bot_2', 'تشرين الثاني')} (${term1Title})` },
+                { value: '2', label: `${getCurrentHeaderLabel('bot_3', 'كانون الأول')} (${term1Title})` },
                 { value: '3', label: midtermTitle },
                 { value: '4', label: `${getCurrentHeaderLabel('bot_5', 'آذار')} (${term2Title})` },
                 { value: '5', label: `${getCurrentHeaderLabel('bot_6', 'نيسان')} (${term2Title})` },
@@ -5263,13 +5310,18 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             }
         }
 
+        function friendlyEntryHeader(key,value){
+            const labels={bot_1:['ت ١','تشرين الأول'],bot_2:['ت ٢','تشرين الثاني'],bot_3:['ك ١','كانون الأول']};
+            const item=labels[key];
+            return item&&normalizeWesternDigits(String(value??'')).replace(/\s+/g,'')===normalizeWesternDigits(item[0]).replace(/\s+/g,'')?item[1]:value;
+        }
         function syncHeaderInputsFromState() {
             for (let key in customHeaders) {
                 let el = document.getElementById('head_' + key);
                 if (el) {
-                    el.value = customHeaders[key];
+                    el.value = friendlyEntryHeader(key,customHeaders[key]);
                     const span = el.parentElement.querySelector('.print-header-text');
-                    if (span) span.innerText = customHeaders[key];
+                    if (span) span.innerText = el.value;
                 }
             }
             syncBulkGradesOptions();
@@ -6684,7 +6736,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 vertical('معدل الفصل الثاني','rep-second',2)+vertical('معدل السعي السنوي','rep-annual',2)+
                 group('الدور الأول',2,'rep-first')+group('الدور الثاني',2,'rep-second')+
                 '<th rowspan="2" class="rep-note">'+html(customHeaders.rep_note||'الملاحظات')+'</th></tr>'+
-                '<tr>'+[month('bot_1','ت ١','تشرين الأول'),month('bot_2','ت ٢','تشرين الثاني'),month('bot_3','ك ١','كانون الأول')].map(x=>vertical(x,'rep-first')).join('')+
+                '<tr>'+[month('bot_1','تشرين الأول','تشرين الأول'),month('bot_2','تشرين الثاني','تشرين الثاني'),month('bot_3','كانون الأول','كانون الأول')].map(x=>vertical(x,'rep-first')).join('')+
                 [customHeaders.bot_5||'آذار',customHeaders.bot_6||'نيسان',customHeaders.bot_7||'أيار'].map(x=>vertical(x,'rep-second')).join('')+
                 vertical('الامتحان النهائي','rep-exam')+vertical('الدرجة النهائية','rep-final')+
                 vertical('امتحان الدور الثاني','rep-exam')+vertical('الدرجة النهائية','rep-final')+'</tr>';
@@ -6786,11 +6838,16 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             const classSelect = document.getElementById('classSectionSelect');
             classSelect.disabled = teacher;
             if (teacher) { sub.value = sessionSubject; classSelect.value = sessionClass; }
+            const bar=schoolUI('teacherAssignmentsBar');bar.hidden=!teacher;
+            if(teacher){
+                setOptions(schoolUI('teacherAssignmentSelect'),sessionAssignments.map(p=>[p.classKey+'--'+p.key,managedAccessLabel(p.key,p.classKey)]),sessionClassKey+'--'+sessionSubjectKey);
+                schoolUI('teacherAssignmentCount').textContent=sessionAssignments.length+' سجل مخصص لك';
+            }
             document.querySelectorAll('.header-input, .student-name-input, #teacherNameEntry, #principalNameEntry, #schoolNameInput, #directorateInput, #classGuideInput')
                 .forEach(el => { el.readOnly = teacher || viewer; });
             ['maxFailureAllowed', 'decisionGraceMode'].forEach(id => { document.getElementById(id).disabled = viewer; });
             document.getElementById('copyOwnTeacherLink').hidden=!teacher;schoolUI('myTeacherQR').hidden=!teacher;
-            document.getElementById('accessRoleLabel').textContent = teacher ? 'معلم: ' + sessionSubject + ' — ' + sessionClass : viewer ? 'مدير المدرسة — اطلاع فقط' : (isOwner() ? 'المدير العام للنظام' : 'مدير البرنامج');
+            document.getElementById('accessRoleLabel').textContent = teacher ? (sessionAssignments.length>1?'المعلم / المدرس — '+sessionAssignments.length+' سجلات':'معلم: ' + sessionSubject + ' — ' + sessionClass) : viewer ? 'مدير المدرسة — اطلاع فقط' : (isOwner() ? 'المدير العام للنظام' : 'مدير البرنامج');
         }
         async function optionalRouteRead(ref){
             try{return await getDocFromServer(ref);}
@@ -6808,7 +6865,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 location.reload(); return;
             }
             if (!user) {
-                sessionUser = null; sessionRole = null; sessionSubject = null; sessionSubjectKey = null; sessionClassKey = null; sessionClass = null; sessionStudentId = null; studentAccessMeta = null;
+                sessionAssignments=[];sessionUser = null; sessionRole = null; sessionSubject = null; sessionSubjectKey = null; sessionClassKey = null; sessionClass = null; sessionStudentId = null; studentAccessMeta = null;
                 appEl.hidden = true; gate.hidden = false;
                 document.getElementById('loginButton').disabled = false;
                 if(schoolUI('loginStatus').textContent==='جاري التحقق من جلسة الدخول…')loginStatus('');
@@ -6830,13 +6887,18 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 else {
                     const roleSnap = await getDocFromServer(schoolDoc(ROLES_COLLECTION, user.uid));
                     key = roleSnap.exists() ? roleSnap.data().subjectKey : null;
-                    if (subjectForKey(key)) {
-                        classKey = roleSnap.data().classKey;
-                        if (!classForKey(classKey)||!visibleClasses().includes(classForKey(classKey))||!subjectsForClass(classForKey(classKey)).includes(subjectForKey(key))) throw new Error('legacy-teacher-code');
-                        const route = await getDocFromServer(managedAccessRef(key, classKey));
-                        const routeData = route.exists() ? route.data() : {};
-                        if (routeData.enabled !== true || routeData.uid !== user.uid) throw new Error('unauthorized');
-                        role = 'teacher';
+                    if (roleSnap.exists() && (subjectForKey(key)||Array.isArray(roleSnap.data().scopes))) {
+                        const roleData=roleSnap.data();
+                        const assignments=await verifiedTeacherAssignments(roleData,user.uid);
+                        if(!assignments.length)throw Error('legacy-teacher-code');
+                        const direct=directAccessScope();
+                        const requested=direct?.role==='teacher'?assignments.find(p=>p.key===direct.key&&p.classKey===direct.classKey):null;
+                        if(direct?.role==='teacher'&&!requested)throw Error('direct-scope-mismatch');
+                        const chosen=requested||assignments.find(p=>p.key===key&&p.classKey===roleData.classKey)||assignments[0];
+                        if(chosen.key!==roleData.subjectKey||chosen.classKey!==roleData.classKey)
+                            await changeTeacherActiveScope(user.uid,chosen,roleData);
+                        sessionAssignments=assignments;
+                        key=chosen.key;classKey=chosen.classKey;role='teacher';
                     } else {
                         const route = await optionalRouteRead(managedAccessRef(PRINCIPAL_KEY));
                         const routeData = route?.exists() ? route.data() : {};
@@ -6884,7 +6946,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 appEl.hidden = true; gate.hidden = false;
                 document.getElementById('loginButton').disabled = false;
                 await signOut(auth);
-                loginStatus(error?.message === 'direct-scope-mismatch' ? 'هذا الحساب لا يطابق الصف والمادة المحددين في الرابط. استخدم الرمز المخصص لهذا الرابط، أو عد لخيارات الدخول الأخرى.' : error?.message === 'legacy-teacher-code' ? 'الرمز القديم غير مخصص لشعبة محددة. اطلب من مالك البرنامج رمز الصف والمادة الجديد.' : 'تعذر التحقق من الصلاحية. تأكد من تفعيل الرمز والاتصال بالإنترنت.');
+                loginStatus(error?.message==='pending-other-assignment'?'توجد تغييرات غير متزامنة لسجل آخر. افتح رابطه أولاً وأكمل الحفظ.':error?.message === 'direct-scope-mismatch' ? 'هذا الحساب لا يطابق الصف والمادة المحددين في الرابط. استخدم الرمز المخصص لهذا الرابط، أو عد لخيارات الدخول الأخرى.' : error?.message === 'legacy-teacher-code' ? 'الرمز القديم غير مخصص لشعبة محددة. اطلب من مالك البرنامج رمز الصف والمادة الجديد.' : 'تعذر التحقق من الصلاحية. تأكد من تفعيل الرمز والاتصال بالإنترنت.');
             }
         }
 
@@ -8429,7 +8491,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
             schoolUI('directAccessScope').textContent=scope.role==='teacher'?classForKey(scope.classKey)+' — '+subjectLabel(subjectForKey(scope.key),classForKey(scope.classKey)):'الاطلاع على الدرجات والسجلات فقط';
             schoolUI('directAccessInfo').hidden=false;
             schoolUI('accessGate').classList.add('direct-invite-mode');
-            schoolUI('loginButton').textContent=scope.role==='teacher'?'دخول إلى سجل المادة':'دخول إلى السجلات';
+            schoolUI('loginButton').textContent=scope.role==='teacher'?'دخول إلى سجلاتي':'دخول إلى السجلات';
         }
 
         async function initializeLogin() {
@@ -8547,7 +8609,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
         window.openSubjectAccessPanel = function() {
             if (!isAdmin()) return;
             document.getElementById('subjectAccessPanel').hidden = false;
-            resetIssuedCopy();
+            resetIssuedCopy();multiScopeDraft=[];renderTeacherDraft();
             const classKey = keyForClass(document.getElementById('classSectionSelect').value);
             if (classKey) {document.getElementById('manageClassKey').value = classKey;document.getElementById('manageClassKey').dispatchEvent(new Event('change'));}
             const currentKey=keyForSubject(document.getElementById('subjectSelect').value);
@@ -8560,9 +8622,85 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
         window.closeSubjectAccessPanel = function() {
             if (accessBusy) return;
             document.getElementById('newSubjectCode').value = '';
-            resetIssuedCopy();document.getElementById('subjectAccessPanel').hidden = true;
+            resetIssuedCopy();multiScopeDraft=[];renderTeacherDraft();document.getElementById('subjectAccessPanel').hidden = true;
         };
-        function selectedTeacherScope() {
+        function validTeacherPair(p){
+            return p&&typeof p.key==='string'&&typeof p.classKey==='string'&&!!subjectForKey(p.key)&&visibleClasses().includes(classForKey(p.classKey))&&subjectsForClass(classForKey(p.classKey)).includes(subjectForKey(p.key));
+        }
+        function uniqueTeacherPairs(items){
+            return [...new Map(items.filter(validTeacherPair).map(p=>[p.classKey+'--'+p.key,{key:p.key,classKey:p.classKey}])).values()];
+        }
+        function roleTeacherPairs(data){
+            return uniqueTeacherPairs([...(Array.isArray(data.scopes)?data.scopes:[]),{key:data.subjectKey,classKey:data.classKey}]);
+        }
+        async function verifiedTeacherAssignments(data,uid){
+            const pairs=roleTeacherPairs(data);
+            if(pairs.length>60)throw Error('too-many-assignments');
+            const checks=await Promise.all(pairs.map(async p=>{
+                const snap=await optionalRouteRead(managedAccessRef(p.key,p.classKey));
+                return snap?.exists()&&snap.data().enabled===true&&snap.data().uid===uid?p:null;
+            }));
+            return checks.filter(Boolean);
+        }
+        function teacherPendingForAnotherScope(uid,p){
+            const prefix=legacySchool?"qasim_test_school_grades_20261222_teacher_"+uid+"_":"qasim_test_school_grades_20261222_school_"+schoolId+"_teacher_"+uid+"_";
+            // Never switch away from unsent grade or parent-mirror work.
+            for(const suffix of ['pending_cloud_v2','student_mirror_v1']){
+                const rows=JSON.parse(localStorage.getItem(prefix+suffix)||'[]');
+                if(Array.isArray(rows)&&rows.some(x=>x.cls!==classForKey(p.classKey)||x.sub!==subjectForKey(p.key)))return true;
+            }
+            return false;
+        }
+        async function changeTeacherActiveScope(uid,p,old){
+            if(!validTeacherPair(p)||!roleTeacherPairs(old).some(x=>x.key===p.key&&x.classKey===p.classKey))throw Error('unauthorized');
+            if(teacherPendingForAnotherScope(uid,p))throw Error('pending-other-assignment');
+            await updateDoc(schoolDoc(ROLES_COLLECTION,uid),{subjectKey:p.key,classKey:p.classKey});
+            const confirmed=await getDocFromServer(schoolDoc(ROLES_COLLECTION,uid));
+            if(!confirmed.exists()||confirmed.data().subjectKey!==p.key||confirmed.data().classKey!==p.classKey)throw Error('scope-not-confirmed');
+        }
+        window.switchTeacherAssignment=async function(value){
+            if(!isTeacher()||scopeSwitchBusy)return;
+            const p=sessionAssignments.find(x=>x.classKey+'--'+x.key===value);
+            const select=schoolUI('teacherAssignmentSelect');
+            if(!p||p.key===sessionSubjectKey&&p.classKey===sessionClassKey)return;
+            scopeSwitchBusy=true;select.disabled=true;schoolUI('protectedApp').inert=true;
+            try{
+                persistLocally();
+                if(storageFailure||!await flushPending()||readPending().length||readStudentMirrorJobs().length)throw Error('أكمل مزامنة السجل الحالي قبل الانتقال.');
+                const snap=await getDocFromServer(schoolDoc(ROLES_COLLECTION,sessionUser.uid));
+                if(!snap.exists())throw Error('الرمز غير مفعل.');
+                await changeTeacherActiveScope(sessionUser.uid,p,snap.data());
+                location.assign(buildDirectAccessLink(schoolId,'teacher',p.classKey,p.key));
+            }catch(e){alert(e.message==='pending-other-assignment'?'توجد تغييرات غير متزامنة من سجل آخر؛ افتحه وأكمل الحفظ.':(e.message||'تعذر فتح التكليف.'));select.value=sessionClassKey+'--'+sessionSubjectKey;}
+            finally{scopeSwitchBusy=false;select.disabled=false;schoolUI('protectedApp').inert=false;}
+        };
+        function renderTeacherDraft(){
+            const list=schoolUI('multiScopeDraftList');list.replaceChildren();
+            for(const p of multiScopeDraft){
+                const row=document.createElement('div');row.className='scope-item';
+                const label=document.createElement('span');label.textContent=managedAccessLabel(p.key,p.classKey);
+                const remove=document.createElement('button');remove.type='button';remove.textContent='إزالة';remove.disabled=accessBusy;
+                remove.onclick=()=>{if(accessBusy)return;multiScopeDraft=multiScopeDraft.filter(x=>x.key!==p.key||x.classKey!==p.classKey);renderTeacherDraft();};
+                row.append(label,remove);list.appendChild(row);
+            }
+            schoolUI('scopeClear').disabled=accessBusy||!multiScopeDraft.length;
+            schoolUI('scopeAdd').disabled=accessBusy;
+            schoolUI('scopeExtend').disabled=accessBusy||!multiScopeDraft.length;
+            schoolUI('setCodeButton').textContent=multiScopeDraft.length>1?'إنشاء رمز واحد للتكليفات':'تعيين / تغيير الرمز';
+        }
+        window.addTeacherDraft=function(){
+            if(!isAdmin()||accessBusy)return;
+            const p=selectedTeacherScope();if(!validTeacherPair(p))return manageStatus('اختر مادة وصفاً صالحين.');
+            if(multiScopeDraft.length>=60)return manageStatus('الحد الأقصى 60 سجلًا للحساب الواحد.');
+            multiScopeDraft=uniqueTeacherPairs([...multiScopeDraft,p]);renderTeacherDraft();
+        };
+        window.clearTeacherDraft=function(){if(!isAdmin()||accessBusy)return;multiScopeDraft=[];renderTeacherDraft();};
+        async function selectManagerAnchor(p){
+            schoolUI('manageClassKey').value=p.classKey;
+            schoolUI('manageClassKey').dispatchEvent(new Event('change'));
+            schoolUI('manageSubjectKey').value=p.key;
+        }
+                function selectedTeacherScope() {
             return { key: document.getElementById('manageSubjectKey').value, classKey: document.getElementById('manageClassKey').value };
         }
         window.onManageAccessSelectionChange = function() {
@@ -8578,7 +8716,8 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
             if (!isAdmin()) return;
             const { key, classKey } = selectedTeacherScope();
             refreshDirectShare();
-            document.getElementById('manageClassRow').hidden = key === PRINCIPAL_KEY;
+            document.getElementById('manageClassRow').hidden = key === PRINCIPAL_KEY;schoolUI('multiScopePanel').hidden=key===PRINCIPAL_KEY;schoolUI('scopeExistingHint').textContent='';
+            schoolUI('setCodeButton').textContent=key!==PRINCIPAL_KEY&&multiScopeDraft.length>1?'إنشاء رمز واحد للتكليفات':'تعيين / تغيير الرمز';
             const el = document.getElementById('subjectAccessState');
             document.getElementById('prepareSubjectButton').hidden = key === PRINCIPAL_KEY;
             el.textContent = 'جاري التحقق…';
@@ -8586,12 +8725,19 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
                 const snap = await getDocFromServer(managedAccessRef(key, classKey));
                 if (!same({ key, classKey }, selectedTeacherScope())) return;
                 el.textContent = snap.exists() && snap.data().enabled === true ? 'الرمز مفعّل' : 'لا يوجد رمز مفعّل';
+                if(key!==PRINCIPAL_KEY&&snap.exists()&&snap.data().enabled===true){
+                    const role=await getDocFromServer(schoolDoc(ROLES_COLLECTION,snap.data().uid));
+                    if(same({key,classKey},selectedTeacherScope())&&role.exists()){
+                        const count=(await verifiedTeacherAssignments(role.data(),snap.data().uid)).length;
+                        if(same({key,classKey},selectedTeacherScope()))schoolUI('scopeExistingHint').textContent='الحساب المحدد: '+count+' سجل نشط. لإضافة سجل إليه أضفه للقائمة ثم عد لاختيار أحد سجلات الحساب واضغط إضافة القائمة.';
+                    }
+                }
             } catch (_) { el.textContent = 'تعذر الاتصال بالسحابة.'; }
         };
         function setAccessBusy(busy) {
             accessBusy = busy;
             ['setCodeButton','prepareSubjectButton','disableCodeButton','manageSubjectKey','manageClassKey','newSubjectCode']
-                .forEach(id => { document.getElementById(id).disabled = busy; });
+                .forEach(id => { document.getElementById(id).disabled = busy; });renderTeacherDraft();
         }
         window.toggleSubjectCodeVisibility = function() {
             if (!isAdmin()) return;
@@ -8650,11 +8796,13 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
         }
         window.setSubjectCode = async function() {
             if (!isAdmin() || accessBusy) return;
-            const { key, classKey } = selectedTeacherScope();
-            if (key !== PRINCIPAL_KEY && (!subjectForKey(key) || !classForKey(classKey) || !subjectsForClass(classForKey(classKey)).includes(subjectForKey(key)))) return manageStatus('اختر الصف والشعبة والمادة.');
+            const selected=selectedTeacherScope();
+            const pairs=selected.key===PRINCIPAL_KEY?[]:uniqueTeacherPairs(multiScopeDraft.length?multiScopeDraft:[selected]);
+            const {key,classKey}=pairs[0]||selected;
+            if (key !== PRINCIPAL_KEY && (!pairs.length||!subjectForKey(key) || !classForKey(classKey) || !subjectsForClass(classForKey(classKey)).includes(subjectForKey(key)))) return manageStatus('اختر الصف والشعبة والمادة.');
             const code = document.getElementById('newSubjectCode').value;
             if (code.length < 8 || code.length > 128 || /^\s+$/.test(code)) return manageStatus('اختر رمزاً قوياً لا يقل عن ٨ أحرف أو أرقام، والأفضل ١٢ فأكثر.');
-            if (!confirm('تعيين رمز جديد لـ ' + managedAccessLabel(key, classKey) + '؟ سيتوقف الرمز السابق إن وجد.')) return;
+            if (!confirm(pairs.length>1?'إنشاء حساب واحد لـ '+pairs.length+' سجلات؟ لا تستبدل الحسابات النشطة؛ استخدم إضافة القائمة للحساب الموجود.':'تعيين رمز جديد لـ ' + managedAccessLabel(key, classKey) + '؟ سيتوقف الرمز السابق لهذا السجل إن وجد.')) return;
             resetIssuedCopy();setAccessBusy(true);
             let secondaryApp = null, secondaryAuth = null;
             try {
@@ -8663,7 +8811,10 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
                 if (key !== PRINCIPAL_KEY) {
                     registryRef = await teacherCodeRegistryRef(code);
                     if ((await getDocFromServer(registryRef)).exists()) throw new Error('duplicate-teacher-code');
-                    await prepareSubjectRecords(key, classKey);
+                    if(pairs.length>1){
+                        for(const p of pairs){const r=await getDocFromServer(managedAccessRef(p.key,p.classKey));if(r.exists()&&r.data().enabled===true)throw Error('scope-already-active');}
+                    }
+                    for(const p of pairs)await prepareSubjectRecords(p.key,p.classKey);
                 }
                 const rand = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2,'0')).join('');
                 const recovery=document.getElementById('managedRecoveryEmail').value.trim();
@@ -8678,22 +8829,61 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
                 await runTransaction(db, async tx => {
                     if (registryRef) {
                         if ((await tx.get(registryRef)).exists()) throw new Error('duplicate-teacher-code');
+                        if(pairs.length>1)for(const p of pairs){const r=await tx.get(managedAccessRef(p.key,p.classKey));if(r.exists()&&r.data().enabled===true)throw Error('scope-already-active');}
                         tx.set(registryRef, { scope: teacherRouteId(key, classKey), uid, updatedAt: serverTimestamp() });
-                        tx.set(schoolDoc(ROLES_COLLECTION, uid), { subjectKey: key, classKey });
-                    }
-                    tx.set(managedAccessRef(key, classKey), { uid, email, enabled: true, updatedAt: serverTimestamp() });
+                        tx.set(schoolDoc(ROLES_COLLECTION, uid), { subjectKey: key, classKey, scopes:pairs });
+                        for(const p of pairs)tx.set(managedAccessRef(p.key,p.classKey),{uid,email,enabled:true,updatedAt:serverTimestamp()});
+                    }else tx.set(managedAccessRef(key, classKey), { uid, email, enabled: true, updatedAt: serverTimestamp() });
                 });
                 manageStatus('تم تعيين الرمز. سجّله بأمان قبل إغلاق النافذة، وشاركه مع ' + (key === PRINCIPAL_KEY ? 'مدير المدرسة فقط.' : 'معلم هذه المادة في الصف والشعبة المختارين فقط.'));
+                multiScopeDraft=[];renderTeacherDraft();
+                if(key!==PRINCIPAL_KEY)await selectManagerAnchor({key,classKey});
+                schoolUI('newSubjectCode').value=code;
                 await showSubjectAccessState();
                 schoolUI('copyIssuedCodeButton').disabled=false;
                 schoolUI('directLinkFeedback').textContent='تم التعيين. انسخ الرابط والرمز بشكل منفصل.';
             } catch(error) {
-                manageStatus(error?.message === 'duplicate-teacher-code' ? 'هذا الرمز مستخدم أو سبق تخصيصه لمعلم. اختر رمزاً مختلفاً، ولم تتغير صلاحية الرمز الحالي.' : 'تعذر تعيين الرمز. تحقق من نشر قواعد الحماية والاتصال. ' + (error.code || ''));
+                manageStatus(error?.message === 'scope-already-active' ? 'يوجد سجل مرتبط بحساب معلم نشط. اختر سجلات غير مخصصة أو أضفها إلى الحساب الموجود.' : error?.message === 'duplicate-teacher-code' ? 'هذا الرمز مستخدم أو سبق تخصيصه لمعلم. اختر رمزاً مختلفاً، ولم تتغير صلاحية الرمز الحالي.' : 'تعذر تعيين الرمز. تحقق من نشر قواعد الحماية والاتصال. ' + (error.code || ''));
             } finally {
                 if (secondaryAuth) { try { await signOut(secondaryAuth); } catch(_) {} }
                 if (secondaryApp) { try { await deleteApp(secondaryApp); } catch(_) {} }
                 setAccessBusy(false);
             }
+        };
+        window.extendTeacherAssignments=async function(){
+            if(!isAdmin()||accessBusy)return;
+            const anchor=selectedTeacherScope(),targets=uniqueTeacherPairs(multiScopeDraft);
+            if(!validTeacherPair(anchor)||!targets.length)return manageStatus('اختر أحد سجلات الحساب الموجود وأضف التكليفات للقائمة.');
+            if(!confirm('إضافة '+targets.length+' سجل إلى حساب المعلم المحدد دون تغيير رمزه؟'))return;
+            resetIssuedCopy();setAccessBusy(true);
+            try{
+                const ar=await getDocFromServer(managedAccessRef(anchor.key,anchor.classKey));
+                if(!ar.exists()||ar.data().enabled!==true)throw Error('اختر سجلاً مرتبطاً بحساب مفعّل.');
+                const account=ar.data();
+                for(const p of targets){
+                    const r=await getDocFromServer(managedAccessRef(p.key,p.classKey));
+                    if(r.exists()&&r.data().enabled===true&&r.data().uid!==account.uid)throw Error('يوجد سجل مخصص لمعلم آخر. أوقف صلاحيته أولاً إن أردت إعادة تكليفه.');
+                    await prepareSubjectRecords(p.key,p.classKey);
+                }
+                await runTransaction(db,async tx=>{
+                    const a=await tx.get(managedAccessRef(anchor.key,anchor.classKey));
+                    if(!a.exists()||a.data().enabled!==true||a.data().uid!==account.uid)throw Error('تغير الحساب، أعد المحاولة.');
+                    const roleRef=schoolDoc(ROLES_COLLECTION,account.uid),role=await tx.get(roleRef);
+                    if(!role.exists())throw Error('حساب المعلم غير موجود.');
+                    const r=role.data(),stored=[...(Array.isArray(r.scopes)?r.scopes:[]),{key:r.subjectKey,classKey:r.classKey},anchor,...targets];
+                    const pairs=[...new Map(stored.filter(p=>p&&typeof p.key==='string'&&typeof p.classKey==='string'&&subjectForKey(p.key)&&classForKey(p.classKey)).map(p=>[p.classKey+'--'+p.key,{key:p.key,classKey:p.classKey}])).values()];
+                    if(pairs.length>60)throw Error('الحد الأقصى 60 سجلًا.');
+                    for(const p of targets){
+                        const s=await tx.get(managedAccessRef(p.key,p.classKey));
+                        if(s.exists()&&s.data().enabled===true&&s.data().uid!==account.uid)throw Error('تغير تخصيص أحد السجلات، أعد المحاولة.');
+                    }
+                    tx.update(roleRef,{scopes:pairs});
+                    for(const p of targets)tx.set(managedAccessRef(p.key,p.classKey),{uid:account.uid,email:account.email,enabled:true,updatedAt:serverTimestamp()});
+                });
+                multiScopeDraft=[];renderTeacherDraft();await showSubjectAccessState();
+                manageStatus('أضيفت التكليفات دون تغيير الرمز. يفتح المعلم الرابط المعتاد ثم يحدّث الصفحة.');
+            }catch(e){manageStatus('تعذر إضافة التكليفات: '+(e.message||e.code));}
+            finally{setAccessBusy(false);}
         };
         window.disableSubjectCode = async function() {
             if (!isAdmin() || accessBusy) return;
@@ -9507,7 +9697,8 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
         function refreshCatalogTools(){
           if(!schoolConfig)return;
           setOptions(schoolUI('catalogClassScope'),classesList.map(c=>[keyForClass(c),c+((schoolConfig.classArchived||[]).includes(keyForClass(c))?' (مؤرشف)':'')]));
-          populateBranches('catalogBranch','catalogSpecialty');
+          schoolUI('catalogVocationalOnly').hidden=schoolConfig.stage!=='vocational';
+          if(schoolConfig.stage==='vocational')populateBranches('catalogBranch','catalogSpecialty');
           showClassCurriculum();
         }
         window.showClassCurriculum=function(){
@@ -9612,6 +9803,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
           });
         };
         window.addVocationalClass=async function(){
+          if(!isAdmin()||schoolConfig?.stage!=='vocational')return;
           const b=schoolUI('catalogBranch').value,sp=schoolUI('catalogSpecialty').value,i=Number(schoolUI('catalogVocGrade').value);
           const section=prompt('اسم الشعبة','أ');if(section===null)return;
           let name;try{name=safeSchoolLabel(ordinal[i]+' المهني - '+sp+' - '+section);}catch(e){schoolStatus(e.message);return;}
