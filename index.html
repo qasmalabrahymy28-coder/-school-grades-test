@@ -540,8 +540,8 @@
           --ctl-cream-soft:#fffaed;
           --ctl-lilac:#f1ecf9;
           --ctl-rose:#fff0f0;
-          -webkit-print-color-adjust:exact;
-          print-color-adjust:exact;
+          -webkit-print-color-adjust:economy;
+          print-color-adjust:economy;
         }
         #reportsContainer .ctl-sheet .ctl-heading-main{
           background-color:var(--ctl-sky-soft)!important;color:#142b43!important;
@@ -625,7 +625,7 @@
         }
         @media print{
           #reportsContainer .ctl-sheet, #subjectTable{
-            -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+            -webkit-print-color-adjust:economy!important;print-color-adjust:economy!important;
           }
           #reportsContainer .ctl-sheet .ctl-stamp,
           #reportsContainer .ctl-sheet .ctl-logo{filter:none!important}
@@ -722,7 +722,260 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
  .ctl-comprehensive .ctl-footer{margin-top:4mm!important}
  #studentReportsContainer:has(.ctl-comprehensive){display:block!important}
 }
-</style></head>
+</style>
+<style id="privateWorkspaceRedesign">
+@media screen {
+  body {background:#eef3f8}
+  #protectedApp {max-width:1600px;margin-inline:auto}
+  #protectedApp .workspace-header {background:#112d49;color:#fff;border-radius:16px;overflow:visible;margin-bottom:15px;box-shadow:0 4px 16px #18344e18}
+  .workspace-top,.workspace-navrow {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px;flex-wrap:wrap}
+  .workspace-brand,.workspace-account,.workspace-admin,.workspace-nav {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .workspace-brand {flex-wrap:nowrap;gap:12px}
+  .workspace-mark {background:#e0f3f5;color:#116d77;height:44px;width:44px;display:grid;place-items:center;border-radius:11px;font-size:29px;flex-shrink:0}
+  .workspace-brand h1 {font-size:clamp(17px,1.35vw,23px);font-weight:800;line-height:1.45;margin:0}
+  .workspace-brand p {font-size:11px;color:#c2d2e1;margin:3px 0 0}
+  .workspace-account > div {background:#213f59;border:1px solid #496176;padding:6px 9px;border-radius:8px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .workspace-account label {color:#e2edf6}
+  .workspace-account input {background:#102940;border:1px solid #577085;color:#fff;border-radius:6px;padding:4px;width:128px;text-align:center}
+  .workspace-account button {background:#375772;color:white;padding:5px 8px;border-radius:6px}
+  .workspace-account #accessRoleLabel {background:#375570;color:#fff}
+  .workspace-navrow {background:#fff;color:#18364d;border-radius:0 0 16px 16px;padding:9px 14px;border:1px solid #dce4ec;border-top:0;gap:10px}
+  .workspace-nav {gap:5px}
+  .workspace-nav button,.workspace-admin > button,.workspace-admin summary {background:transparent;color:#40566a;border:1px solid transparent;box-shadow:none;border-radius:8px;padding:10px 12px;font-weight:700;font-size:13px;opacity:1;white-space:normal}
+  .workspace-nav button:hover,.workspace-admin > button:hover,.workspace-admin summary:hover {background:#eef5f8;color:#087582}
+  #protectedApp:has(#tab-entry:not(.hidden)) #btn-entry,
+  #protectedApp:has(#tab-report:not(.hidden)):has(#controlDocKind option[value="report"]:checked) #btn-report,
+  #protectedApp:has(#tab-report:not(.hidden)):not(:has(#controlDocKind option[value="report"]:checked)) #btn-control {background:#0c7885;color:#fff;border-color:#0c7885}
+  .workspace-admin > button:last-child {color:#9c3a41}
+  .workspace-menu {position:relative}
+  .workspace-menu summary {cursor:pointer;list-style:none;display:flex;align-items:center;gap:5px}
+  .workspace-menu summary::-webkit-details-marker {display:none}
+  .workspace-menu[open] > div {position:absolute;z-index:60;inset-inline-end:0;top:calc(100% + 8px);min-width:220px;max-width:calc(100vw - 48px);background:#fff;border:1px solid #d8e2e9;box-shadow:0 8px 24px #17334e26;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:5px}
+  .workspace-menu > div button {text-align:start;width:100%;white-space:normal;justify-content:flex-start}
+  .workspace-admin .workspace-menu > div button {background:#f1f6f8;color:#214159;font-size:13px;padding:10px;border-radius:6px}
+  #tab-entry > :not([hidden]) ~ :not([hidden]) {margin-top:12px}
+  .workspace-toolbar {background:white;border:1px solid #dbe4ec;border-radius:13px;padding:13px 16px;box-shadow:0 2px 8px #18344e08}
+  .workspace-toolbar-top {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #e5edf3}
+  .workspace-toolbar h2 {font-size:19px;font-weight:800;color:#193951;margin:0}
+  .workspace-filters {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .workspace-filters label {display:block;font-size:12px;color:#52687a;margin:0 0 5px;font-weight:700}
+  .workspace-filters select {min-height:36px;min-width:210px;max-width:100%;padding:6px 10px;border:1px solid #cddae4;background:#f7fafc;border-radius:7px;color:#193951}
+  .workspace-actions,.workspace-actions-group {display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+  .workspace-actions {justify-content:space-between;padding-top:12px}
+  .workspace-actions button,.workspace-actions summary {display:inline-flex;align-items:center;justify-content:center;border:1px solid #d3e0e7;background:#fff;color:#264758;box-shadow:none;border-radius:7px;padding:8px 11px;min-height:36px;font-size:12px;font-weight:700;line-height:1.4}
+  .workspace-actions button:hover,.workspace-actions summary:hover {background:#eaf4f6;border-color:#95c2c8}
+  .workspace-actions .workspace-primary {background:#0c7885;color:#fff;border-color:#0c7885}
+  .workspace-actions #cloudSaveButton {background:#146b51;color:white;border-color:#146b51}
+  .workspace-actions .workspace-danger {color:#ac303a;border-color:#eed1d4;background:#fff5f5}
+  .workspace-actions button:disabled {opacity:.6;cursor:not-allowed}
+  #cellSelectionToolbar.workspace-selection {background:#fff;border:1px solid #dbe4ec;border-radius:13px;padding:10px 16px;gap:7px;box-shadow:0 2px 8px #18344e08}
+  .workspace-selection-heading {font-size:14px;color:#23435b}
+  .workspace-selection-row {border-color:#e1e8ee;gap:6px!important;justify-content:flex-start!important}
+  .workspace-selection-row > div {gap:5px!important}
+  .workspace-selection-row > span {font-size:11px!important;color:#64748b!important;font-weight:500!important;flex:1;min-width:200px}
+  #cellSelectionToolbar button {box-shadow:none;border-radius:6px;font-size:12px;padding:6px 10px;min-height:30px}
+  #cellSelectionToolbar button[onclick="selectAllGradeCells()"] {background:#eff5f8;color:#24485c;border-color:#d3e1e9}
+  #cellSelectionToolbar #toggleCellSelectModeBtn:not(.bg-emerald-700) {background:#eaf4f7;color:#0c6675;border:1px solid #b8d9df}
+  #cellSelectionToolbar button[onclick="clearSelectedGradeValues()"] {background:#fff3f3;color:#ad3641;border:1px solid #ebc8cc}
+  .workspace-register {border:1px solid #cbdbe5!important;border-radius:13px;box-shadow:0 2px 8px #18344e09}
+  .workspace-register-title {padding:10px 14px;background:#f7fafc;border-color:#dbe4ec;gap:8px}
+  .workspace-register-title h3 {color:#193951}
+  .workspace-table-scroll {overflow:auto;max-height:clamp(270px,64vh,780px);overscroll-behavior:contain;scrollbar-color:#adc1ce #eef3f8}
+  #subjectTable {min-width:1266px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+  #subjectTable thead {position:sticky;top:0;z-index:8}
+  #subjectTable thead th {border-color:#b8c9d6}
+  #subjectTable tbody td {border-color:#dce6ed}
+  #subjectTable tbody tr:nth-child(even) {background:#f7fafc}
+  #subjectTable tbody tr:hover {background:#eaf6f8}
+  #subjectTable thead tr:first-child > th:nth-child(-n+3),#subjectTable tbody td:nth-child(-n+3) {position:sticky;background:#f1f5f8;z-index:4}
+  #subjectTable thead tr:first-child > th:nth-child(-n+3) {z-index:9}
+  #subjectTable tbody td:nth-child(1),#subjectTable thead tr:first-child > th:nth-child(1) {right:0}
+  #subjectTable tbody td:nth-child(2),#subjectTable thead tr:first-child > th:nth-child(2) {right:36px}
+  #subjectTable tbody td:nth-child(3),#subjectTable thead tr:first-child > th:nth-child(3) {right:78px;box-shadow:-2px 0 4px #17334e12}
+  #subjectTable tbody td.name-cell-selected {background:#dbeafe!important;box-shadow:inset 0 0 0 2px #2563eb!important}
+  #subjectTable .student-name-input {background:transparent;font-size:13px}
+  #subjectTable input:focus,#subjectTable textarea:focus {outline:2px solid #167d8a;outline-offset:-2px}
+  #tab-report > .no-print {border:1px solid #dbe4ec;border-radius:13px;box-shadow:0 2px 8px #18344e08}
+  .workspace-header button:focus-visible,.workspace-menu summary:focus-visible,.workspace-toolbar button:focus-visible {outline:3px solid #39a7b6;outline-offset:2px}
+  @media(min-width:1400px) {
+    #subjectTable thead tr:first-child > th:nth-child(-n+3),#subjectTable tbody td:nth-child(-n+3) {position:static}
+  }
+  @media(max-width:680px) {
+    body {padding:8px!important}
+    .workspace-top,.workspace-navrow {padding:10px}
+    .workspace-brand h1 {font-size:16px}
+    .workspace-brand p {font-size:10px}
+    .workspace-nav {width:100%}
+    .workspace-nav button {flex:1;font-size:11px;padding:8px 5px}
+    .workspace-admin {width:100%}
+    .workspace-account {gap:6px}
+    .workspace-toolbar,.workspace-selection {padding:10px!important}
+    .workspace-filters {width:100%;gap:7px}
+    .workspace-filters > div {flex:1;min-width:135px}
+    .workspace-filters select {min-width:0;width:100%;font-size:12px}
+    .workspace-actions-group {width:100%}
+    .workspace-selection-row > span {min-width:100%}
+    #subjectTable .col-name {width:150px}
+    #subjectTable {min-width:1206px}
+    .workspace-table-scroll {max-height:65vh}
+  }
+}
+</style>
+
+<style id="generalReportPrintLayout">
+#reportPageLayoutOption[hidden]{display:none!important}
+@media screen{
+ .report-print-page{display:contents}
+}
+@page comprehensive-single {size:A4 portrait;margin:10mm 12mm!important}
+@page comprehensive-pair {size:A4 landscape;margin:10mm 12mm!important}
+@media print{
+ /* Do not force backgrounds: let the print dialog's Background graphics setting decide. */
+ html,body,body *{-webkit-print-color-adjust:economy!important;print-color-adjust:economy!important}
+ :is(#reportsContainer,#studentReportsContainer):has(.report-print-page){
+  display:block!important;margin:0!important;padding:0!important;overflow:visible!important;
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-page{
+  display:grid!important;width:100%!important;box-sizing:border-box!important;min-width:0!important;
+  margin:0!important;padding:0!important;gap:4mm;align-items:stretch;
+  break-inside:avoid-page!important;page-break-inside:avoid!important;
+  break-after:page!important;page-break-after:always!important;
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-page:last-child{break-after:auto!important;page-break-after:auto!important}
+ .report-print-single{page:comprehensive-single;grid-template-columns:minmax(0,1fr);min-height:273mm}
+ .report-print-pair{page:comprehensive-pair;grid-template-columns:repeat(2,minmax(0,1fr));min-height:186mm}
+ :is(#reportsContainer,#studentReportsContainer) .report-print-page>.ctl-comprehensive{
+  page:auto!important;break-after:auto!important;page-break-after:auto!important;
+  break-before:auto!important;page-break-before:auto!important;
+  display:flex!important;flex-direction:column!important;gap:2.5mm;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  margin:0!important;padding:3mm!important;
+  border:1pt solid #111!important;max-height:none!important;
+  overflow:visible!important;background:transparent!important;
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-single>.ctl-comprehensive{
+  min-height:273mm!important;height:273mm!important;
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-pair>.ctl-comprehensive{
+  min-height:186mm!important;height:186mm!important;
+  padding:2mm!important;gap:1.7mm;
+ }
+ .report-print-page .ctl-comprehensive>.ctl-heading,
+ .report-print-page .ctl-comprehensive>.report-meta,
+ .report-print-page .ctl-comprehensive>.report-summary,
+ .report-print-page .ctl-comprehensive>.ctl-footer{flex:none;min-width:0}
+ .report-print-page .ctl-comprehensive .ctl-heading{
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) minmax(0,.65fr);
+  margin:0!important;gap:2mm;overflow-wrap:anywhere;
+ }
+ .report-print-page .ctl-comprehensive .ctl-heading-main{padding:2mm 1mm;border:0.6pt solid #777;border-radius:0}
+ .report-print-page .ctl-comprehensive .report-meta{margin:0!important;gap:2mm}
+ .report-print-page .ctl-comprehensive .report-identity{border:.75pt solid #111;padding:1.5mm}
+ .report-print-page .ctl-comprehensive .report-scroll{
+  flex:1 1 0;min-height:0;min-width:0;width:100%;overflow:visible!important;
+  display:flex!important;align-items:stretch;margin:0!important
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-page .report-grid{
+  width:100%!important;height:100%!important;min-width:0!important;max-width:100%!important;
+  table-layout:fixed!important;border-collapse:collapse!important;
+  border:1pt solid #111!important;margin:0!important;
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-page .report-grid :is(td,th){
+  border:.75pt solid #111!important;text-align:center!important;vertical-align:middle!important;
+  overflow-wrap:anywhere!important;line-height:1.2!important;
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-page .report-grid :is(th.rep-subject,th.ctl-name){
+  text-align:right!important;padding-inline:1mm!important
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-page .report-grid th.report-v{
+  overflow:visible!important;height:35mm!important;padding:1mm .3mm!important
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-page .report-grid th.report-v span{
+  display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);
+  max-height:none!important;white-space:nowrap!important;font-size:8pt!important
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-page .report-grid .report-group{
+  height:7mm!important
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-page .report-grid tbody :is(td,th){
+  height:8mm!important
+ }
+ .report-print-page .report-summary{
+  border:.75pt solid #111!important;margin:0!important;padding:1.7mm!important;
+ }
+ .report-print-page .ctl-footer{
+  margin:0!important;padding:1.5mm 0 0!important;gap:2mm!important;
+ }
+ .report-print-page .ctl-signature-line{border-bottom:1pt solid #111!important}
+ .report-print-page .ctl-signature-writing{min-width:0}
+ /* Compact typography for two results in a landscape sheet; no browser N-up shrink. */
+ :is(#reportsContainer,#studentReportsContainer) .report-print-pair .ctl-heading{
+  font-size:7.2pt!important;line-height:1.25!important;gap:1mm;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,.65fr);
+ }
+ .report-print-pair .ctl-heading-main strong{font-size:9pt!important}
+ .report-print-pair .ctl-heading-main{padding:1mm!important}
+ .report-print-pair .ctl-stamp-slot{min-height:10mm!important}
+ .report-print-pair .ctl-stamp-slot span{font-size:7pt!important;padding:1mm!important}
+ .report-print-pair .ctl-stamp{max-width:20mm;max-height:13mm}
+ .report-print-pair .report-meta{font-size:7.3pt!important;line-height:1.25!important}
+ .report-print-pair .report-identity{padding:1mm!important}
+ :is(#reportsContainer,#studentReportsContainer) .report-print-pair .report-grid :is(td,th){
+  font-size:7.4pt!important;padding:.35mm .25mm!important;line-height:1.15!important
+ }
+ :is(#reportsContainer,#studentReportsContainer) .report-print-pair .report-grid th.report-v{height:30mm!important}
+ :is(#reportsContainer,#studentReportsContainer) .report-print-pair .report-grid th.report-v span{font-size:7.2pt!important}
+ :is(#reportsContainer,#studentReportsContainer) .report-print-pair .report-grid .report-group{height:5.5mm!important}
+ :is(#reportsContainer,#studentReportsContainer) .report-print-pair .report-grid tbody :is(td,th){height:6mm!important}
+ :is(#reportsContainer,#studentReportsContainer) .report-print-pair .report-grid td.report-notes{font-size:6.8pt!important}
+ .report-print-pair .report-summary{font-size:7.4pt!important;line-height:1.2!important;padding:1mm!important}
+ .report-print-pair .ctl-footer{gap:1mm!important}
+ .report-print-pair .ctl-signature-role,.report-print-pair .ctl-signature-name,
+ .report-print-pair .ctl-signature-caption,.report-print-pair .ctl-page-number{font-size:7pt!important}
+ .report-print-pair .ctl-signature-writing{gap:1mm!important}
+ .report-print-pair .ctl-signature-line{height:4mm!important}
+}
+</style>
+
+<style id="iraqPlatformUI">
+#accessGate{max-width:640px!important;border-top:5px solid #1b644e!important}
+.auth-brand{background:#112d49;color:white;border-radius:15px;padding:14px;margin-bottom:10px}
+.auth-brand h1{color:white!important}.auth-brand p{color:#d6e4ef!important}
+.iraq-role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.iraq-role-grid button{border:1px solid #d3e0e7;padding:10px;background:#f6fafb;border-radius:10px;display:grid;gap:4px;place-items:center;color:#193951;font-weight:800}
+.iraq-role-grid button span{font-size:24px;color:#11796f}.iraq-role-grid button small{font-size:11px;font-weight:500;color:#52677b}
+.iraq-role-grid button[aria-pressed=true]{border:2px solid #147b6f;background:#e7f4ef}
+.iraq-directory{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#f3f7fa;padding:9px;border-radius:10px;margin:8px 0}
+.iraq-directory label:nth-last-of-type(1),.iraq-directory p{grid-column:1/-1}
+.iraq-directory select,.iraq-directory input{min-width:0;width:100%}
+.vocational-preview{border:1px solid #c8dedc;border-radius:9px;background:#f0f7f5;padding:10px;margin:9px 0}.vocational-preview summary{font-weight:700;cursor:pointer}.vocational-preview #vocationalPreview>div{padding:8px 0;border-top:1px solid #d7e4e0}.vocational-preview p{font-size:12px;line-height:1.7}
+.owner-overview{max-width:1200px;margin:18px auto;background:white;border:1px solid #dbe4ea;border-radius:16px;padding:18px;color:#17334b}
+#ownerOverview[hidden]{display:none!important}.owner-overview header{display:flex;justify-content:space-between;align-items:center;background:#112d49;color:#fff;padding:20px;border-radius:12px}
+.owner-overview h1{font-size:24px;font-weight:800}.owner-overview p{margin:7px 0}.owner-overview button{border:1px solid #b3d0d8;background:#edf7f6;padding:8px 12px;border-radius:7px;color:#12675f;font-weight:700}
+.owner-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:15px 0}.owner-counts>div{background:#edf5f6;border-radius:9px;padding:14px}.owner-counts strong{display:block;font-size:26px}
+.owner-filters{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}.owner-filters input{display:block;border:1px solid #cbd5e1;border-radius:7px;padding:8px;min-width:220px}
+.owner-table-wrap{overflow:auto}.owner-overview table{width:100%;border-collapse:collapse;min-width:650px}.owner-overview th,.owner-overview td{padding:10px;border-bottom:1px solid #dbe4ea;text-align:right}.owner-overview th{background:#edf5f6}#ownerTeacherInfo{margin-top:15px;padding:12px;background:#f2f7f8;border-radius:8px}
+@media(max-width:600px){.iraq-directory{grid-template-columns:1fr}.owner-overview{padding:9px}}
+@media print{#ownerOverview{display:none!important}}
+.owner-filters select,.owner-announcement textarea{display:block;border:1px solid #cbd5e1;border-radius:8px;padding:8px;background:#fff}.owner-announcement{margin-top:22px;padding:16px;border:1px solid #dbe4ea;border-radius:12px}.owner-announcement h2{font-weight:800;font-size:18px}.owner-announcement textarea{width:100%;margin:8px 0}.owner-table-wrap table{min-width:1050px}.owner-counts>div:nth-child(2){background:#e4f2e9}.owner-counts>div:nth-child(3){background:#edeaff}.owner-counts>div:nth-child(4){background:#fff2de}#platformAnnouncement{background:#edf7f4;border:1px solid #b5d9cb;border-radius:10px;padding:12px;margin:10px 0;color:#164e40;white-space:pre-wrap}
+</style>
+
+
+<style id="directTeacherLinkStyle">
+.direct-invite-card{background:#edf7f4;border:1px solid #a9d5c9;border-radius:14px;padding:14px;margin:12px 0;color:#163f3a}
+.direct-invite-card[hidden],#copyOwnTeacherLink[hidden]{display:none!important}
+.direct-invite-card strong{font-size:19px;color:#116e62}
+.direct-invite-card p{margin:5px 0;font-weight:700}
+.direct-invite-card .direct-invite-instruction{font-weight:400;font-size:12px;line-height:1.7;color:#405c60}
+.direct-invite-mode .iraq-role-grid,.direct-invite-mode .auth-tabs,.direct-invite-mode #googleOpenButton,.direct-invite-mode .auth-separator,.direct-invite-mode #authCodeOptions{display:none!important}
+.direct-invite-mode #authLoginFields{display:block}
+.direct-share-box{background:#f0f8f6;border:1px solid #c5ddd7;border-radius:12px;padding:12px;color:#205147}
+.direct-share-box h3{font-weight:800;margin-bottom:5px}.direct-share-box p{font-size:12px;line-height:1.6;margin:5px 0}
+.direct-share-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.direct-share-buttons button:disabled{opacity:.48;cursor:not-allowed}
+</style>
+
+</head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
     <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (تثبيت ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
 
@@ -743,6 +996,20 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             <img src="./icon-192.png" width="56" height="56" alt="" onerror="this.hidden=true">
             <div><h1>برنامج رصد ونتائج الطلاب</h1><p>سجلاتك ونتائجك في مكان واحد</p></div>
         </div>
+        <div id="directAccessInfo" hidden class="direct-invite-card">
+ <strong id="directAccessTitle">رابط دخول خاص</strong>
+ <p id="directAccessSchool"></p>
+ <p id="directAccessScope"></p>
+ <p class="direct-invite-instruction">أدخل الرمز الذي سلّمه لك مدير البرنامج. إذا كان حسابك مرتبطًا ببريد حقيقي فأدخل بريدك أيضًا.</p>
+ <button type="button" onclick="leaveDirectAccess()" class="auth-outline">العودة إلى خيارات الدخول الأخرى</button>
+</div>
+<div class="iraq-role-grid" aria-label="اختر صفة الدخول">
+<button type="button" data-login-role="email" onclick="chooseIraqRole('email')"><span>⚙</span>مدير البرنامج<small>إدارة مدرستك</small></button>
+<button type="button" data-login-role="teacher" onclick="chooseIraqRole('teacher')"><span>▤</span>المعلم / المدرس<small>إدخال الدرجات</small></button>
+<button type="button" data-login-role="viewer" onclick="chooseIraqRole('viewer')"><span>▥</span>مدير المدرسة<small>اطلاع وطباعة فقط</small></button>
+<button type="button" data-login-role="student" onclick="chooseIraqRole('student')"><span>◉</span>ولي أمر الطالب<small>متابعة النتائج</small></button>
+</div>
+<datalist id="iraqDirectorates"><option value="بغداد الكرخ الأولى"></option><option value="بغداد الكرخ الثانية"></option><option value="بغداد الكرخ الثالثة"></option><option value="بغداد الرصافة الأولى"></option><option value="بغداد الرصافة الثانية"></option><option value="بغداد الرصافة الثالثة"></option><option value="تربية النجف الأشرف"></option><option value="تربية كربلاء المقدسة"></option><option value="تربية بابل"></option><option value="تربية القادسية"></option><option value="تربية المثنى"></option><option value="تربية ذي قار"></option><option value="تربية ميسان"></option><option value="تربية واسط"></option><option value="تربية البصرة"></option><option value="تربية الأنبار"></option><option value="تربية صلاح الدين"></option><option value="تربية ديالى"></option><option value="تربية كركوك"></option><option value="تربية نينوى"></option><option value="تربية أربيل"></option><option value="تربية السليمانية"></option><option value="تربية دهوك"></option><option value="تربية حلبجة"></option></datalist>
         <div class="auth-tabs" role="group" aria-label="نوع العملية">
             <button type="button" id="authLoginTab" aria-pressed="true" onclick="setAuthPage('login')">تسجيل الدخول</button>
             <button type="button" id="authRegisterTab" aria-pressed="false" onclick="setAuthPage('register')">إنشاء حساب جديد</button>
@@ -750,20 +1017,27 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         <div id="authRegistration" hidden>
             <p class="auth-note">أنشئ مساحة مستقلة لمدرستك باستخدام حساب Google. يمكنك إدارة الصفوف والمواد وإصدار رموز الدخول بعد التسجيل.</p>
             <label class="auth-field">اسم المدرسة<input id="googleSchoolName" placeholder="مدرستي" maxlength="100"></label>
-            <label class="auth-field">النظام المدرسي<select id="googleSchoolStage" onchange="updateVocationalFields()"><option value="primary">ابتدائية</option><option value="basic">أساسية</option><option value="middle">متوسطة</option><option value="preparatory">إعدادية</option><option value="secondary">ثانوية</option><option value="vocational">مهنية</option></select></label>
-            <div id="googleVocational" hidden><label class="auth-field">الفرع<select id="googleBranch" onchange="updateVocationalSpecialties()"></select></label><label class="auth-field">الاختصاص<select id="googleSpecialty"></select></label></div>
+            <label class="auth-field">المحافظة<select id="registerProvince" onchange="suggestDirectorate('register')"><option value="">اختر المحافظة</option><option>بغداد</option><option>النجف الأشرف</option><option>كربلاء المقدسة</option><option>بابل</option><option>القادسية</option><option>المثنى</option><option>ذي قار</option><option>ميسان</option><option>واسط</option><option>البصرة</option><option>الأنبار</option><option>صلاح الدين</option><option>ديالى</option><option>كركوك</option><option>نينوى</option><option>أربيل</option><option>السليمانية</option><option>دهوك</option><option>حلبجة</option></select></label>
+<label class="auth-field">مديرية التربية<input id="registerDirectorate" list="iraqDirectorates" maxlength="100" placeholder="مديرية التربية"></label>
+<label class="auth-field">القضاء / الناحية<input id="registerDistrict" maxlength="80" placeholder="اسم القضاء أو الناحية"></label><label class="auth-field">النظام المدرسي<select id="googleSchoolStage" onchange="updateVocationalFields()"><option value="primary">ابتدائية</option><option value="basic">أساسية</option><option value="middle">متوسطة</option><option value="preparatory">إعدادية</option><option value="secondary">ثانوية</option><option value="vocational">مهنية</option></select></label>
+            <div id="googleVocational" hidden><label class="auth-field">الفرع<select id="googleBranch" onchange="updateVocationalSpecialties()"></select></label><label class="auth-field">الاختصاص<select id="googleSpecialty" onchange="renderVocationalPreview()"></select></label><details class="vocational-preview"><summary>معاينة مواد الصفوف المهنية</summary><div id="vocationalPreview"></div></details></div>
         </div>
         <button type="button" id="googleOpenButton" onclick="openGoogleWorkspace()" class="auth-google"><span class="auth-g" aria-hidden="true">G</span><span id="authGoogleLabel">المتابعة باستخدام Google</span></button>
         <div id="authLoginFields">
             <div class="auth-separator"><span>أو بالبريد الإلكتروني والرمز</span></div>
             <form id="loginForm">
-                <label id="loginEmailRow" class="auth-field">البريد الإلكتروني<input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com" dir="ltr"></label>
-                <label id="loginPasswordRow" class="auth-field"><span id="loginPasswordLabel">كلمة المرور / رمز الدخول</span><input id="loginPassword" type="password" autocomplete="current-password" required dir="ltr"></label>
-                <div class="auth-recovery"><label><input id="authShowPassword" type="checkbox" onchange="document.getElementById('loginPassword').type=this.checked?'text':'password'"> إظهار الرمز</label><button type="button" onclick="recoverGradeAccount()">نسيت كلمة المرور؟</button></div>
-                <details id="authCodeOptions">
-                    <summary>الدخول برمز مُعطى من المدرسة أو رابط المدرسة</summary>
+                                <details id="authCodeOptions">
+                    <summary>اختر مدرستك وطريقة الدخول</summary>
                     <div class="auth-code-body">
                         <p id="schoolLoginName" class="auth-note">جاري تحديد المدرسة…</p>
+<div class="iraq-directory">
+<label class="auth-field">النظام المدرسي<select id="directoryStage" onchange="filterDirectory()"><option value="">جميع الأنظمة</option><option value="primary">ابتدائية</option><option value="basic">أساسية</option><option value="middle">متوسطة</option><option value="preparatory">إعدادية</option><option value="secondary">ثانوية</option><option value="vocational">مهنية</option></select></label>
+<label class="auth-field">المحافظة<select id="directoryProvince" onchange="filterDirectory()"><option value="">جميع المحافظات</option><option>بغداد</option><option>النجف الأشرف</option><option>كربلاء المقدسة</option><option>بابل</option><option>القادسية</option><option>المثنى</option><option>ذي قار</option><option>ميسان</option><option>واسط</option><option>البصرة</option><option>الأنبار</option><option>صلاح الدين</option><option>ديالى</option><option>كركوك</option><option>نينوى</option><option>أربيل</option><option>السليمانية</option><option>دهوك</option><option>حلبجة</option></select></label>
+<label class="auth-field">المديرية<select id="directoryDirectorate" onchange="renderDirectorySchools()"><option value="">جميع المديريات</option></select></label>
+<label class="auth-field">البحث عن المدرسة<input id="directorySearch" oninput="renderDirectorySchools()" placeholder="اكتب اسم المدرسة"></label>
+<label class="auth-field">اختر المدرسة<select id="directorySchool" onchange="selectDirectorySchool()"><option value="">اختر من المدارس المسجلة</option></select></label>
+<p id="directoryStatus" class="auth-note" role="status"></p>
+</div>
                         <label class="auth-field">رمز المدرسة<input id="schoolLoginCode" dir="ltr" value="legacy" maxlength="130" autocomplete="off"></label>
                         <button type="button" onclick="openSchoolLogin()" class="auth-outline">فتح المدرسة</button>
                         <label class="auth-field">طريقة الدخول<select id="loginMode" onchange="updateLoginFields()">
@@ -780,49 +1054,76 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                         <label id="loginStudentCardRow" hidden class="auth-field">رقم البطاقة الموحدة<input id="loginStudentCard" type="password" inputmode="numeric" dir="ltr" autocomplete="off" maxlength="20"></label>
                     </div>
                 </details>
+                <label id="loginEmailRow" class="auth-field"><span id="iraqEmailLabel">البريد الإلكتروني</span><input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com" dir="ltr"></label>
+                <label id="loginPasswordRow" class="auth-field"><span id="loginPasswordLabel">كلمة المرور / رمز الدخول</span><input id="loginPassword" type="password" autocomplete="current-password" required dir="ltr"></label>
+                <div class="auth-recovery"><label><input id="authShowPassword" type="checkbox" onchange="document.getElementById('loginPassword').type=this.checked?'text':'password'"> إظهار الرمز</label><button type="button" onclick="recoverGradeAccount()">نسيت كلمة المرور؟</button></div>
+
                 <button id="loginButton" type="submit" disabled class="auth-primary">دخول إلى حسابي</button>
             </form>
         </div>
         <p id="loginStatus" role="status" aria-live="polite">جاري التحقق من جلسة الدخول…</p>
-        <footer class="auth-footer"><span>الدخول حسب صلاحية الحساب</span><button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button></footer>
+        <footer class="auth-footer"><span>الدخول حسب صلاحية الحساب</span><button type="button" onclick="document.getElementById('platformPrivacy').showModal()">الخصوصية</button><button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button></footer>
     </section>
 
-    <div id="protectedApp" class="max-w-7xl mx-auto" hidden>
+    <dialog id="platformPrivacy" dir="rtl" style="margin:auto;padding:22px;border-radius:12px;max-width:520px;width:92%;background:white;color:#17334b"><h2 style="font-weight:bold;font-size:20px">خصوصية بيانات المدارس</h2><p>تُحفظ سجلات الطلاب داخل مساحة المدرسة. تُحدد المدرسة صلاحيات العاملين وأولياء الأمور. حساب مصمم المنصة داخل البرنامج يستطيع قراءة معلومات المدرسة المنشورة وإحصاءات الأعداد فقط، واسم مدير البرنامج إذا اختار مشاركته. لا يستطيع هذا الحساب قراءة سجلات الطلاب أو كلمات المرور أو تغيير بيانات المدارس من التطبيق. مالك مشروع Firebase قد يحتفظ بصلاحيات بنية الاستضافة خارج البرنامج. تُستخدم إحصاءات المدارس لمتابعة عمل المنصة. لا تضع أسماء طلاب أو درجات حقيقية في نسخة الاختبار.</p><button type="button" onclick="this.closest('dialog').close()" style="padding:8px;background:#17334b;color:white;border-radius:8px;margin-top:12px">إغلاق</button></dialog>
+<dialog id="inviteQRDialog" dir="rtl" style="margin:auto;padding:20px;border-radius:12px;background:white;text-align:center;max-width:95vw"><h2 style="font-weight:bold">رمز QR لرابط الدخول</h2><p>لا يحتوي رمز المرور. أرسل الرمز السري منفصلاً.</p><canvas id="inviteQRCanvas" style="display:block;margin:12px auto;max-width:100%"></canvas><button onclick="this.closest('dialog').close()" type="button" style="padding:8px;background:#17334b;color:white;border-radius:8px">إغلاق</button></dialog>
+<section id="ownerOverview" hidden dir="rtl" class="owner-overview">
+<header><div><h1>لوحة إدارة المنصة العراقية</h1><p>إحصاءات المدارس المسجلة — دون الوصول إلى سجلات الطلاب</p></div><button type="button" onclick="exitOwnerOverview()">خروج</button></header>
+<div class="owner-counts">
+<div>المدارس المسجلة <strong id="ownerSchoolCount">—</strong></div><div>المحافظات المشاركة <strong id="ownerProvinceCount">—</strong></div>
+<div>حسابات المدرسين النشطة المبلّغ عنها <strong id="ownerTeacherCount">—</strong></div><div>الطلاب المبلّغ عن عددهم <strong id="ownerStudentCount">—</strong></div>
+</div>
+<div class="owner-filters"><label>بحث المدرسة<input id="ownerSearch" oninput="renderOwnerRows()" placeholder="الاسم / المحافظة / المديرية"></label><label>المحافظة<select id="ownerProvince" onchange="renderOwnerRows()"><option value="">الكل</option></select></label><label>النظام<select id="ownerStage" onchange="renderOwnerRows()"><option value="">الكل</option><option value="primary">ابتدائية</option><option value="basic">أساسية</option><option value="middle">متوسطة</option><option value="preparatory">إعدادية</option><option value="secondary">ثانوية</option><option value="vocational">مهنية</option><option value="mixed">مختلطة</option></select></label><label>عام الإحصاء<select id="ownerYear" onchange="renderOwnerRows()"><option value="2026_-_2027">2026 - 2027</option></select></label><button type="button" onclick="loadOwnerOverview()">تحديث البيانات</button></div>
+<p id="ownerOverviewStatus" role="status"></p><p id="ownerCoverage"></p>
+<div class="owner-table-wrap"><table><thead><tr><th>المدرسة</th><th>النظام</th><th>المحافظة</th><th>المديرية / القضاء</th><th>مدير البرنامج (اختياري)</th><th>حسابات المدرسين</th><th>عدد الطلاب</th><th>تسجيل المدرسة</th><th>آخر تحديث للسجلات المبلّغ عنه</th><th>تاريخ الإحصاء</th></tr></thead><tbody id="ownerOverviewRows"></tbody></table></div>
+<section class="owner-announcement"><h2>إعلان عام لمستخدمي البرنامج</h2><label>نص الإعلان<textarea id="ownerAnnouncementText" rows="3" maxlength="500" placeholder="مثلاً: تحديث جديد للبرنامج"></textarea></label><button type="button" onclick="publishPlatformAnnouncement()">نشر الإعلان</button> <button type="button" onclick="publishPlatformAnnouncement(true)">إخفاء الإعلان</button><p id="ownerAnnouncementStatus" role="status"></p></section>
+</section>
+<div id="protectedApp" class="max-w-7xl mx-auto" hidden><div id="platformAnnouncement" class="no-print" hidden role="status"></div>
       <div class="no-print flex justify-end gap-2 items-center p-2"><label class="text-sm">الأرقام <select id="displayDigits" onchange="changeDisplayDigits(this.value)" class="border rounded-lg p-1"><option value="arabic">١٢٣</option><option value="western">123</option></select></label></div>
         <!-- رأس البرنامج -->
-        <header class="bg-indigo-900 text-white rounded-2xl p-4 md:p-6 mb-6 shadow-md flex flex-col md:flex-row justify-between items-center gap-4 no-print">
-            <div>
-                <h1 class="text-xl md:text-2xl font-bold">برنامج رصد ونتائج الطلاب (السحابي المتكامل)</h1>
-                <p class="text-indigo-200 text-xs md:text-sm mt-1">تصميم وإعداد المدرس المساعد: قاسم ناظم موسى الابراهيمي</p>
-            </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                <div class="flex items-center gap-1.5 bg-indigo-800 px-3 py-1.5 rounded-xl border border-indigo-700 flex-wrap">
+        <header class="workspace-header no-print">
+            <div class="workspace-top">
+                <div class="workspace-brand">
+                    <span class="workspace-mark" aria-hidden="true">▤</span>
+                    <div><h1 class="text-xl md:text-2xl font-bold">برنامج رصد ونتائج الطلاب (السحابي المتكامل)</h1>
+                <p class="text-indigo-200 text-xs md:text-sm mt-1">تصميم وإعداد المدرس المساعد: قاسم ناظم موسى الابراهيمي</p></div>
+                </div>
+                <div class="workspace-account">
+                    <div class="flex items-center gap-1.5 bg-indigo-800 px-3 py-1.5 rounded-xl border border-indigo-700 flex-wrap">
                     <label class="text-xs text-indigo-200 font-bold">العام الدراسي:</label>
                     <input type="text" id="globalAcademicYear" list="academicYearsDatalist" value="٢٠٢٦ - ٢٠٢٧" onchange="onAcademicYearChange()" onkeypress="if(event.key==='Enter'){this.blur(); onAcademicYearChange();}" placeholder="مثال: ٢٠٢٧ - ٢٠٢٨" class="bg-indigo-950 text-white text-xs font-bold px-2.5 py-1 rounded-lg outline-none border border-indigo-600 w-36 text-center">
                     <datalist id="academicYearsDatalist"></datalist>
                     <button type="button" data-admin-only onclick="openCustomYearModal()" title="توليد أو إضافة سنة دراسية مخصصة" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-2 py-1 rounded-lg transition">＋ سنة</button>
                 </div>
-
-                <span id="accessRoleLabel" class="text-xs font-bold bg-indigo-700 px-3 py-1 rounded-full"></span>
-                <span id="activeSchoolBadge" class="text-xs font-bold bg-indigo-950 px-3 py-1 rounded-full"></span>
-                <button type="button" data-admin-only onclick="openSchoolManagement()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold">إدارة البرنامج والصفوف والمواد</button>
-                <button data-admin-only onclick="openSubjectAccessPanel()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-3 py-2 rounded-xl text-xs font-bold">🔐 رموز المواد والمدير</button>
-                <button data-admin-only onclick="openStudentAccessPanel()" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-xl text-xs font-bold">🔐 رموز الطلاب</button>
-                <button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button>
-                <button onclick="signOutOfGrades()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-xl text-xs font-bold">خروج</button>
-                <span id="syncStatus" class="text-xs bg-emerald-600 text-white px-3 py-1 rounded-full font-semibold">جاري التحقق من المزامنة…</span>
-                <div class="flex gap-2">
+                    <span id="accessRoleLabel" class="text-xs font-bold bg-indigo-700 px-3 py-1 rounded-full"></span>
+                    <span id="activeSchoolBadge" class="text-xs font-bold bg-indigo-950 px-3 py-1 rounded-full"></span>
+                    <span id="syncStatus" class="text-xs bg-emerald-600 text-white px-3 py-1 rounded-full font-semibold">جاري التحقق من المزامنة…</span>
+                </div>
+            </div>
+            <div class="workspace-navrow">
+                <nav class="workspace-nav" aria-label="أقسام البرنامج">
                     <button onclick="switchTab('entry')" id="btn-entry" class="bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-medium transition">إدخال الدرجات</button>
-                    <button data-admin-only onclick="openControlTab()" class="bg-teal-700 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-medium">الكنترول والسجلات</button>
+                    <button id="btn-control" data-admin-only onclick="openControlTab()" class="bg-teal-700 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-medium">الكنترول والسجلات</button>
                     <button onclick="document.getElementById('controlDocKind').value='report';document.getElementById('controlOptions').hidden=true;switchTab('report')" data-admin-only id="btn-report" class="bg-indigo-800 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-medium transition opacity-70">نتيجة الطالب الشاملة</button>
+                </nav>
+                <div class="workspace-admin">
+                    <details data-admin-only class="workspace-menu">
+                        <summary>إدارة الصلاحيات ▾</summary>
+                        <div><button type="button" data-admin-only onclick="openSchoolManagement()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold">إدارة البرنامج والصفوف والمواد</button><button data-admin-only onclick="openSubjectAccessPanel()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-3 py-2 rounded-xl text-xs font-bold">🔐 رموز المواد والمدير</button><button data-admin-only onclick="openStudentAccessPanel()" class="bg-teal-600 hover:bg-teal-700 text-white px-3 py-2 rounded-xl text-xs font-bold">🔐 رموز الطلاب</button></div>
+                    </details>
+                    <button type="button" id="copyOwnTeacherLink" hidden onclick="copyMySubjectLink()">نسخ رابط مادتي</button><button type="button" id="myTeacherQR" hidden onclick="showMyLinkQR()">QR مادتي</button>
+                    <button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button>
+                    <button onclick="signOutOfGrades()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-xl text-xs font-bold">خروج</button>
                 </div>
             </div>
         </header>
 
         <!-- قسم إدخال الدرجات والمواد -->
         <section id="tab-entry" class="space-y-6">
-            <div class="bg-white rounded-2xl p-4 md:p-6 shadow-sm no-print flex flex-wrap gap-4 items-center justify-between">
-                <div class="flex flex-wrap gap-4 items-center">
+            <div class="workspace-toolbar no-print">
+                <div class="workspace-toolbar-top">
+                    <h2>إدخال الدرجات</h2>
+                                    <div class="workspace-filters">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">اختر المادة الدراسية:</label>
                         <select id="subjectSelect" onchange="loadSubjectData()" class="border rounded-xl px-3 py-2 bg-slate-50 text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500">
@@ -854,22 +1155,34 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                         </select>
                     </div>
                 </div>
-                <div class="flex gap-2 flex-wrap items-center">
-                    <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🖨️ طباعة السجل</button>
-                    <button onclick="openBulkGradesModal()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">📋 لصق عمود واحد / إملاء صوتي</button>
-                    <button onclick="openMatrixGradesModal()" class="bg-indigo-700 hover:bg-indigo-800 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition">📷 لصق درجات شهر أو عدة أشهر</button>
-                    <button data-admin-only onclick="openImportModal()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">📥 استيراد وإضافة بيانات</button>
-                    <button data-admin-only onclick="addNewStudent()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition">➕ إضافة طالب</button>
-                    <button data-admin-only onclick="deleteSelectedStudents()" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🗑️ حذف المحدد</button>
-                    <button id="cloudSaveButton" onclick="saveDataToCloud()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition">💾 حفظ في السحابة ☁️</button>
-                    <button onclick="refreshCloudNow()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition">🔄 تحديث من السحابة</button>
-                    <button data-admin-only onclick="recoverOldLocalGrades()" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition" title="استعادة الدرجات غير المرفوعة من النسخة المحلية السابقة دون تغيير الدرجات الموجودة في السحابة">استعادة درجات محلية قديمة</button>
+
+                </div>
+                <div class="workspace-actions">
+                    <div class="workspace-actions-group">
+                        <button data-admin-only onclick="addNewStudent()" class="workspace-primary bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition">➕ إضافة طالب</button>
+                        <button onclick="openBulkGradesModal()" class="workspace-secondary bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">📋 لصق عمود / إملاء صوتي</button>
+                        <button onclick="openMatrixGradesModal()" class="workspace-secondary bg-indigo-700 hover:bg-indigo-800 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition">▦ لصق عدة أشهر</button>
+                        <button data-admin-only onclick="openImportModal()" class="workspace-secondary bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">📥 استيراد بيانات</button>
+                    </div>
+                    <div class="workspace-actions-group workspace-output">
+                        <button id="cloudSaveButton" onclick="saveDataToCloud()" class="workspace-save bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition">☁ حفظ في السحابة</button>
+                        <button onclick="window.print()" class="workspace-secondary bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🖨️ طباعة السجل</button>
+                        <details class="workspace-menu">
+                            <summary>إجراءات أخرى ▾</summary>
+                            <div>
+                                <button onclick="refreshCloudNow()" class="workspace-secondary bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition">🔄 تحديث من السحابة</button>
+                                <button data-admin-only onclick="recoverOldLocalGrades()" class="workspace-secondary bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition" title="استعادة الدرجات غير المرفوعة من النسخة المحلية السابقة دون تغيير الدرجات الموجودة في السحابة">استعادة درجات محلية قديمة</button>
+                                <button data-admin-only onclick="deleteSelectedStudents()" class="workspace-danger bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🗑️ حذف المحدد</button>
+                            </div>
+                        </details>
+                    </div>
                 </div>
             </div>
 
             <!-- شريط أدوات تحديد ونسخ ولصق وحذف وحالات الأسماء والدرجات -->
-            <div id="cellSelectionToolbar" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 md:px-5 shadow-sm no-print flex flex-col gap-2.5">
-                <div class="flex flex-wrap gap-2 items-center justify-between">
+            <div id="cellSelectionToolbar" class="workspace-selection bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 md:px-5 shadow-sm no-print flex flex-col gap-2.5">
+                <div class="workspace-selection-heading"><strong>تحرير الخلايا</strong></div>
+                <div class="workspace-selection-row flex flex-wrap gap-2 items-center justify-between">
                     <div class="flex flex-wrap gap-2 items-center">
                         <button type="button" id="toggleCellSelectModeBtn" onclick="toggleCellSelectionMode()" class="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-1.5 rounded-xl text-xs md:text-sm font-bold shadow transition">
                             🎯 تفعيل وضع التحديد
@@ -896,7 +1209,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 </div>
 
                 <!-- شريط تعيين الحالات الخاصة للخلايا المحددة -->
-                <div class="flex flex-wrap gap-2 items-center justify-between pt-2 border-t border-amber-200/80">
+                <div class="workspace-selection-row flex flex-wrap gap-2 items-center justify-between pt-2 border-t border-amber-200/80">
                     <div class="flex flex-wrap gap-2 items-center">
                         <span class="text-xs font-black text-slate-900">تعيين للمحدد:</span>
                         <button type="button" onclick="setStatusForSelectedCells('غائب')" class="bg-orange-600 hover:bg-orange-700 text-white px-3 py-1 rounded-xl text-xs font-bold shadow transition">
@@ -918,7 +1231,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 </div>
 
                 <!-- شريط تحديد ونسخ ولصق الأسماء -->
-                <div data-admin-only class="flex flex-wrap gap-2 items-center justify-between pt-2 border-t border-amber-200/80">
+                <div data-admin-only class="workspace-selection-row flex flex-wrap gap-2 items-center justify-between pt-2 border-t border-amber-200/80">
                     <div class="flex flex-wrap gap-2 items-center">
                         <span class="text-xs font-black text-blue-950">الأسماء:</span>
                         <button type="button" data-admin-only onclick="selectAllStudentNames()" class="bg-white hover:bg-blue-50 text-blue-900 border border-blue-300 px-3 py-1.5 rounded-xl text-xs font-bold transition">
@@ -941,13 +1254,13 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             </div>
 
             <!-- سجل الدرجات -->
-            <div class="bg-white rounded-2xl shadow-sm overflow-hidden border-2 border-slate-400 pb-6">
-                <div class="p-4 bg-indigo-50 border-b border-indigo-200 flex justify-between items-center">
+            <div class="workspace-register bg-white rounded-2xl shadow-sm overflow-hidden border-2 border-slate-400 pb-6">
+                <div class="workspace-register-title p-4 bg-indigo-50 border-b border-indigo-200 flex justify-between items-center">
                     <h3 id="currentSubjectTitle" class="font-bold text-indigo-900 text-sm md:text-base">سجل درجات المادة</h3>
                     <span class="text-xs text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200 no-print">حفظ تلقائي مستمر</span>
                 </div>
                 
-                <div class="overflow-x-auto">
+                <div class="workspace-table-scroll overflow-x-auto">
                     <table class="w-full text-center border-collapse text-xs md:text-sm border border-slate-400" id="subjectTable">
                         <colgroup>
                             <col class="col-check no-print">
@@ -1182,6 +1495,10 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                         <option value="none">عدم طباعة توقيعات اللجان</option>
                     </select></label>
                 </div>
+                <label id="reportPageLayoutOption">توزيع النتائج على ورق A4<select id="reportPageLayout" onchange="saveControlPrintOptions()">
+                    <option value="one" selected>نتيجة واحدة — عمودي</option>
+                    <option value="two">نتيجتان — أفقي</option>
+                </select></label>
                 <label>عرض درجة القرار<select id="controlDecisionDisplay" onchange="saveControlPrintOptions()" title="يؤثر على العرض والطباعة فقط، ولا يغير احتساب الدرجة أو النتيجة">
                     <option value="both">الدرجتان معاً (٤٨، ٥٠ قرار)</option>
                     <option value="after">الدرجة بعد القرار فقط (٥٠)</option>
@@ -1289,6 +1606,16 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 <select id="manageClassKey" onchange="onManageAccessSelectionChange()" class="w-full border rounded-xl p-2 mt-1"></select>
             </label>
             <p id="subjectAccessState" class="text-sm font-bold"></p>
+<div class="direct-share-box">
+ <h3>رابط الدخول المباشر</h3>
+ <p>يفتح الرابط المدرسة والصف والشعبة والمادة المحددة تلقائيًا. الرمز يُرسل منفصلًا.</p>
+ <input id="subjectDirectLink" dir="ltr" readonly aria-label="الرابط المباشر" class="w-full border rounded-lg p-2 text-xs" />
+ <div class="direct-share-buttons">
+  <button type="button" id="copyDirectLinkButton" onclick="copySubjectDirectLink()" class="rounded-lg bg-teal-700 text-white px-3 py-2 font-bold">نسخ رابط الدخول</button>
+  <button type="button" id="copyIssuedCodeButton" onclick="copyJustIssuedCode()" disabled class="rounded-lg bg-slate-100 border px-3 py-2 font-bold">نسخ الرمز بعد تعيينه</button>
+ </div>
+ <button type="button" onclick="showSelectedLinkQR()" class="rounded-lg bg-teal-700 text-white px-3 py-2 font-bold">QR رابط الدخول</button><p id="directLinkFeedback" role="status" aria-live="polite"></p>
+</div>
             <label class="block text-sm font-bold">الرمز الجديد (٨ أحرف أو أرقام على الأقل)
                 <label class="block text-sm">البريد الحقيقي للمعلم / المطّلع (لاستعادة الرمز، اختياري)<input type="email" id="managedRecoveryEmail" class="w-full border rounded-lg p-2" dir="ltr"></label>
                 <input type="password" id="newSubjectCode" autocomplete="new-password" class="w-full border rounded-xl p-2 mt-1" dir="ltr">
@@ -1594,6 +1921,15 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             <button type="button" onclick="closeSchoolManagement()" class="rounded-lg bg-slate-200 px-3 py-2 font-bold">إغلاق</button>
         </div>
         <p id="schoolMgmtIdentity" class="font-bold text-indigo-800 mb-3"></p>
+<section class="rounded-xl bg-slate-50 p-3 mb-3" data-admin-only>
+<h3 class="font-bold">بطاقة المدرسة في دليل المدارس</h3>
+<p class="text-sm">انشر اسم المدرسة ونظامها وموقعها الإداري ليتمكن العاملون من اختيارها. لا تُنشر درجات أو رموز أو أسماء طلاب.</p>
+<label class="auth-field">المحافظة<select id="profileProvince" onchange="suggestDirectorate('profile')"><option value="">اختر المحافظة</option><option>بغداد</option><option>النجف الأشرف</option><option>كربلاء المقدسة</option><option>بابل</option><option>القادسية</option><option>المثنى</option><option>ذي قار</option><option>ميسان</option><option>واسط</option><option>البصرة</option><option>الأنبار</option><option>صلاح الدين</option><option>ديالى</option><option>كركوك</option><option>نينوى</option><option>أربيل</option><option>السليمانية</option><option>دهوك</option><option>حلبجة</option></select></label>
+<label class="auth-field">مديرية التربية<input id="profileDirectorate" list="iraqDirectorates" maxlength="100" placeholder="مديرية التربية"></label>
+<label class="auth-field">القضاء / الناحية<input id="profileDistrict" maxlength="80" placeholder="اسم القضاء أو الناحية"></label><button type="button" onclick="publishSchoolDirectory()" class="bg-teal-700 text-white rounded-lg p-2">حفظ بطاقة المدرسة ونشرها</button>
+<button type="button" onclick="copyCurrentSchoolLink()" class="bg-white border rounded-lg p-2">نسخ رابط المدرسة</button>
+<p id="schoolDirectoryProfileStatus" role="status"></p></section>
+<section class="rounded-xl bg-teal-50 p-3 mb-3" data-admin-only><h3 class="font-bold">إحصاءات المنصة والخصوصية</h3><p class="text-sm">يُرسل عدد الطلاب وحسابات المدرسين النشطة للعام المختار فقط، دون أسمائهم أو درجاتهم. يمكنك مشاركة اسم مدير البرنامج اختيارياً مع مصمم المنصة فقط.</p><label class="auth-field">اسم مدير البرنامج (اختياري، بموافقته)<input id="statsManagerName" maxlength="100" placeholder="اتركه فارغاً للخصوصية"></label><button type="button" id="publishStatsButton" onclick="publishSchoolStats(true)" class="bg-teal-700 text-white rounded-lg p-2">تحديث الإحصاءات الآن</button><p id="schoolStatsStatus" role="status"></p></section>
         <section class="rounded-xl bg-indigo-50 p-3 space-y-2 mb-3">
          <h3 class="font-bold">إعداد الصف ومواده</h3>
          <label>الصف والشعبة<select id="catalogClassScope" onchange="showClassCurriculum()" class="w-full border p-2 rounded-lg"></select></label>
@@ -1663,7 +1999,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
 
     <script type="module">
         import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, collection, getDocs, runTransaction, getDocFromServer, serverTimestamp, writeBatch, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, doc, collection, getDocs, getDocsFromServer, runTransaction, getDocFromServer, serverTimestamp, writeBatch, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, createUserWithEmailAndPassword, setPersistence, inMemoryPersistence, browserSessionPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
@@ -1684,7 +2020,9 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         const LEGACY_SCHOOL_ID = 'legacy';
         const SCHOOL_REGISTRY = 'grade_school_registry_v1';
         const SCHOOL_DATA = 'grade_schools_v1';
-        const validSchoolId = s => /^(?:[a-z][a-z0-9-]{2,31}|u-[A-Za-z0-9_-]{1,128})$/.test(s);
+        const SCHOOL_DIRECTORY='grade_school_directory_v1';
+        const STATS_COLLECTION='grade_platform_stats_v1', ANNOUNCEMENT_COLLECTION='grade_platform_announcements_v1';
+        const validSchoolId = s => typeof s==='string' && /^(?:[a-z][a-z0-9-]{2,31}|u-[A-Za-z0-9_-]{1,128})$/.test(s);
         function selectedSchoolId() {
             const explicit = new URL(location.href).searchParams.get('school');
             if (explicit !== null) return explicit;
@@ -1726,12 +2064,12 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         const managedAccessLabel = (key, classKey) => key === PRINCIPAL_KEY ? "مدير المدرسة (اطلاع فقط)" : subjectForKey(key) + ' — ' + classForKey(classKey);
         let sessionUser = null, sessionRole = null, sessionSubject = null, sessionSubjectKey = null, sessionClassKey = null, sessionClass = null;
         let authGeneration = 0, accessBusy = false;
-        const isOwner = () => sessionRole === 'admin' && ownerAccount(sessionUser);
-        const isAdmin = () => sessionRole === 'admin' && !!sessionUser;
+        const isOwner = () => false; // Legacy administrative controls are deliberately disabled for the platform owner.
+        const isAdmin = () => sessionRole === 'admin' && !!sessionUser && !ownerAccount(sessionUser);
         const isTeacher = () => sessionRole === 'teacher' && !!sessionSubject && !!sessionClass;
         const isViewer = () => sessionRole === 'viewer' && !!sessionUser;
         const isStudent = () => sessionRole === 'student' && !!sessionUser && !!sessionStudentId;
-        const isReadOnly = () => isViewer() || isStudent();
+        const isReadOnly = () => isViewer() || isStudent() || sessionRole==='owner';
         const canViewReports = () => isAdmin() || isViewer();
         const loggedIn = () => !!sessionUser && !!sessionRole;
 
@@ -1846,7 +2184,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             document.getElementById('schoolLoginName').textContent=cfg.name;
             document.getElementById('activeSchoolBadge').textContent=cfg.name+' · '+schoolId;
             schoolCatalogLoaded=true;
-            try{localStorage.setItem('qasim_test_school_choice_v1',schoolId);}catch(_){}
+
         }
         async function loadSchoolCatalog() {
             if(!validSchoolId(schoolId))throw new Error('رمز المدرسة غير صحيح. أدخل الرمز الذي أعطتك إياه الإدارة.');
@@ -1854,6 +2192,10 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             if(!snap.exists()&&!legacySchool)throw new Error('رمز المدرسة غير موجود.');
             const raw=snap.exists()?snap.data():legacyCatalog();
             installSchoolCatalog(normalizeCatalog(raw,schoolId),snap.exists()&&Array.isArray(raw.subjectOrder));
+            if(!legacySchool){
+                try{const directory=await getDocFromServer(doc(db,SCHOOL_DIRECTORY,schoolId));if(directory.exists()){globalDirectorate=directory.data().directorate||'';initialState.globalDirectorate=globalDirectorate;}}
+                catch(_){}
+            }
         }
         function linkForSchool(id) {
             if(!validSchoolId(id))throw new Error('رمز مدرسة غير صالح.');
@@ -1864,7 +2206,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         window.openSchoolLogin=function() {
             if(loggedIn())return;
             const id=document.getElementById('schoolLoginCode').value.trim()||LEGACY_SCHOOL_ID;
-            try{location.assign(linkForSchool(id));}catch(e){loginStatus(e.message);}
+            try{const u=new URL(linkForSchool(id));u.searchParams.set('role',schoolUI('loginMode').value);location.assign(u.href);}catch(e){loginStatus(e.message);}
         };
         const schoolUI=id=>document.getElementById(id);
         const schoolStatus=message=>schoolUI('schoolMgmtStatus').textContent=message;
@@ -2072,6 +2414,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         window.openSchoolManagement=async function() {
             if(!isAdmin()||accessBusy)return;
             schoolUI('schoolMgmtIdentity').textContent=schoolConfig.name+' — رمز المدرسة: '+schoolId;
+            void loadDirectoryProfile();void loadStatsProfile();
             schoolUI('schoolClassList').textContent=classesList.join('\n');
             // Refresh the order before opening the editor, not while the user is moving rows.
             await refreshSchoolSubjectOrder();
@@ -4416,6 +4759,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 inputEl.value = yr;
             }
             registerAcademicYear(yr);
+            if(isAdmin()){void loadStatsProfile();void publishSchoolStats(false);}
             selectedGradeCells.clear();
             selectedStudentIndices.clear();
             if (isViewer()) { loadFromLocalStorage(yr); lastConfirmed = null; }
@@ -5839,6 +6183,19 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             if(remaining && rows.every(x=>x.hasGrade&&!x.specialStatus)) {
                 const candidates=rows.filter(x=>!x.isPassed && x.finalGrade>=pass-remaining && x.finalGrade<pass)
                     .sort((a,b)=>b.finalGrade-a.finalGrade||(a.annual??0)-(b.annual??0));
+                // القرار يُعتمد فقط عندما يحسن الحالة العامة للطالب، لا لمجرد تقليل المواد.
+                const limit=Number(policy.maxFailureAllowed||2);
+                const failedBefore=rows.filter(x=>!x.isPassed).length;
+                const statusForFailures=n=>n===0?'ناجح':n<=limit?'مكمل':'راسب';
+                let probeBudget=remaining, possiblePasses=0;
+                for(const candidate of candidates){
+                    const cost=pass-candidate.finalGrade;
+                    if(cost>probeBudget)break;
+                    probeBudget-=cost;possiblePasses++;
+                }
+                if(statusForFailures(failedBefore)===statusForFailures(failedBefore-possiblePasses)){
+                    return finishControl(rows,cls,stage,policy);
+                }
                 for(let i=0;i<candidates.length && remaining>0;) {
                     const start=candidates[i]; let j=i+1;
                     while(j<candidates.length && candidates[j].finalGrade===start.finalGrade && candidates[j].annual===start.annual)j++;
@@ -5853,6 +6210,11 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                     chosen.forEach(x=>{x.byGrace=true;x.isPassed=true;x.effective=pass;remaining-=cost;});
                     i=j;
                 }
+            }
+            if(pending.length){
+                rows.forEach(row=>{
+                    if(row.byGrace){row.byGrace=false;row.effective=row.finalGrade;row.isPassed=row.finalGrade!==null&&row.finalGrade>=pass;}
+                });
             }
             return finishControl(rows,cls,stage,policy,pending);
         }
@@ -6001,15 +6363,17 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                     const saved=JSON.parse(localStorage.getItem(controlPrintOptionsKey)||'{}');
                     if(['both','after','before'].includes(saved?.decisionDisplay))ctlUI('controlDecisionDisplay').value=saved.decisionDisplay;
                     if(['each','last','none'].includes(saved?.signatures))ctlUI('controlSignatures').value=saved.signatures;
+                    if(['one','two'].includes(saved?.reportLayout))ctlUI('reportPageLayout').value=saved.reportLayout;
                 }catch(_){}
             }
             ctlUI('controlSignaturesOption').hidden=ctlUI('controlDocKind').value!=='control';
+            ctlUI('reportPageLayoutOption').hidden=ctlUI('controlDocKind').value!=='report';
         }
         window.saveControlPrintOptions=function(){
             if(!canViewReports())return;
             // تحفظ تفضيلات العرض في المتصفح فقط، وليست جزءاً من سجلات التلاميذ.
             try{localStorage.setItem(controlPrintOptionsKey,JSON.stringify({
-                decisionDisplay:controlDecisionDisplay(),signatures:controlSignaturePlacement()
+                decisionDisplay:controlDecisionDisplay(),signatures:controlSignaturePlacement(),reportLayout:ctlUI('reportPageLayout').value==='two'?'two':'one'
             }));}catch(_){}
             generateStudentReport();
         };
@@ -6187,12 +6551,19 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 ctlUI('controlStage').disabled=ctlUI('controlDocKind').value==='register'&&!primaryClass(selectedClass);
                 if(renderControlDocuments(container,selectedClass,academicYear,targetStudents,selectedPolicy))return;
             }
-            targetStudents.forEach((student,pageIndex) => {
-                const card = document.createElement('article');
-                card.className = 'ctl-sheet ctl-portrait ctl-comprehensive';
-                card.innerHTML = comprehensiveReport(selectedClass,student,academicYear,classStudents.indexOf(student)+1,selectedPolicy,displayMode,pageIndex+1,targetStudents.length,studentOnly);
-                container.appendChild(card);
-            });
+            const perSheet = !studentOnly && ctlUI('reportPageLayout').value==='two' ? 2 : 1;
+            for(let pageIndex=0;pageIndex<targetStudents.length;pageIndex+=perSheet){
+                const group=targetStudents.slice(pageIndex,pageIndex+perSheet);
+                const paper=document.createElement('div');
+                paper.className='report-print-page '+(group.length===2?'report-print-pair':'report-print-single');
+                group.forEach((student,offset)=>{
+                    const card=document.createElement('article');
+                    card.className='ctl-sheet ctl-portrait ctl-comprehensive';
+                    card.innerHTML=comprehensiveReport(selectedClass,student,academicYear,classStudents.indexOf(student)+1,selectedPolicy,displayMode,pageIndex+offset+1,targetStudents.length,studentOnly);
+                    paper.appendChild(card);
+                });
+                container.appendChild(paper);
+            }
         }
 
         function comprehensiveReport(cls,student,year,index,policy,displayMode,page,pages,studentOnly=false){
@@ -6248,7 +6619,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             return ctlHeader(cls,year,'نتيجة الطالب الشاملة')+identity+
                 '<div class="report-scroll" tabindex="0" aria-label="جدول الدرجات، مرر أفقياً عند الحاجة"><table class="ctl-grid report-grid"><colgroup><col style="width:23%">'+Array.from({length:14},()=>'<col style="width:4.642857%">').join('')+'<col style="width:12%"></colgroup><thead>'+headers+'</thead><tbody>'+rows+totals+'</tbody></table></div>'+
                 '<div class="report-summary">'+summary('نتيجة الدور الأول',first)+(retakeApplicable?summary('نتيجة الدور الثاني',second):'')+'</div>'+
-                decisionUI(cls,student,'first',first)+resetDecisionUI(cls,student,'first')+ctlFooter(cls,page,pages);
+                decisionUI(cls,student,'first',first)+resetDecisionUI(cls,student,'first')+ctlFooter(cls,page,pages).replace('الصفحة ','النتيجة ');
         }
 
         // التعريف الفعلي للمدير يأتي من Firebase Auth، وليس من رمز في واجهة المتصفح.
@@ -6291,6 +6662,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             const emailMode=mode==='email'||(mode==='student'&&method==='email');
             schoolUI('loginEmailRow').hidden=mode==='student'&&!emailMode;
             schoolUI('loginEmail').required=emailMode;
+            schoolUI('iraqEmailLabel').textContent=emailMode?'البريد الإلكتروني':'البريد الإلكتروني (فقط إذا كان حسابك مرتبطًا به)';
             schoolUI('loginEmail').disabled=mode==='student'&&!emailMode;
             schoolUI('loginSubjectRow').hidden=schoolUI('loginClassRow').hidden=mode!=='teacher';
             schoolUI('loginStudentMethodRow').hidden=mode!=='student';
@@ -6302,6 +6674,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             if(cardMode)secret.value='';
             schoolUI('loginPasswordLabel').textContent=mode==='email'?'كلمة المرور / رمز الدخول':mode==='teacher'?'رمز المادة':mode==='student'?'رمز الطالب الخاص':'رمز الدخول';
             schoolUI('studentLoginHint').hidden=mode!=='student';
+            markIraqRole();
             schoolUI('studentLoginHint').textContent=cardMode?'أدخل رقم البطاقة الذي فعّلته الإدارة.':method==='email'?'أدخل البريد ورمز الدخول.':'أدخل الرمز الكامل الذي سلّمته لك المدرسة.';
         };
         function applyAccessUI() {
@@ -6317,6 +6690,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             document.querySelectorAll('.header-input, .student-name-input, #teacherNameEntry, #principalNameEntry, #schoolNameInput, #directorateInput, #classGuideInput')
                 .forEach(el => { el.readOnly = teacher || viewer; });
             ['maxFailureAllowed', 'decisionGraceMode'].forEach(id => { document.getElementById(id).disabled = viewer; });
+            document.getElementById('copyOwnTeacherLink').hidden=!teacher;schoolUI('myTeacherQR').hidden=!teacher;
             document.getElementById('accessRoleLabel').textContent = teacher ? 'معلم: ' + sessionSubject + ' — ' + sessionClass : viewer ? 'مدير المدرسة — اطلاع فقط' : (isOwner() ? 'المدير العام للنظام' : 'مدير البرنامج');
         }
         async function optionalRouteRead(ref){
@@ -6329,7 +6703,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             const gate = document.getElementById('accessGate');
             const appEl = document.getElementById('protectedApp');
             const portal = document.getElementById('studentPortal');
-            portal.hidden = true;
+            portal.hidden = true;schoolUI('ownerOverview').hidden=true;
             if (sessionUser && sessionUser.uid !== user?.uid) {
                 appEl.hidden = true; gate.hidden = false; sessionRole = null;
                 location.reload(); return;
@@ -6341,12 +6715,19 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 if(schoolUI('loginStatus').textContent==='جاري التحقق من جلسة الدخول…')loginStatus('');
                 return;
             }
+            if(ownerAccount(user)){
+                if(directAccessScope()){
+                    await signOut(auth);loginStatus('هذا رابط للمعلم أو مدير المدرسة، وليس لحساب المالك العام. أدخل الرمز المحدد للرابط.');return;
+                }
+                sessionUser=user;sessionRole='owner';gate.hidden=true;appEl.hidden=true;portal.hidden=true;
+                schoolUI('ownerOverview').hidden=false;await loadOwnerOverview();return;
+            }
             loginStatus('جاري التحقق من الصلاحية…');
             try {
                 let role = null, key = null, classKey = null, studentId = null;
                 if (!schoolCatalogLoaded) throw new Error('school-not-loaded');
                 const subadmin = ownerAccount(user) ? null : await optionalRouteRead(schoolAdminRef(schoolId));
-                if (ownerAccount(user) || (subadmin?.exists() && subadmin.data().enabled===true && subadmin.data().uid===user.uid)) role = 'admin';
+                if (subadmin?.exists() && subadmin.data().enabled===true && subadmin.data().uid===user.uid) role = 'admin';
                 else {
                     const roleSnap = await getDocFromServer(schoolDoc(ROLES_COLLECTION, user.uid));
                     key = roleSnap.exists() ? roleSnap.data().subjectKey : null;
@@ -6372,10 +6753,12 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                         }
                     }
                 }
+                if(!directRoleMatches(directAccessScope(),role,classKey,key))throw new Error('direct-scope-mismatch');
                 if (generation !== authGeneration || auth.currentUser?.uid !== user.uid) return;
                 sessionUser = user; sessionRole = role; sessionSubjectKey = key; sessionSubject = subjectForKey(key) || null;
                 sessionClassKey = classKey; sessionClass = classForKey(classKey) || null;
                 sessionStudentId = studentId;
+                if(role!=='student')try{localStorage.setItem('qasim_test_school_choice_v1',schoolId);localStorage.setItem('grade-verified-school:'+user.uid,schoolId);}catch(_){}
                 document.getElementById('loginPassword').value = '';
                 document.getElementById('loginStudentCard').value = '';
                 gate.hidden = true;
@@ -6387,6 +6770,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 }
                 appEl.hidden = false;
                 applyAccessUI();
+                void loadPlatformAnnouncement();
                 loadYearsRegistry();
                 if (isViewer()) {
                     loadFromLocalStorage(document.getElementById('globalAcademicYear').value);
@@ -6394,25 +6778,1564 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 } else {
                     loadSubjectData();
                     scheduleSync(0);
+                    if(isAdmin())void publishSchoolStats(false);
                 }
             } catch (error) {
                 if (generation !== authGeneration) return;
                 appEl.hidden = true; gate.hidden = false;
                 document.getElementById('loginButton').disabled = false;
                 await signOut(auth);
-                loginStatus(error?.message === 'legacy-teacher-code' ? 'الرمز القديم غير مخصص لشعبة محددة. اطلب من مالك البرنامج رمز الصف والمادة الجديد.' : 'تعذر التحقق من الصلاحية. تأكد من تفعيل الرمز والاتصال بالإنترنت.');
+                loginStatus(error?.message === 'direct-scope-mismatch' ? 'هذا الحساب لا يطابق الصف والمادة المحددين في الرابط. استخدم الرمز المخصص لهذا الرابط، أو عد لخيارات الدخول الأخرى.' : error?.message === 'legacy-teacher-code' ? 'الرمز القديم غير مخصص لشعبة محددة. اطلب من مالك البرنامج رمز الصف والمادة الجديد.' : 'تعذر التحقق من الصلاحية. تأكد من تفعيل الرمز والاتصال بالإنترنت.');
             }
         }
+
+        const stageArabic={primary:'ابتدائية',basic:'أساسية',middle:'متوسطة',preparatory:'إعدادية',secondary:'ثانوية',vocational:'مهنية',mixed:'مختلطة'};
+        let publicSchools=[],ownerSchools=[];
+        function markIraqRole(){
+            const mode=schoolUI('loginMode').value;
+            document.querySelectorAll('[data-login-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.loginRole===(mode==='subadmin'?'email':mode))));
+        }
+        window.chooseIraqRole=function(mode){
+            if(googleOpening)return;
+            setAuthPage('login');schoolUI('authCodeOptions').open=mode!=='email';schoolUI('loginMode').value=mode;
+            updateLoginFields();markIraqRole();
+        };
+        window.suggestDirectorate=function(prefix){
+            const prov=schoolUI(prefix+'Province').value;
+            schoolUI(prefix+'Directorate').value=prov&&prov!=='بغداد'?'تربية '+prov:'';
+        };
+        function directoryMeta(prefix,name,stage){
+            const province=schoolUI(prefix+'Province').value.trim(),directorate=schoolUI(prefix+'Directorate').value.trim(),district=schoolUI(prefix+'District').value.trim();
+            if(!province||!directorate||!district)throw Error('اختر المحافظة وأدخل المديرية والقضاء أو الناحية.');
+            return {name,stage,province,directorate,district,enabled:true};
+        }
+        const dirNorm=x=>String(x??'').normalize('NFKC').trim().replace(/\s+/g,' ').replace(/[أإآ]/g,'ا');
+        async function ensureDirectoryUnique(d,id){
+            const snap=await getDocs(collection(db,SCHOOL_DIRECTORY));
+            const key=x=>[x.name,x.stage,x.province,x.directorate,x.district].map(dirNorm).join('|');
+            if(snap.docs.some(x=>x.id!==id&&x.data().enabled===true&&key(x.data())===key(d)))throw Error('توجد مدرسة بالاسم والنظام والموقع نفسه في الدليل. راجع مديرها الحالي.');
+        }
+        async function loadSchoolDirectory(){
+            try{
+                const snap=await getDocs(collection(db,SCHOOL_DIRECTORY));
+                publicSchools=snap.docs.map(x=>({id:x.id,...x.data()})).filter(x=>validSchoolId(x.id)&&x.enabled===true);
+                filterDirectory();
+                schoolUI('directoryStatus').textContent=publicSchools.length?'اختر المدرسة بعد تحديد النظام والمحافظة.':'لا توجد مدارس منشورة بعد. يمكنك الدخول من رابط أو رمز المدرسة.';
+            }catch(_){schoolUI('directoryStatus').textContent='تعذر تحميل الدليل. يمكنك الاستمرار من رابط المدرسة أو رمزها.';}
+        }
+        function directoryFiltered(){
+            const stage=schoolUI('directoryStage').value,province=schoolUI('directoryProvince').value;
+            return publicSchools.filter(x=>(!stage||x.stage===stage)&&(!province||x.province===province));
+        }
+        window.filterDirectory=function(){
+            const el=schoolUI('directoryDirectorate'),old=el.value;
+            setOptions(el,[['','جميع المديريات'],...Array.from(new Set(directoryFiltered().map(x=>x.directorate))).sort((a,b)=>a.localeCompare(b,'ar')).map(x=>[x,x])],old);
+            renderDirectorySchools();
+        };
+        window.renderDirectorySchools=function(){
+            const dir=schoolUI('directoryDirectorate').value,q=dirNorm(schoolUI('directorySearch').value);
+            const rows=directoryFiltered().filter(x=>(!dir||x.directorate===dir)&&(!q||dirNorm(x.name+' '+x.district).includes(q)));
+            setOptions(schoolUI('directorySchool'),[['','اختر المدرسة'],...rows.sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(x=>[x.id,x.name+' — '+x.district])],rows.some(x=>x.id===schoolId)?schoolId:'');
+        };
+        window.selectDirectorySchool=function(){
+            const id=schoolUI('directorySchool').value;if(!validSchoolId(id))return;
+            schoolUI('schoolLoginCode').value=id;
+            if(id!==schoolId)openSchoolLogin();
+        };
+        async function loadDirectoryProfile(){
+            if(!isAdmin()||ownerAccount(sessionUser))return;
+            try{
+                const snap=await getDocFromServer(doc(db,SCHOOL_DIRECTORY,schoolId));
+                if(!snap.exists())return;
+                const d=snap.data();schoolUI('profileProvince').value=d.province;schoolUI('profileDirectorate').value=d.directorate;schoolUI('profileDistrict').value=d.district;
+            }catch(_){}
+        }
+        window.publishSchoolDirectory=async function(){
+            if(!isAdmin()||ownerAccount(sessionUser)||!schoolConfig)return;
+            const status=schoolUI('schoolDirectoryProfileStatus');
+            try{
+                const d=directoryMeta('profile',schoolConfig.name,schoolConfig.stage);
+                await ensureDirectoryUnique(d,schoolId);
+                await setDoc(doc(db,SCHOOL_DIRECTORY,schoolId),d);
+                status.textContent='تم نشر البطاقة التعريفية فقط في دليل المدارس.';
+            }catch(e){status.textContent=e.message||'تعذر نشر المدرسة.';}
+        };
+        window.copyCurrentSchoolLink=async function(){
+            if(!isAdmin())return;
+            try{await navigator.clipboard.writeText(linkForSchool(schoolId));schoolUI('schoolDirectoryProfileStatus').textContent='تم نسخ رابط المدرسة.';}
+            catch(_){prompt('انسخ رابط المدرسة:',linkForSchool(schoolId));}
+        };
+        window.exitOwnerOverview=async function(){
+            if(!ownerAccount(sessionUser))return;
+            await signOut(auth);location.reload();
+        };
+
+        const statsRef=(sid,year)=>doc(db,STATS_COLLECTION,sid+'--'+year);
+        const statsCollection=name=>legacySchool?collection(db,name):collection(db,SCHOOL_DATA,schoolId,name);
+        let statsBusy=false,ownerStats=[];
+        const timestampMillis=x=>typeof x?.toMillis==='function'?x.toMillis():0;
+        const ownerDate=x=>timestampMillis(x)?new Date(timestampMillis(x)).toLocaleString('ar-IQ'):'—';
+        function aggregateSchoolStats(records,routes,year,catalogs){
+            const groups=new Map();let latest=null;
+            const noteTime=x=>{if(timestampMillis(x)>timestampMillis(latest))latest=x;};
+            for(const snap of records){
+                const d=snap.data();if(!snap.id.endsWith('_'+year))continue;
+                noteTime(d.updatedAt);
+                if(!Array.isArray(d.students))continue;
+                let ck=null;
+                for(const [k,label] of Object.entries(catalogs)){
+                    if(snap.id.startsWith('v2_'+k+'--')||snap.id.startsWith(label.replace(/[\s-]/g,'_')+'_')){ck=k;break;}
+                }
+                if(!ck)continue;
+                if(!groups.has(ck))groups.set(ck,{names:new Set(),deleted:new Set()});
+                const group=groups.get(ck);
+                for(const n of d.students)if(typeof n==='string'&&n.trim())group.names.add(n);
+                for(const n of (Array.isArray(d.deletedStudents)?d.deletedStudents:[]))group.deleted.add(n);
+            }
+            const teachers=new Set();
+            for(const snap of routes){const d=snap.data();noteTime(d.updatedAt);if(d.enabled===true&&typeof d.uid==='string'&&d.uid)teachers.add(d.uid);}
+            return {studentCount:[...groups.values()].reduce((s,g)=>s+[...g.names].filter(n=>!g.deleted.has(n)).length,0),teacherCount:teachers.size,lastRecordAt:latest};
+        }
+        async function loadStatsProfile(){
+            if(!isAdmin())return;
+            try{const year=buildYearSafeKey(schoolUI('globalAcademicYear').value),s=await getDocFromServer(statsRef(schoolId,year));if(isAdmin()&&buildYearSafeKey(schoolUI('globalAcademicYear').value)===year)schoolUI('statsManagerName').value=s.exists()?s.data().managerName||'':'';}catch(_){}
+        }
+        async function publishSchoolStats(manual=false){
+            if(!isAdmin()||statsBusy)return;
+            const year=buildYearSafeKey(schoolUI('globalAcademicYear').value),uid=sessionUser.uid;
+            if(!/^\d{4}_-_\d{4}$/.test(year))return;
+            const lock='grade-stats-refresh:'+uid+':'+schoolId+':'+year;
+            if(!manual)try{if(Date.now()-Number(localStorage.getItem(lock)||0)<86400000)return;}catch(_){}
+            statsBusy=true;const status=schoolUI('schoolStatsStatus');schoolUI('publishStatsButton').disabled=true;
+            const managerName=manual?schoolUI('statsManagerName').value.trim().slice(0,100):null;
+            try{
+                status.textContent='جاري احتساب الأعداد من السجلات المحفوظة…';
+                if(manual&&!await flushPending())throw Error('لم تُحفظ التغييرات بعد.');
+                const [records,routes]=await Promise.all([getDocsFromServer(statsCollection('school_system_v12')),getDocsFromServer(statsCollection(ACCESS_COLLECTION))]);
+                if(!isAdmin()||sessionUser.uid!==uid)return;
+                const {studentCount,teacherCount,lastRecordAt}=aggregateSchoolStats(records.docs,routes.docs,year,schoolConfig.classes);
+                await runTransaction(db,async tx=>{
+                    const ref=statsRef(schoolId,year),old=await tx.get(ref);
+                    if(!isAdmin()||sessionUser.uid!==uid)throw Error('تغير الحساب.');
+                    tx.set(ref,{schoolId,year,studentCount,teacherCount,lastRecordAt,managerName:managerName??(old.exists()?old.data().managerName||'':''),updatedAt:serverTimestamp()});
+                });
+                try{localStorage.setItem(lock,String(Date.now()));}catch(_){}
+                status.textContent='تم إرسال الأعداد فقط: '+teacherCount+' حساب مدرس نشط، '+studentCount+' طالباً.';
+            }catch(e){status.textContent='تعذر تحديث الإحصاءات. لا يؤثر ذلك على سجلات المدرسة. '+(manual?'تحقق من القواعد والاتصال.':'');}
+            finally{statsBusy=false;schoolUI('publishStatsButton').disabled=false;}
+        }
+        window.publishSchoolStats=publishSchoolStats;
+        window.loadOwnerOverview=async function(){
+            if(!ownerAccount(sessionUser)||sessionRole!=='owner')return;
+            const status=schoolUI('ownerOverviewStatus');status.textContent='جاري تحميل الإحصاءات…';
+            try{
+                const [registry,directory,stats]=await Promise.all([getDocsFromServer(collection(db,SCHOOL_REGISTRY)),getDocsFromServer(collection(db,SCHOOL_DIRECTORY)),getDocsFromServer(collection(db,STATS_COLLECTION))]);
+                if(!ownerAccount(sessionUser)||sessionRole!=='owner')return;
+                const listed=new Map(directory.docs.map(x=>[x.id,x.data()]));
+                ownerSchools=registry.docs.map(x=>({id:x.id,...x.data(),location:listed.get(x.id)||{}}));
+                ownerStats=stats.docs.map(x=>x.data());
+                schoolUI('ownerSchoolCount').textContent=ownerSchools.length;
+                const provinces=[...new Set(ownerSchools.map(x=>x.location.province).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+                schoolUI('ownerProvinceCount').textContent=provinces.length;
+                const prov=schoolUI('ownerProvince'),yr=schoolUI('ownerYear');
+                setOptions(prov,[['','الكل'],...provinces.map(p=>[p,p])],prov.value);
+                const years=[...new Set(['2026_-_2027',...ownerStats.map(x=>x.year)])].sort().reverse();
+                setOptions(yr,years.map(y=>[y,y.replace('_-_',' - ')]),yr.value||'2026_-_2027');
+                status.textContent='البيانات الإحصائية تأتي من المدارس بعد التحديث. لا يُعرض أي اسم طالب أو درجة.';
+                renderOwnerRows();void loadOwnerAnnouncement();
+            }catch(e){status.textContent='تعذر جلب البيانات الإدارية. تأكد من نشر القواعد الجديدة.';}
+        };
+        window.renderOwnerRows=function(){
+            if(!ownerAccount(sessionUser)||sessionRole!=='owner')return;
+            const body=schoolUI('ownerOverviewRows');body.replaceChildren();
+            const q=dirNorm(schoolUI('ownerSearch').value),yr=schoolUI('ownerYear').value,prov=schoolUI('ownerProvince').value,stage=schoolUI('ownerStage').value;
+            const bySchool=new Map(ownerStats.filter(x=>x.year===yr).map(x=>[x.schoolId,x]));
+            const known=ownerSchools.map(x=>bySchool.get(x.id)).filter(Boolean);
+            schoolUI('ownerTeacherCount').textContent=known.length?known.reduce((s,x)=>s+x.teacherCount,0):'—';
+            schoolUI('ownerStudentCount').textContent=known.length?known.reduce((s,x)=>s+x.studentCount,0):'—';
+            schoolUI('ownerCoverage').textContent='تغطية الإحصاء: '+known.length+' من '+ownerSchools.length+' مدرسة للعام '+yr.replace('_-_',' - ')+'؛ المدارس غير المحدثة لا تُحسب صفراً. حسابات المدرسين قد تتعدد للمدرس الواحد.';
+            for(const d of ownerSchools.filter(x=>(!prov||x.location.province===prov)&&(!stage||x.stage===stage)&&dirNorm([x.name,x.location.province,x.location.directorate,x.location.district].join(' ')).includes(q))){
+                const s=bySchool.get(d.id),tr=document.createElement('tr');
+                for(const value of [d.name,stageArabic[d.stage]||d.stage,d.location.province||'غير منشورة',[d.location.directorate,d.location.district].filter(Boolean).join(' / ')||'—',s?.managerName||'—',s?.teacherCount??'غير متاح',s?.studentCount??'غير متاح',ownerDate(d.registeredAt),ownerDate(s?.lastRecordAt),ownerDate(s?.updatedAt)]){
+                    const td=document.createElement('td');td.textContent=value;tr.appendChild(td);
+                }
+                body.appendChild(tr);
+            }
+        };
+        const announcementRef=()=>doc(db,ANNOUNCEMENT_COLLECTION,'current');
+        async function loadPlatformAnnouncement(){
+            try{const s=await getDocFromServer(announcementRef()),el=schoolUI('platformAnnouncement');el.hidden=!loggedIn()||!s.exists()||!s.data().text;el.textContent=el.hidden?'':'إعلان المنصة: '+s.data().text;}catch(_){}
+        }
+        async function loadOwnerAnnouncement(){
+            try{const s=await getDocFromServer(announcementRef());if(ownerAccount(sessionUser))schoolUI('ownerAnnouncementText').value=s.exists()?s.data().text:'';}catch(_){}
+        }
+        window.publishPlatformAnnouncement=async function(clear=false){
+            if(!ownerAccount(sessionUser)||sessionRole!=='owner')return;
+            const text=clear?'':schoolUI('ownerAnnouncementText').value.trim();
+            if(!clear&&!text)return;
+            if(!confirm(clear?'إخفاء الإعلان العام؟':'نشر هذا الإعلان لجميع مستخدمي البرنامج؟'))return;
+            try{await setDoc(announcementRef(),{text,updatedAt:serverTimestamp()});schoolUI('ownerAnnouncementText').value=text;schoolUI('ownerAnnouncementStatus').textContent=clear?'تم إخفاء الإعلان.':'تم نشر الإعلان.';}catch(_){schoolUI('ownerAnnouncementStatus').textContent='تعذر حفظ الإعلان. تحقق من القواعد والاتصال.';}
+        };
+/* QRCode for JavaScript — Copyright (c) 2009 Kazuhiko Arase.
+MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to
+whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+const QRLocal=(()=>{const modules={'./QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},'./QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},'./QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},'./QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},'./QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},'./QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},'./QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},'./QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},'./QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},'./index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function require(n){if(cache[n])return cache[n].exports;const m={exports:{}};cache[n]=m;modules[n](m,m.exports,require);return m.exports;}return {QR:require('./index'),level:require('./QRErrorCorrectLevel')};})();
+function openLinkQR(url){
+ const qr=new QRLocal.QR(-1,QRLocal.level.M);qr.addData(url);qr.make();const n=qr.getModuleCount(),canvas=schoolUI('inviteQRCanvas');const scale=Math.max(3,Math.floor(300/(n+8)));canvas.width=canvas.height=(n+8)*scale;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect((c+4)*scale,(r+4)*scale,scale,scale);schoolUI('inviteQRDialog').showModal();
+}
+window.showSelectedLinkQR=()=>{if(isAdmin()&&!accessBusy)try{openLinkQR(selectedDirectURL());}catch(e){alert(e.message);}};
+window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(schoolId,'teacher',sessionClassKey,sessionSubjectKey));}catch(e){alert(e.message);}};
+
+        function buildDirectAccessLink(id,role,classKey='',subjectKey=''){
+            const u=new URL(linkForSchool(id));
+            if(role!=='teacher'&&role!=='viewer')throw Error('صفة دخول غير صالحة.');
+            if(role==='teacher'&&(!classForKey(classKey)||!subjectForKey(subjectKey)||!subjectsForClass(classForKey(classKey)).includes(subjectForKey(subjectKey))||!visibleClasses().includes(classForKey(classKey))))throw Error('اختر مادة ضمن صف متاح.');
+            u.searchParams.set('invite','1');u.searchParams.set('role',role);
+            if(role==='teacher'){u.searchParams.set('class',classKey);u.searchParams.set('subject',subjectKey);}
+            return u.href;
+        }
+        function directAccessScope(href=location.href){
+            const u=new URL(href);
+            if(u.searchParams.get('invite')!=='1'||!u.searchParams.has('school'))return null;
+            if(u.searchParams.get('school')!==schoolId||!validSchoolId(schoolId))return null;
+            const role=u.searchParams.get('role');
+            if(role==='viewer')return {role:'viewer'};
+            if(role!=='teacher')return null;
+            const classKey=u.searchParams.get('class'),key=u.searchParams.get('subject');
+            if(!classForKey(classKey)||!subjectForKey(key)||!visibleClasses().includes(classForKey(classKey))||!subjectsForClass(classForKey(classKey)).includes(subjectForKey(key)))return null;
+            return {role:'teacher',classKey,key};
+        }
+        function directRoleMatches(scope,role,classKey,key){
+            return !scope||(scope.role===role&&(scope.role!=='teacher'||(scope.classKey===classKey&&scope.key===key)));
+        }
+        function selectedDirectURL(){
+            const {key,classKey}=selectedTeacherScope();
+            return key===PRINCIPAL_KEY?buildDirectAccessLink(schoolId,'viewer'):buildDirectAccessLink(schoolId,'teacher',classKey,key);
+        }
+        function refreshDirectShare(){
+            const field=schoolUI('subjectDirectLink'),btn=schoolUI('copyDirectLinkButton');
+            try{field.value=selectedDirectURL();btn.disabled=false;}
+            catch(_){field.value='';btn.disabled=true;}
+            schoolUI('directLinkFeedback').textContent='';
+        }
+        async function copyDirectText(text){
+            if(!text)throw Error('لا يوجد نص للنسخ.');
+            try{await navigator.clipboard.writeText(text);}
+            catch(_){
+                // Only disclose the selected link/code in a local copy prompt if clipboard access is blocked.
+                prompt('انسخ النص التالي:',text);
+            }
+        }
+        window.copySubjectDirectLink=async function(){
+            if(!isAdmin()||accessBusy)return;
+            try{
+                await copyDirectText(selectedDirectURL());
+                schoolUI('directLinkFeedback').textContent='الرابط جاهز للمشاركة. أرسل رمز الدخول منفصلًا.';
+            }catch(e){schoolUI('directLinkFeedback').textContent=e.message;}
+        };
+        window.copyMySubjectLink=async function(){
+            if(!isTeacher())return;
+            try{await copyDirectText(buildDirectAccessLink(schoolId,'teacher',sessionClassKey,sessionSubjectKey));}
+            catch(e){alert(e.message);}
+        };
+        function resetIssuedCopy(){schoolUI('copyIssuedCodeButton').disabled=true;}
+        window.copyJustIssuedCode=async function(){
+            if(!isAdmin()||accessBusy||schoolUI('copyIssuedCodeButton').disabled)return;
+            try{await copyDirectText(schoolUI('newSubjectCode').value);schoolUI('directLinkFeedback').textContent='الرمز جاهز للمشاركة بشكل خاص مع صاحب الصلاحية فقط.';}
+            catch(e){schoolUI('directLinkFeedback').textContent=e.message;}
+        };
+        window.leaveDirectAccess=function(){location.assign(linkForSchool(schoolId));};
+        function applyDirectAccess(updateSubjectLabels){
+            const scope=directAccessScope();
+            if(!scope){
+                if(new URL(location.href).searchParams.get('invite')==='1')loginStatus('رابط الدخول غير صالح أو تم تغيير الصف أو المادة. اختر المدرسة والصلاحية من القائمة.');
+                return;
+            }
+            schoolUI('authCodeOptions').open=true;schoolUI('loginMode').value=scope.role;
+            if(scope.role==='teacher'){
+                schoolUI('loginClass').value=scope.classKey;
+                updateSubjectLabels('loginClass','loginSubject');
+                schoolUI('loginSubject').value=scope.key;
+            }
+            schoolUI('directAccessTitle').textContent=scope.role==='teacher'?'دخول المعلم / المدرس':'دخول مدير المدرسة — اطلاع فقط';
+            schoolUI('directAccessSchool').textContent=schoolConfig.name;
+            schoolUI('directAccessScope').textContent=scope.role==='teacher'?classForKey(scope.classKey)+' — '+subjectLabel(subjectForKey(scope.key),classForKey(scope.classKey)):'الاطلاع على الدرجات والسجلات فقط';
+            schoolUI('directAccessInfo').hidden=false;
+            schoolUI('accessGate').classList.add('direct-invite-mode');
+            schoolUI('loginButton').textContent=scope.role==='teacher'?'دخول إلى سجل المادة':'دخول إلى السجلات';
+        }
+
         async function initializeLogin() {
             document.getElementById('schoolLoginCode').value=validSchoolId(schoolId)?schoolId:'';
             document.getElementById('schoolManagement').addEventListener('cancel',e=>{if(schoolMgmtBusy||!discardSubjectOrderIfNeeded())e.preventDefault();else schoolUI('schoolAdminSecret').value='';});
-            try { if(auth.authStateReady)await auth.authStateReady(); await loadSchoolCatalog(); }
+            void loadSchoolDirectory();
+            try { if(auth.authStateReady)await auth.authStateReady();
+                if(auth.currentUser&&!ownerAccount(auth.currentUser)&&!new URL(location.href).searchParams.has('school')){
+                   let remembered;try{remembered=localStorage.getItem('grade-verified-school:'+auth.currentUser.uid);}catch(_){}
+                   if(validSchoolId(remembered)&&remembered!==schoolId){location.replace(linkForSchool(remembered));return;}
+                }
+                await loadSchoolCatalog(); }
             catch(e){
                 if(!legacySchool&&!new URL(location.href).searchParams.has('school')){
                     location.replace(linkForSchool(LEGACY_SCHOOL_ID));return;
                 }
                 schoolUI('schoolLoginName').textContent='تعذر تحديد المدرسة';schoolUI('authCodeOptions').open=true;
-                loginStatus(e.message||'تحقق من اتصالك وإعدادات المدرسة.');return;
+                loginStatus(e.message||'تحقق من اتصالك وإعدادات المدرسة.');if(auth.currentUser&&ownerAccount(auth.currentUser))await activateSession(auth.currentUser);return;
             }
             fillSubjectSelect(document.getElementById('loginSubject'));
             fillClassSelect(document.getElementById('loginClass'));
@@ -6435,7 +8358,11 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             for(const [c,sub] of [['loginClass','loginSubject'],['manageClassKey','manageSubjectKey']]){
                 document.getElementById(c).addEventListener('change',()=>updateSubjectLabels(c,sub));updateSubjectLabels(c,sub);
             }
-            updateLoginFields();
+            const requestedRole=new URL(location.href).searchParams.get('role');
+            if(['teacher','viewer','student','subadmin','email'].includes(requestedRole)){schoolUI('authCodeOptions').open=requestedRole!=='email';schoolUI('loginMode').value=requestedRole;}
+            applyDirectAccess(updateSubjectLabels);
+            updateLoginFields();markIraqRole();
+            schoolUI('newSubjectCode').addEventListener('input',resetIssuedCopy);
             schoolUI('authCodeOptions').addEventListener('toggle',()=>{
                 if(!schoolUI('authCodeOptions').open){schoolUI('loginMode').value='email';updateLoginFields();}
             });
@@ -6506,8 +8433,11 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         window.openSubjectAccessPanel = function() {
             if (!isAdmin()) return;
             document.getElementById('subjectAccessPanel').hidden = false;
+            resetIssuedCopy();
             const classKey = keyForClass(document.getElementById('classSectionSelect').value);
-            if (classKey) document.getElementById('manageClassKey').value = classKey;
+            if (classKey) {document.getElementById('manageClassKey').value = classKey;document.getElementById('manageClassKey').dispatchEvent(new Event('change'));}
+            const currentKey=keyForSubject(document.getElementById('subjectSelect').value);
+            if(currentKey&&subjectsForClass(classForKey(classKey)).includes(subjectForKey(currentKey)))schoolUI('manageSubjectKey').value=currentKey;
             document.getElementById('newSubjectCode').value = '';
             document.getElementById('newSubjectCode').type = 'password';
             manageStatus('');
@@ -6516,13 +8446,14 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         window.closeSubjectAccessPanel = function() {
             if (accessBusy) return;
             document.getElementById('newSubjectCode').value = '';
-            document.getElementById('subjectAccessPanel').hidden = true;
+            resetIssuedCopy();document.getElementById('subjectAccessPanel').hidden = true;
         };
         function selectedTeacherScope() {
             return { key: document.getElementById('manageSubjectKey').value, classKey: document.getElementById('manageClassKey').value };
         }
         window.onManageAccessSelectionChange = function() {
             if (!isAdmin() || accessBusy) return;
+            resetIssuedCopy();
             document.getElementById('newSubjectCode').value = '';
             document.getElementById('newSubjectCode').type = 'password';
             manageStatus('');
@@ -6532,6 +8463,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             if(document.getElementById('managedRecoveryEmail'))document.getElementById('managedRecoveryEmail').value='';
             if (!isAdmin()) return;
             const { key, classKey } = selectedTeacherScope();
+            refreshDirectShare();
             document.getElementById('manageClassRow').hidden = key === PRINCIPAL_KEY;
             const el = document.getElementById('subjectAccessState');
             document.getElementById('prepareSubjectButton').hidden = key === PRINCIPAL_KEY;
@@ -6554,6 +8486,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         };
         window.generateSubjectCode = function() {
             if (!isAdmin() || accessBusy) return;
+            resetIssuedCopy();
             const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
             const bytes = crypto.getRandomValues(new Uint8Array(16));
             const el = document.getElementById('newSubjectCode');
@@ -6608,7 +8541,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             const code = document.getElementById('newSubjectCode').value;
             if (code.length < 8 || code.length > 128 || /^\s+$/.test(code)) return manageStatus('اختر رمزاً قوياً لا يقل عن ٨ أحرف أو أرقام، والأفضل ١٢ فأكثر.');
             if (!confirm('تعيين رمز جديد لـ ' + managedAccessLabel(key, classKey) + '؟ سيتوقف الرمز السابق إن وجد.')) return;
-            setAccessBusy(true);
+            resetIssuedCopy();setAccessBusy(true);
             let secondaryApp = null, secondaryAuth = null;
             try {
                 manageStatus(key === PRINCIPAL_KEY ? 'جاري إنشاء حساب الاطلاع…' : 'جاري تهيئة سجلات المادة ثم إنشاء الحساب…');
@@ -6638,6 +8571,8 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
                 });
                 manageStatus('تم تعيين الرمز. سجّله بأمان قبل إغلاق النافذة، وشاركه مع ' + (key === PRINCIPAL_KEY ? 'مدير المدرسة فقط.' : 'معلم هذه المادة في الصف والشعبة المختارين فقط.'));
                 await showSubjectAccessState();
+                schoolUI('copyIssuedCodeButton').disabled=false;
+                schoolUI('directLinkFeedback').textContent='تم التعيين. انسخ الرابط والرمز بشكل منفصل.';
             } catch(error) {
                 manageStatus(error?.message === 'duplicate-teacher-code' ? 'هذا الرمز مستخدم أو سبق تخصيصه لمعلم. اختر رمزاً مختلفاً، ولم تتغير صلاحية الرمز الحالي.' : 'تعذر تعيين الرمز. تحقق من نشر قواعد الحماية والاتصال. ' + (error.code || ''));
             } finally {
@@ -6649,8 +8584,8 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
         window.disableSubjectCode = async function() {
             if (!isAdmin() || accessBusy) return;
             const { key, classKey } = selectedTeacherScope();
-            if (!confirm('إيقاف صلاحية ' + managedAccessLabel(key, classKey) + '؟ يبقى مالك البرنامج قادراً على التعديل.')) return;
-            setAccessBusy(true);
+            if (!confirm('إيقاف صلاحية ' + managedAccessLabel(key, classKey) + '؟ يبقى مدير هذه المدرسة قادراً على التعديل.')) return;
+            resetIssuedCopy();setAccessBusy(true);
             try {
                 await setDoc(managedAccessRef(key, classKey), { enabled: false, updatedAt: serverTimestamp() }, { merge: true });
                 manageStatus('تم إيقاف صلاحية الرمز.');
@@ -7254,8 +9189,18 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
           setOptions(schoolUI(branchId),Object.keys(vocationalBranches).map(v=>[v,v]));
           setOptions(schoolUI(specialtyId),vocationalBranches[schoolUI(branchId).value].map(v=>[v,v]));
         }
-        window.updateVocationalFields=()=>{schoolUI('googleVocational').hidden=schoolUI('googleSchoolStage').value!=='vocational';};
-        window.updateVocationalSpecialties=()=>setOptions(schoolUI('googleSpecialty'),vocationalBranches[schoolUI('googleBranch').value].map(v=>[v,v]));
+        window.updateVocationalFields=()=>{schoolUI('googleVocational').hidden=schoolUI('googleSchoolStage').value!=='vocational';if(!schoolUI('googleVocational').hidden)renderVocationalPreview();};
+        window.updateVocationalSpecialties=()=>{setOptions(schoolUI('googleSpecialty'),vocationalBranches[schoolUI('googleBranch').value].map(v=>[v,v]));renderVocationalPreview();};
+        window.renderVocationalPreview=function(){
+            const target=schoolUI('vocationalPreview');target.replaceChildren();
+            const b=schoolUI('googleBranch').value,sp=schoolUI('googleSpecialty').value;
+            for(let i=0;i<3;i++){
+                const box=document.createElement('div'),heading=document.createElement('strong'),list=document.createElement('p');
+                heading.textContent=['الأول','الثاني','الثالث'][i]+' المهني — '+sp;
+                list.textContent=(vocationalCurricula[sp]?.[i]?.length?'':'مواد أولية بحاجة إلى مراجعة: ')+vocationalPreset(b,sp,i).join('، ');
+                box.appendChild(heading);box.appendChild(list);target.appendChild(box);
+            }
+        };
         window.updateCatalogSpecialties=()=>setOptions(schoolUI('catalogSpecialty'),vocationalBranches[schoolUI('catalogBranch').value].map(v=>[v,v]));
         const ordinal=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'];
         const commonSubjects=['التربية الإسلامية','اللغة العربية','اللغة الانكليزية','الرياضيات','التربية الرياضية','التربية الفنية'];
@@ -7354,14 +9299,18 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
             const ref=schoolRegistryRef(id);
             const stage=schoolUI('googleSchoolStage').value,branch=schoolUI('googleBranch').value,
                 specialty=schoolUI('googleSpecialty').value, name=safeSchoolLabel(schoolUI('googleSchoolName').value||'مدرستي',100);
+            if(!schoolUI('googleSchoolName').value.trim())throw Error('أدخل اسم المدرسة.');
             const catalog=starterCatalog(stage,name,specialty,branch,u.uid);
+            const directory=directoryMeta('register',name,stage);
+            await ensureDirectoryUnique(directory,id);
             if(stage==='vocational'&&[0,1,2].some(i=>!vocationalCurricula[specialty]?.[i]?.length))alert('بعض الصفوف لا تملك قائمة منشورة كاملة. ستبدأ بمواد أولية قابلة للتعديل؛ راجعها قبل تسجيل الدرجات.');
             await runTransaction(db,async tx=>{
               const old=await tx.get(ref);
               if(old.exists()){
                 if(old.data().ownerUid!==u.uid||old.data().enabled!==true)throw Error('هذه المساحة غير مفعلة.');
               }else{
-                tx.set(ref,catalog);
+                tx.set(ref,{...catalog,registeredAt:serverTimestamp()});
+                tx.set(doc(db,SCHOOL_DIRECTORY,id),directory);
                 tx.set(schoolAdminRef(id),{uid:u.uid,email:u.email,enabled:true,updatedAt:serverTimestamp()});
               }
             });
@@ -7549,6 +9498,3 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
     </script>
 </body>
 </html>
-
-
-
