@@ -1048,7 +1048,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 @media(max-width:600px){#teacherAssignmentsBar{padding:10px;gap:7px}#teacherAssignmentSelect{width:100%;max-width:none}}
 @media print{#teacherAssignmentsBar{display:none!important}}
 </style>
-<style>#ownerPasswordSettings[hidden],#schoolPasswordSettings[hidden]{display:none!important}@media print{#myAccountPasswordDialog{display:none!important}}</style><style>
+<style>#ownerPasswordSettings[hidden],#schoolPasswordSettings[hidden],#gradeRecoveryTips[hidden]{display:none!important}@media print{#myAccountPasswordDialog,#gradeRecoveryDialog{display:none!important}}</style><style>
 .account-password-input{position:relative;margin-top:5px}
 .account-password-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);height:38px;width:40px;border:0;border-radius:7px;display:flex;align-items:center;justify-content:center;background:transparent;color:#456276;cursor:pointer}
 .account-password-eye:hover,.account-password-eye:focus-visible{background:#e5eef1;outline:2px solid #6098a1}
@@ -1161,6 +1161,24 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 
     <dialog id="platformPrivacy" dir="rtl" style="margin:auto;padding:22px;border-radius:12px;max-width:520px;width:92%;background:white;color:#17334b"><h2 style="font-weight:bold;font-size:20px">خصوصية بيانات المدارس</h2><p>تُحفظ سجلات الطلاب داخل مساحة المدرسة. تُحدد المدرسة صلاحيات العاملين وأولياء الأمور. حساب مصمم المنصة داخل البرنامج يستطيع قراءة معلومات المدرسة المنشورة وإحصاءات الأعداد فقط، واسم مدير البرنامج إذا اختار مشاركته. لا يستطيع هذا الحساب قراءة سجلات الطلاب أو كلمات المرور أو تغيير بيانات المدارس من التطبيق. مالك مشروع Firebase قد يحتفظ بصلاحيات بنية الاستضافة خارج البرنامج. تُستخدم إحصاءات المدارس لمتابعة عمل المنصة. لا تضع أسماء طلاب أو درجات حقيقية في نسخة الاختبار.</p><button type="button" onclick="this.closest('dialog').close()" style="padding:8px;background:#17334b;color:white;border-radius:8px;margin-top:12px">إغلاق</button></dialog>
 <dialog id="inviteQRDialog" dir="rtl" style="margin:auto;padding:20px;border-radius:12px;background:white;text-align:center;max-width:95vw"><h2 style="font-weight:bold">رمز QR لرابط الدخول</h2><p>لا يحتوي رمز المرور. أرسل الرمز السري منفصلاً.</p><canvas id="inviteQRCanvas" style="display:block;margin:12px auto;max-width:100%"></canvas><button onclick="this.closest('dialog').close()" type="button" style="padding:8px;background:#17334b;color:white;border-radius:8px">إغلاق</button></dialog>
+<dialog id="gradeRecoveryDialog" dir="rtl" aria-labelledby="gradeRecoveryHeading" style="margin:auto;width:min(94%,460px);padding:22px;background:white;color:#17334b;border-radius:14px;box-shadow:0 15px 45px #142b4133;max-height:90vh;overflow:auto">
+<form id="gradeRecoveryForm" style="display:grid;gap:13px">
+  <h2 id="gradeRecoveryHeading" style="font-size:20px;font-weight:800">استعادة كلمة المرور</h2>
+  <p style="font-size:13px;line-height:1.7">أدخل البريد الإلكتروني المسجل في برنامج رصد ونتائج الطلاب لإرسال رابط تعيين كلمة مرور جديدة.</p>
+  <label for="gradeRecoveryEmail" style="font-size:13px;font-weight:700">البريد الإلكتروني</label>
+  <input id="gradeRecoveryEmail" type="email" dir="ltr" required autocomplete="email" placeholder="name@example.com" style="width:100%;border:1px solid #c8d6df;border-radius:8px;padding:10px">
+  <div id="gradeRecoveryTips" hidden style="border:1px solid #bdd8cf;background:#edf7f3;color:#18534c;padding:12px;border-radius:8px;font-size:13px;line-height:1.7">
+    <strong>لم تجد الرسالة؟</strong>
+    <p>تحقق من البريد الوارد ومجلد الرسائل غير المرغوب فيها (Spam). إذا وجدت الرسالة هناك، اختر «الإبلاغ عن رسالة مرغوب فيها». لا تشارك رابط استعادة كلمة المرور مع أي شخص.</p>
+  </div>
+  <p style="font-size:12px;color:#526576;line-height:1.7">إذا كنت تستخدم رمزاً خاصاً بالمعلم أو ولي الأمر دون بريد مرتبط، اطلب إعادة إصدار الرمز من مدير البرنامج. أما حساب Google فقط فيمكن فتحه باستخدام Google وتعيين كلمة مرور من إعدادات الدخول.</p>
+  <p id="gradeRecoveryStatus" role="status" aria-live="polite" style="font-size:13px;font-weight:700;overflow-wrap:anywhere"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button id="gradeRecoverySend" type="submit" style="padding:10px 16px;border-radius:8px;background:#185f60;color:white;font-weight:700">إرسال رابط الاستعادة</button>
+    <button id="gradeRecoveryClose" type="button" onclick="closeGradeRecovery()" style="padding:10px 16px;border:1px solid #c8d6df;border-radius:8px;background:#f3f6f8">إغلاق</button>
+  </div>
+</form>
+</dialog>
 <dialog id="myAccountPasswordDialog" dir="rtl" aria-labelledby="myAccountPasswordHeading" style="margin:auto;width:min(94%,480px);padding:22px;background:white;color:#17334b;border-radius:14px;box-shadow:0 15px 45px #142b4133;max-height:90vh;overflow:auto">
 <form id="myAccountPasswordForm" autocomplete="off" style="display:grid;gap:13px">
   <h2 id="myAccountPasswordHeading" style="font-size:20px;font-weight:800">تعيين كلمة مرور لحسابي</h2>
@@ -9880,15 +9898,61 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
             if(passwordChangeBusy){event.preventDefault();return;}
             clearMyPasswordFields();schoolUI('myAccountEmail').value='';
         });
-                window.recoverGradeAccount=async function(){
-          const email=prompt('أدخل بريد الحساب الحقيقي المسجل. الحسابات ذات الرموز فقط تحتاج إلى إعادة إصدار الرمز من مدير البرنامج.',schoolUI('loginEmail').value.trim());
-          if(email===null)return;
-          const address=email.trim();
-          if(!/^\S+@\S+\.\S+$/.test(address))return loginStatus('أدخل بريداً إلكترونياً صحيحاً.');
-          try{await sendPasswordResetEmail(auth,address);}
-          catch(e){if(e.code!=='auth/user-not-found')return loginStatus('تعذر طلب الاستعادة. جرّب مرة أخرى أو استخدم الدخول عبر Google.');}
-          loginStatus('إذا كان البريد مرتبطاً بطريقة دخول بكلمة مرور فقد يصلك رابط لإعادة التعيين. إذا سجلت عبر Google فقط، ادخل باستخدام Google، ثم افتح إعدادات الدخول لتعيين كلمة مرور للبرنامج.');
+        let gradeRecoveryBusy=false;
+        window.recoverGradeAccount=function(){
+            if(gradeRecoveryBusy)return;
+            const dialog=schoolUI('gradeRecoveryDialog');
+            schoolUI('gradeRecoveryEmail').value=schoolUI('loginEmail').value.trim();
+            schoolUI('gradeRecoveryStatus').textContent='';
+            schoolUI('gradeRecoveryTips').hidden=true;
+            if(!dialog.open)dialog.showModal();
         };
+        window.closeGradeRecovery=function(){
+            if(gradeRecoveryBusy)return;
+            schoolUI('gradeRecoveryDialog').close();
+            schoolUI('gradeRecoveryEmail').value='';
+            schoolUI('gradeRecoveryStatus').textContent='';
+            schoolUI('gradeRecoveryTips').hidden=true;
+        };
+        async function sendGradeRecovery(event){
+            event.preventDefault();
+            if(gradeRecoveryBusy)return;
+            const field=schoolUI('gradeRecoveryEmail'),address=field.value.trim();
+            const status=schoolUI('gradeRecoveryStatus'),tips=schoolUI('gradeRecoveryTips');
+            if(!/^\S+@\S+\.\S+$/.test(address)){status.textContent='أدخل بريداً إلكترونياً صحيحاً.';return;}
+            const send=schoolUI('gradeRecoverySend'),close=schoolUI('gradeRecoveryClose');
+            const previousLanguage=auth.languageCode;
+            gradeRecoveryBusy=true;field.disabled=send.disabled=close.disabled=true;
+            status.textContent='جاري طلب رابط استعادة كلمة المرور…';tips.hidden=true;
+            try{
+                // Firebase localizes built-in email templates with the Auth language setting.
+                auth.languageCode='ar';
+                await sendPasswordResetEmail(auth,address);
+                status.textContent='إذا كان هذا البريد مرتبطاً بحساب يدعم استعادة كلمة المرور، فسيُرسل إليه رابط الاستعادة.';
+                tips.hidden=false;
+            }catch(e){
+                if(e?.code==='auth/user-not-found'){
+                    // Do not disclose whether an account exists.
+                    status.textContent='إذا كان هذا البريد مرتبطاً بحساب يدعم استعادة كلمة المرور، فسيُرسل إليه رابط الاستعادة.';
+                    tips.hidden=false;
+                }else if(e?.code==='auth/too-many-requests'||e?.code==='auth/quota-exceeded'){
+                    status.textContent='تعذر الإرسال الآن. انتظر قليلاً قبل إعادة المحاولة.';
+                    tips.hidden=false;
+                }else if(e?.code==='auth/network-request-failed'){
+                    status.textContent='تعذر الاتصال. تحقق من الإنترنت ثم حاول مجدداً.';
+                }else{
+                    status.textContent='تعذر طلب الاستعادة. جرّب لاحقاً أو استخدم الدخول عبر Google.';
+                }
+            }finally{
+                auth.languageCode=previousLanguage;
+                gradeRecoveryBusy=false;field.disabled=send.disabled=close.disabled=false;
+            }
+        }
+        schoolUI('gradeRecoveryForm').addEventListener('submit',sendGradeRecovery);
+        schoolUI('gradeRecoveryDialog').addEventListener('cancel',event=>{
+            event.preventDefault();
+            if(!gradeRecoveryBusy)closeGradeRecovery();
+        });
         function refreshCatalogTools(){
           if(!schoolConfig)return;
           setOptions(schoolUI('catalogClassScope'),classesList.map(c=>[keyForClass(c),c+((schoolConfig.classArchived||[]).includes(keyForClass(c))?' (مؤرشف)':'')]));
