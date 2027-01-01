@@ -1048,7 +1048,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 @media(max-width:600px){#teacherAssignmentsBar{padding:10px;gap:7px}#teacherAssignmentSelect{width:100%;max-width:none}}
 @media print{#teacherAssignmentsBar{display:none!important}}
 </style>
-</head>
+<style>#ownerPasswordSettings[hidden],#schoolPasswordSettings[hidden]{display:none!important}@media print{#myAccountPasswordDialog{display:none!important}}</style></head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
     <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (تثبيت ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
 
@@ -1144,8 +1144,23 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 
     <dialog id="platformPrivacy" dir="rtl" style="margin:auto;padding:22px;border-radius:12px;max-width:520px;width:92%;background:white;color:#17334b"><h2 style="font-weight:bold;font-size:20px">خصوصية بيانات المدارس</h2><p>تُحفظ سجلات الطلاب داخل مساحة المدرسة. تُحدد المدرسة صلاحيات العاملين وأولياء الأمور. حساب مصمم المنصة داخل البرنامج يستطيع قراءة معلومات المدرسة المنشورة وإحصاءات الأعداد فقط، واسم مدير البرنامج إذا اختار مشاركته. لا يستطيع هذا الحساب قراءة سجلات الطلاب أو كلمات المرور أو تغيير بيانات المدارس من التطبيق. مالك مشروع Firebase قد يحتفظ بصلاحيات بنية الاستضافة خارج البرنامج. تُستخدم إحصاءات المدارس لمتابعة عمل المنصة. لا تضع أسماء طلاب أو درجات حقيقية في نسخة الاختبار.</p><button type="button" onclick="this.closest('dialog').close()" style="padding:8px;background:#17334b;color:white;border-radius:8px;margin-top:12px">إغلاق</button></dialog>
 <dialog id="inviteQRDialog" dir="rtl" style="margin:auto;padding:20px;border-radius:12px;background:white;text-align:center;max-width:95vw"><h2 style="font-weight:bold">رمز QR لرابط الدخول</h2><p>لا يحتوي رمز المرور. أرسل الرمز السري منفصلاً.</p><canvas id="inviteQRCanvas" style="display:block;margin:12px auto;max-width:100%"></canvas><button onclick="this.closest('dialog').close()" type="button" style="padding:8px;background:#17334b;color:white;border-radius:8px">إغلاق</button></dialog>
+<dialog id="myAccountPasswordDialog" dir="rtl" aria-labelledby="myAccountPasswordHeading" style="margin:auto;width:min(94%,480px);padding:22px;background:white;color:#17334b;border-radius:14px;box-shadow:0 15px 45px #142b4133;max-height:90vh;overflow:auto">
+<form id="myAccountPasswordForm" autocomplete="off" style="display:grid;gap:13px">
+  <h2 id="myAccountPasswordHeading" style="font-size:20px;font-weight:800">تعيين كلمة مرور لحسابي</h2>
+  <p style="font-size:13px">تُضاف كلمة مرور خاصة بالبرنامج إلى حساب Google الحالي. يبقى الدخول باستخدام Google متاحاً، وتبقى بيانات المدرسة وصلاحيات الحساب كما هي.</p>
+  <label style="font-size:13px;font-weight:700">البريد المرتبط بالحساب<input id="myAccountEmail" dir="ltr" readonly autocomplete="username" style="width:100%;border:1px solid #c8d6df;border-radius:8px;background:#f0f5f7;padding:10px;margin-top:5px"></label>
+  <label style="font-size:13px;font-weight:700">كلمة المرور الجديدة<input id="myAccountNewPassword" type="password" dir="ltr" required minlength="12" maxlength="128" autocomplete="new-password" style="width:100%;border:1px solid #c8d6df;border-radius:8px;padding:10px;margin-top:5px"></label>
+  <label style="font-size:13px;font-weight:700">تأكيد كلمة المرور<input id="myAccountConfirmPassword" type="password" dir="ltr" required minlength="12" maxlength="128" autocomplete="new-password" style="width:100%;border:1px solid #c8d6df;border-radius:8px;padding:10px;margin-top:5px"></label>
+  <p style="font-size:12px;color:#456276">استخدم 12 حرفاً على الأقل، ولا تستخدم كلمة مرور بريد Gmail. سيطلب منك Google تأكيد هويتك قبل الحفظ.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button id="myAccountPasswordSave" type="submit" style="padding:10px 16px;border-radius:8px;background:#185f60;color:white;font-weight:700">تأكيد الهوية وحفظ كلمة المرور</button>
+    <button id="myAccountPasswordClose" type="button" onclick="closeMyAccountPassword()" style="padding:10px 16px;border:1px solid #c8d6df;border-radius:8px;background:#f3f6f8">إغلاق</button>
+  </div>
+  <p id="myAccountPasswordStatus" role="status" aria-live="polite" style="font-size:13px;font-weight:700;overflow-wrap:anywhere"></p>
+</form>
+</dialog>
 <section id="ownerOverview" hidden dir="rtl" class="owner-overview">
-<header><div><h1>لوحة إدارة المنصة العراقية</h1><p>إحصاءات المدارس المسجلة — دون الوصول إلى سجلات الطلاب</p></div><button type="button" onclick="exitOwnerOverview()">خروج</button></header>
+<header><div><h1>لوحة إدارة المنصة العراقية</h1><p>إحصاءات المدارس المسجلة — دون الوصول إلى سجلات الطلاب</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="ownerPasswordSettings" hidden type="button" onclick="openMyAccountPassword()">إعدادات الدخول</button><button type="button" onclick="exitOwnerOverview()">خروج</button></div></header>
 <div class="owner-counts">
 <div>المدارس المسجلة <strong id="ownerSchoolCount">—</strong></div><div>المحافظات المشاركة <strong id="ownerProvinceCount">—</strong></div>
 <div>حسابات المدرسين النشطة المبلّغ عنها <strong id="ownerTeacherCount">—</strong></div><div>الطلاب المبلّغ عن عددهم <strong id="ownerStudentCount">—</strong></div>
@@ -1190,7 +1205,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                     </details>
                     <button type="button" id="copyOwnTeacherLink" hidden onclick="copyMySubjectLink()">نسخ رابط دخولي</button><button type="button" id="myTeacherQR" hidden onclick="showMyLinkQR()">QR مادتي</button>
                     <button type="button" data-pwa-install class="pwa-install-btn no-print">تثبيت التطبيق</button>
-                    <button onclick="signOutOfGrades()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-xl text-xs font-bold">خروج</button>
+                    <button type="button" id="schoolPasswordSettings" data-admin-only hidden onclick="openMyAccountPassword()" class="bg-slate-100 text-slate-700 border px-3 py-2 rounded-xl text-xs font-bold">إعدادات الدخول</button><button onclick="signOutOfGrades()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-xl text-xs font-bold">خروج</button>
                 </div>
             </div>
         </header>
@@ -2089,7 +2104,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, doc, collection, getDocs, getDocsFromServer, runTransaction, getDocFromServer, serverTimestamp, writeBatch, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, createUserWithEmailAndPassword, setPersistence, inMemoryPersistence, browserSessionPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, createUserWithEmailAndPassword, setPersistence, inMemoryPersistence, browserSessionPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, sendEmailVerification, EmailAuthProvider, linkWithCredential, reauthenticateWithPopup, updatePassword, reload } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
             "apiKey": "AIzaSyCEk7xIJ7oI0qid9IirDvA-PnG3CToJmRI",
@@ -2152,6 +2167,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         const managedAccessLabel = (key, classKey) => key === PRINCIPAL_KEY ? "مدير المدرسة (اطلاع فقط)" : subjectForKey(key) + ' — ' + classForKey(classKey);
         let sessionUser = null, sessionRole = null, sessionSubject = null, sessionSubjectKey = null, sessionClassKey = null, sessionClass = null;
         let authGeneration = 0, accessBusy = false;
+        let passwordChangeBusy=false;
         let sessionAssignments=[],multiScopeDraft=[],scopeSwitchBusy=false;
         const isOwner = () => false; // Legacy administrative controls are deliberately disabled for the platform owner.
         const isAdmin = () => sessionRole === 'admin' && !!sessionUser && !ownerAccount(sessionUser);
@@ -6876,7 +6892,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                     await signOut(auth);loginStatus('هذا رابط للمعلم أو مدير المدرسة، وليس لحساب المالك العام. أدخل الرمز المحدد للرابط.');return;
                 }
                 sessionUser=user;sessionRole='owner';gate.hidden=true;appEl.hidden=true;portal.hidden=true;
-                schoolUI('ownerOverview').hidden=false;await loadOwnerOverview();return;
+                schoolUI('ownerOverview').hidden=false;refreshPasswordSettings();await loadOwnerOverview();return;
             }
             loginStatus('جاري التحقق من الصلاحية…');
             try {
@@ -6930,7 +6946,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                     return;
                 }
                 appEl.hidden = false;
-                applyAccessUI();
+                applyAccessUI();refreshPasswordSettings();
                 void loadPlatformAnnouncement();
                 loadYearsRegistry();
                 if (isViewer()) {
@@ -9614,7 +9630,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
         }
         function observeGradeAuth(){
           onAuthStateChanged(auth, user=>{
-            if(googleOpening||registrationUser?.uid===user?.uid&&registrationUser)return;
+            if(googleOpening||passwordChangeBusy||registrationUser?.uid===user?.uid&&registrationUser)return;
             if(!user){void activateSession(null);return;}
             const url=new URL(location.href);
             if(url.searchParams.get('invite')==='1'){void activateSession(user);return;}
@@ -9685,14 +9701,133 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
           }catch(e){loginStatus(googleStatusMessage(e));}
           finally{googleOpening=false;schoolUI('registerSaveButton').disabled=false;}
         };
-        window.recoverGradeAccount=async function(){
+        function passwordAccountEligible(user){
+            if(!user||!user.email||!user.emailVerified||!sessionUser||sessionUser.uid!==user.uid)return false;
+            if(!(isAdmin()||sessionRole==='owner'&&ownerAccount(user)))return false;
+            return (user.providerData||[]).some(p=>p.providerId==='google.com'&&typeof p.email==='string'&&p.email.toLowerCase()===user.email.toLowerCase());
+        }
+        function passwordProviderLinked(user){
+            return (user?.providerData||[]).some(p=>p.providerId==='password');
+        }
+        function refreshPasswordSettings(){
+            const eligible=passwordAccountEligible(auth.currentUser);
+            schoolUI('ownerPasswordSettings').hidden=!(eligible&&sessionRole==='owner');
+            schoolUI('schoolPasswordSettings').hidden=!(eligible&&isAdmin());
+        }
+        function clearMyPasswordFields(){
+            schoolUI('myAccountNewPassword').value='';schoolUI('myAccountConfirmPassword').value='';
+        }
+        window.openMyAccountPassword=function(){
+            const user=auth.currentUser;
+            if(!passwordAccountEligible(user)||passwordChangeBusy)return;
+            clearMyPasswordFields();
+            schoolUI('myAccountEmail').value=user.email;
+            schoolUI('myAccountPasswordHeading').textContent=passwordProviderLinked(user)?'تغيير كلمة مرور البرنامج':'تعيين كلمة مرور لحسابي';
+            schoolUI('myAccountPasswordStatus').textContent=passwordProviderLinked(user)?'الدخول بكلمة المرور مرتبط بحسابك بالفعل. يمكنك تغييره هنا.':'أدخل كلمة مرور جديدة لتفعيل الدخول بالبريد الإلكتروني.';
+            const dialog=schoolUI('myAccountPasswordDialog');if(!dialog.open)dialog.showModal();
+        };
+        window.closeMyAccountPassword=function(){
+            if(passwordChangeBusy)return;
+            clearMyPasswordFields();schoolUI('myAccountEmail').value='';schoolUI('myAccountPasswordStatus').textContent='';
+            schoolUI('myAccountPasswordDialog').close();
+        };
+        function checkPasswordIdentity(user,uid,email){
+            if(!user||user.uid!==uid||!user.emailVerified||user.email!==email||auth.currentUser?.uid!==uid||!passwordAccountEligible(user))throw Error('account-changed');
+        }
+        async function linkPasswordUsingIdentityToolkit(user,password,uid,email){
+            // Official fallback for projects with email enumeration protection. An ID token is mandatory;
+            // no unauthenticated sign-up, account creation or merge is attempted.
+            checkPasswordIdentity(user,uid,email);
+            const idToken=await user.getIdToken(true);
+            checkPasswordIdentity(auth.currentUser,uid,email);
+            const response=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+encodeURIComponent(firebaseConfig.apiKey),{
+                method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',
+                body:JSON.stringify({idToken,email,password,returnSecureToken:true})
+            });
+            const data=await response.json();
+            if(!response.ok){
+                const message=String(data?.error?.message||'');
+                if(message.startsWith('EMAIL_EXISTS'))throw Error('auth/email-already-in-use');
+                if(message.startsWith('OPERATION_NOT_ALLOWED'))throw Error('auth/operation-not-allowed');
+                if(message.startsWith('WEAK_PASSWORD')||message.startsWith('PASSWORD_DOES_NOT_MEET_REQUIREMENTS'))throw Error('auth/weak-password');
+                throw Error('password-link-failed');
+            }
+            if(data.localId!==uid)throw Error('account-changed');
+        }
+        async function saveMyAccountPassword(event){
+            event.preventDefault();
+            if(passwordChangeBusy)return;
+            const original=auth.currentUser;
+            if(!passwordAccountEligible(original))return;
+            const uid=original.uid,email=original.email;
+            let password=schoolUI('myAccountNewPassword').value,confirmPassword=schoolUI('myAccountConfirmPassword').value;
+            const status=schoolUI('myAccountPasswordStatus');
+            if(password.length<12||password.length>128||password.trim()!==password||/^\s*$/.test(password)){status.textContent='اختر كلمة مرور من 12 إلى 128 حرفاً دون مسافات في البداية أو النهاية.';return;}
+            if(password!==confirmPassword){status.textContent='كلمتا المرور غير متطابقتين.';return;}
+            const save=schoolUI('myAccountPasswordSave'),close=schoolUI('myAccountPasswordClose');
+            passwordChangeBusy=true;save.disabled=close.disabled=true;
+            clearMyPasswordFields();confirmPassword='';
+            status.textContent='أكّد هويتك باستخدام نفس حساب Google.';
+            try{
+                const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account',login_hint:email});
+                const verified=await reauthenticateWithPopup(original,provider);
+                checkPasswordIdentity(verified.user,uid,email);
+                let user=auth.currentUser;checkPasswordIdentity(user,uid,email);
+                status.textContent='جاري حفظ طريقة الدخول الجديدة…';
+                if(passwordProviderLinked(user)){
+                    await updatePassword(user,password);
+                }else{
+                    try{
+                        const linked=await linkWithCredential(user,EmailAuthProvider.credential(email,password));
+                        checkPasswordIdentity(linked.user,uid,email);
+                    }catch(e){
+                        // No merging; use authenticated REST only for unsupported linking method.
+                        if(e?.code!=='auth/operation-not-allowed')throw e;
+                        await linkPasswordUsingIdentityToolkit(user,password,uid,email);
+                    }
+                }
+                await reload(user);
+                user=auth.currentUser;checkPasswordIdentity(user,uid,email);
+                if(!passwordProviderLinked(user))throw Error('password-not-confirmed');
+                status.textContent='تم تأكيد ربط كلمة المرور بالحساب نفسه. يمكنك الآن الدخول بالبريد وكلمة المرور، أو عبر Google.';
+                schoolUI('myAccountPasswordHeading').textContent='تغيير كلمة مرور البرنامج';
+                refreshPasswordSettings();
+            }catch(e){
+                const code=e?.code||e?.message||'';
+                const messages={
+                    'auth/popup-closed-by-user':'أُغلقت نافذة Google قبل تأكيد الهوية. لم يكتمل الطلب.',
+                    'auth/cancelled-popup-request':'لم يكتمل تأكيد Google. أعد المحاولة.',
+                    'auth/popup-blocked':'المتصفح منع نافذة Google. افتح البرنامج في Chrome واسمح بالنافذة.',
+                    'auth/user-mismatch':'اختر نفس حساب Google المرتبط بهذا الحساب.',
+                    'auth/credential-already-in-use':'طريقة الدخول مرتبطة بحساب آخر. لا تنشئ أو تحذف حساباً. راجع مدير النظام.',
+                    'auth/email-already-in-use':'البريد مرتبط بحساب آخر. لا تنشئ أو تحذف حساباً. راجع مدير النظام.',
+                    'auth/provider-already-linked':'طريقة الدخول مرتبطة بالفعل. أغلق النافذة وحدّث البرنامج ثم افتح الإعدادات.',
+                    'auth/operation-not-allowed':'تعذر الربط. تحقق من تفعيل Email/Password في Firebase Authentication.',
+                    'auth/weak-password':'كلمة المرور لا تحقق شروط الأمان في Firebase.',
+                    'auth/password-does-not-meet-requirements':'كلمة المرور لا تحقق شروط الأمان في Firebase.',
+                    'auth/requires-recent-login':'يلزم إعادة تأكيد الهوية. أعد فتح البرنامج باستخدام Google ثم حاول.',
+                    'account-changed':'لم يتأكد تطابق هوية الحساب. لم يتم دمج أي حساب. ادخل من جديد باستخدام Google.',
+                    'password-not-confirmed':'لم يتأكد حفظ طريقة الدخول. استمر بالدخول عبر Google وأعد فحص الإعدادات.'
+                };
+                status.textContent=messages[code]||'تعذر تأكيد العملية. حافظ على حساب Google وأعد المحاولة بعد التأكد من الاتصال.';
+            }finally{
+                password='';clearMyPasswordFields();passwordChangeBusy=false;save.disabled=close.disabled=false;
+                if(auth.currentUser?.uid!==uid){void activateSession(auth.currentUser);}
+            }
+        }
+        schoolUI('myAccountPasswordForm').addEventListener('submit',saveMyAccountPassword);
+        schoolUI('myAccountPasswordDialog').addEventListener('cancel',event=>{
+            if(passwordChangeBusy){event.preventDefault();return;}
+            clearMyPasswordFields();schoolUI('myAccountEmail').value='';
+        });
+                window.recoverGradeAccount=async function(){
           const email=prompt('أدخل بريد الحساب الحقيقي المسجل. الحسابات ذات الرموز فقط تحتاج إلى إعادة إصدار الرمز من مدير البرنامج.',schoolUI('loginEmail').value.trim());
           if(email===null)return;
           const address=email.trim();
           if(!/^\S+@\S+\.\S+$/.test(address))return loginStatus('أدخل بريداً إلكترونياً صحيحاً.');
           try{await sendPasswordResetEmail(auth,address);}
           catch(e){if(e.code!=='auth/user-not-found')return loginStatus('تعذر طلب الاستعادة. جرّب مرة أخرى أو استخدم الدخول عبر Google.');}
-          loginStatus('إذا كان البريد مرتبطاً بحساب بكلمة مرور فسيصلك رابط إعادة التعيين. لحساب Google استخدم استعادة حساب Google.');
+          loginStatus('إذا كان البريد مرتبطاً بطريقة دخول بكلمة مرور فقد يصلك رابط لإعادة التعيين. إذا سجلت عبر Google فقط، ادخل باستخدام Google، ثم افتح إعدادات الدخول لتعيين كلمة مرور للبرنامج.');
         };
         function refreshCatalogTools(){
           if(!schoolConfig)return;
