@@ -1048,7 +1048,24 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 @media(max-width:600px){#teacherAssignmentsBar{padding:10px;gap:7px}#teacherAssignmentSelect{width:100%;max-width:none}}
 @media print{#teacherAssignmentsBar{display:none!important}}
 </style>
-<style>#ownerPasswordSettings[hidden],#schoolPasswordSettings[hidden]{display:none!important}@media print{#myAccountPasswordDialog{display:none!important}}</style></head>
+<style>#ownerPasswordSettings[hidden],#schoolPasswordSettings[hidden]{display:none!important}@media print{#myAccountPasswordDialog{display:none!important}}</style><style>
+.account-password-input{position:relative;margin-top:5px}
+.account-password-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);height:38px;width:40px;border:0;border-radius:7px;display:flex;align-items:center;justify-content:center;background:transparent;color:#456276;cursor:pointer}
+.account-password-eye:hover,.account-password-eye:focus-visible{background:#e5eef1;outline:2px solid #6098a1}
+.account-password-eye[aria-pressed="false"] .eye-slash{display:none}
+.account-password-eye[aria-pressed="true"]{color:#17656a}
+.account-password-strength{margin-top:7px;font-size:12px;color:#526576}
+.account-password-strength-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.account-password-strength-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.account-password-strength-bars span{height:5px;border-radius:6px;background:#e0e7eb}
+.account-password-strength[data-level="1"] .account-password-strength-bars span:nth-child(1){background:#b45353}
+.account-password-strength[data-level="2"] .account-password-strength-bars span:nth-child(-n+2){background:#b68128}
+.account-password-strength[data-level="3"] .account-password-strength-bars span{background:#24745f}
+.account-password-strength[data-level="1"] strong{color:#a23333}
+.account-password-strength[data-level="2"] strong{color:#8a5a18}
+.account-password-strength[data-level="3"] strong{color:#21634f}
+.account-password-strength p{margin-top:5px;line-height:1.5}
+</style></head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
     <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (تثبيت ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
 
@@ -1149,9 +1166,10 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
   <h2 id="myAccountPasswordHeading" style="font-size:20px;font-weight:800">تعيين كلمة مرور لحسابي</h2>
   <p style="font-size:13px">تُضاف كلمة مرور خاصة بالبرنامج إلى حساب Google الحالي. يبقى الدخول باستخدام Google متاحاً، وتبقى بيانات المدرسة وصلاحيات الحساب كما هي.</p>
   <label style="font-size:13px;font-weight:700">البريد المرتبط بالحساب<input id="myAccountEmail" dir="ltr" readonly autocomplete="username" style="width:100%;border:1px solid #c8d6df;border-radius:8px;background:#f0f5f7;padding:10px;margin-top:5px"></label>
-  <label style="font-size:13px;font-weight:700">كلمة المرور الجديدة<input id="myAccountNewPassword" type="password" dir="ltr" required minlength="12" maxlength="128" autocomplete="new-password" style="width:100%;border:1px solid #c8d6df;border-radius:8px;padding:10px;margin-top:5px"></label>
-  <label style="font-size:13px;font-weight:700">تأكيد كلمة المرور<input id="myAccountConfirmPassword" type="password" dir="ltr" required minlength="12" maxlength="128" autocomplete="new-password" style="width:100%;border:1px solid #c8d6df;border-radius:8px;padding:10px;margin-top:5px"></label>
-  <p style="font-size:12px;color:#456276">استخدم 12 حرفاً على الأقل، ولا تستخدم كلمة مرور بريد Gmail. سيطلب منك Google تأكيد هويتك قبل الحفظ.</p>
+  <div class="account-password-field"><label for="myAccountNewPassword" style="font-size:13px;font-weight:700">كلمة المرور الجديدة</label><div class="account-password-input"><input id="myAccountNewPassword" type="password" dir="ltr" required minlength="6" maxlength="128" autocomplete="new-password" style="width:100%;border:1px solid #c8d6df;border-radius:8px;padding:10px 48px 10px 10px;margin-top:0"><button type="button" class="account-password-eye" id="myAccountNewPasswordEye" aria-label="إظهار كلمة المرور الجديدة" aria-controls="myAccountNewPassword" aria-pressed="false" title="إظهار كلمة المرور الجديدة" onclick="toggleMyPasswordEye('myAccountNewPassword')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18"/></svg></button></div></div>
+  <div id="myAccountPasswordStrength" class="account-password-strength" data-level="0" aria-live="polite"><div class="account-password-strength-head"><span>قوة كلمة المرور (تقديرية)</span><strong id="myAccountPasswordStrengthLabel">—</strong></div><div class="account-password-strength-bars" aria-hidden="true"><span></span><span></span><span></span></div><p id="myAccountPasswordStrengthHint">اكتب كلمة مرور لتقدير قوتها.</p></div>
+  <div class="account-password-field"><label for="myAccountConfirmPassword" style="font-size:13px;font-weight:700">تأكيد كلمة المرور</label><div class="account-password-input"><input id="myAccountConfirmPassword" type="password" dir="ltr" required minlength="6" maxlength="128" autocomplete="new-password" style="width:100%;border:1px solid #c8d6df;border-radius:8px;padding:10px 48px 10px 10px;margin-top:0"><button type="button" class="account-password-eye" id="myAccountConfirmPasswordEye" aria-label="إظهار تأكيد كلمة المرور" aria-controls="myAccountConfirmPassword" aria-pressed="false" title="إظهار تأكيد كلمة المرور" onclick="toggleMyPasswordEye('myAccountConfirmPassword')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18"/></svg></button></div></div>
+  <p style="font-size:12px;color:#456276">الحد الأدنى 6 أحرف أو أرقام. يمكنك اختيارها بحرية، وننصح بكلمة مرور قوية وفريدة لا تستخدمها في Gmail. سيطلب منك Google تأكيد هويتك قبل الحفظ.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     <button id="myAccountPasswordSave" type="submit" style="padding:10px 16px;border-radius:8px;background:#185f60;color:white;font-weight:700">تأكيد الهوية وحفظ كلمة المرور</button>
     <button id="myAccountPasswordClose" type="button" onclick="closeMyAccountPassword()" style="padding:10px 16px;border:1px solid #c8d6df;border-radius:8px;background:#f3f6f8">إغلاق</button>
@@ -9714,8 +9732,49 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
             schoolUI('ownerPasswordSettings').hidden=!(eligible&&sessionRole==='owner');
             schoolUI('schoolPasswordSettings').hidden=!(eligible&&isAdmin());
         }
+        function setMyPasswordVisibility(id,visible){
+            if(!['myAccountNewPassword','myAccountConfirmPassword'].includes(id))return;
+            const field=schoolUI(id),button=schoolUI(id+'Eye');
+            field.type=visible?'text':'password';
+            const label=id==='myAccountNewPassword'?'كلمة المرور الجديدة':'تأكيد كلمة المرور';
+            const state=(visible?'إخفاء ':'إظهار ')+label;
+            button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',state);button.title=state;
+        }
+        window.toggleMyPasswordEye=function(id){
+            if(passwordChangeBusy||!['myAccountNewPassword','myAccountConfirmPassword'].includes(id))return;
+            setMyPasswordVisibility(id,schoolUI(id).type==='password');
+        };
+        function estimateMyPasswordStrength(password){
+            if(!password)return 0;
+            const length=Array.from(password).length;
+            const lower=password.toLowerCase();
+            const common=/^(?:password|qwerty|admin|welcome|123456|654321|abcdef|letmein|iloveyou)(?:[0-9!@#$%^&*_.-]*)$/i.test(password);
+            const sequential=/^(?:01234567890123456789|12345678901234567890|98765432109876543210|abcdefghijklmnopqrstuvwxyz|zyxwvutsrqponmlkjihgfedcba)$/.test(lower)
+                ||['01234567890123456789','98765432109876543210','abcdefghijklmnopqrstuvwxyz','zyxwvutsrqponmlkjihgfedcba'].some(sequence=>sequence.includes(lower));
+            const repeated=/^(.{1,4})\1+$/u.test(password);
+            const unique=new Set(Array.from(lower)).size;
+            const classes=[/\p{Ll}/u.test(password),/\p{Lu}/u.test(password),/\p{Nd}/u.test(password),/[^\p{L}\p{N}\s]/u.test(password),/\p{Lo}/u.test(password)].filter(Boolean).length;
+            if(length<8||common||sequential||repeated||unique<4)return 1;
+            if((length>=14&&classes>=3&&unique>=9)||(length>=20&&unique>=12))return 3;
+            return length>=10||classes>=2?2:1;
+        }
+        function updateMyPasswordStrength(){
+            const password=schoolUI('myAccountNewPassword').value;
+            const level=estimateMyPasswordStrength(password);
+            schoolUI('myAccountPasswordStrength').dataset.level=String(level);
+            schoolUI('myAccountPasswordStrengthLabel').textContent=['—','ضعيفة','جيدة','قوية'][level];
+            schoolUI('myAccountPasswordStrengthHint').textContent=password&&password.length<6?'أدخل 6 أحرف أو أرقام على الأقل.':[
+                'اكتب كلمة مرور لتقدير قوتها.',
+                'يمكنك المتابعة، لكن يُفضّل اختيار كلمة أطول وأقل قابلية للتخمين.',
+                'جيدة؛ يمكنك تعزيزها بزيادة الطول وتجنب الكلمات الشائعة.',
+                'قوية وفق التقدير؛ احرص على ألا تستخدمها في حساب آخر.'
+            ][level];
+        }
         function clearMyPasswordFields(){
-            schoolUI('myAccountNewPassword').value='';schoolUI('myAccountConfirmPassword').value='';
+            for(const id of ['myAccountNewPassword','myAccountConfirmPassword']){
+                schoolUI(id).value='';setMyPasswordVisibility(id,false);
+            }
+            updateMyPasswordStrength();
         }
         window.openMyAccountPassword=function(){
             const user=auth.currentUser;
@@ -9762,7 +9821,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
             const uid=original.uid,email=original.email;
             let password=schoolUI('myAccountNewPassword').value,confirmPassword=schoolUI('myAccountConfirmPassword').value;
             const status=schoolUI('myAccountPasswordStatus');
-            if(password.length<12||password.length>128||password.trim()!==password||/^\s*$/.test(password)){status.textContent='اختر كلمة مرور من 12 إلى 128 حرفاً دون مسافات في البداية أو النهاية.';return;}
+            if(password.length<6||password.length>128||password.trim()!==password||/^\s*$/.test(password)){status.textContent='اختر كلمة مرور من 6 إلى 128 حرفاً أو رقماً أو رمزاً دون مسافات في البداية أو النهاية.';return;}
             if(password!==confirmPassword){status.textContent='كلمتا المرور غير متطابقتين.';return;}
             const save=schoolUI('myAccountPasswordSave'),close=schoolUI('myAccountPasswordClose');
             passwordChangeBusy=true;save.disabled=close.disabled=true;
@@ -9815,6 +9874,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
                 if(auth.currentUser?.uid!==uid){void activateSession(auth.currentUser);}
             }
         }
+        schoolUI('myAccountNewPassword').addEventListener('input',updateMyPasswordStrength);
         schoolUI('myAccountPasswordForm').addEventListener('submit',saveMyAccountPassword);
         schoolUI('myAccountPasswordDialog').addEventListener('cancel',event=>{
             if(passwordChangeBusy){event.preventDefault();return;}
