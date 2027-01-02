@@ -1317,7 +1317,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                         <button id="cloudSaveButton" onclick="saveDataToCloud()" class="workspace-save bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition">☁ حفظ في السحابة</button>
                         <button onclick="copyFullSubjectRegister()" class="workspace-secondary bg-white border rounded-xl px-4 py-2">نسخ سجل الصف كاملاً</button>
                         <button data-admin-only class="workspace-secondary border rounded-xl px-3 py-2" onclick="printAllGrades()">طباعة جميع المواد</button>
-<button data-admin-only class="workspace-secondary border rounded-xl px-3 py-2" onclick="document.getElementById('loadSectionFile').click()">استيراد من البرنامج الخاص</button>
+<button data-admin-only class="workspace-secondary border rounded-xl px-3 py-2" onclick="document.getElementById('loadSectionFile').click()">استيراد من البرنامج الخاص ومراجعة الأسماء</button>
 <input type="file" hidden id="loadSectionFile" accept=".json" onchange="importPrivateSection(this)">
 <button onclick="printFullSubjectRegister()" class="workspace-secondary bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🖨️ طباعة السجل</button>
                         <details class="workspace-menu">
@@ -10377,11 +10377,69 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
           if(!count)bad('لا توجد درجات.');
           return {records,count,names,cls,year:v.year,summary:[schoolConfig.name,cls,v.year,names.length+' تلميذاً، '+count+' خانة مسجلة',...mapped.map((s,i)=>s===subs[i]?s:subs[i]+' ← '+s),'ينقل الأسماء ودرجات الأشهر والامتحانات فقط. لا ينقل الحسابات أو قرارات اللجنة.'].join('\n')}
         }
-        async function saveSection(plan,v,uid){
+        function reconcileNames(plan,snapshots){
+          const {names}=plan,active=new Set(),removed=new Set(),known=new Set(),lists=[];
+          for(const snap of snapshots){
+            const d=snap.exists()?snap.data():{};
+            const a=d.students??[],del=d.deletedStudents??[];
+            if(!Array.isArray(a)||!Array.isArray(del)||new Set(a).size!==a.length||[...a,...del].some(n=>typeof n!=='string'||!n.trim()))throw Error('قائمة أسماء تالفة أو مكررة. راجع الصف قبل النقل.');
+            lists.push([a,del]);
+            for(const n of a){active.add(n);known.add(n)}
+            for(const n of del){removed.add(n);known.add(n)}
+            for(const n of Object.keys(d.grades||{}))known.add(n);
+          }
+          for(const n of removed)active.delete(n);
+          const loose=s=>matrixNameKey(s).replace(/\s+/g,'');
+          const keys=new Map();
+          for(const n of [...known,...names]){
+            const k=loose(n);
+            if(!keys.has(k))keys.set(k,new Set());
+            keys.get(k).add(n)
+          }
+          const restore=[],added=[],extra=[...active].filter(n=>!names.includes(n));
+          for(const [i,n] of names.entries()){
+            if(keys.get(loose(n)).size!==1)throw Error('تشابه أسماء عند التسلسل '+(i+1)+' في الملف. راجع الإملاء والمسافات في السجلين قبل النقل، لم يُدمج أي اسم.');
+            if(removed.has(n))restore.push(n);
+            else if(!active.has(n)){
+              if(known.has(n))throw Error('توجد بيانات سابقة بلا اسم نشط عند التسلسل '+(i+1)+' في الملف. راجعها قبل النقل.');
+              added.push(n)
+            }
+          }
+          if(active.size&&!names.some(n=>active.has(n))&&extra.length)throw Error('لا يوجد اسم نشط مطابق من أصل '+active.size+' في العام. تحقق من اختيار الشعبة قبل دمج قائمتين مختلفتين.');
+          const order=[...new Set([...active,...names])];
+          const describe=(title,a)=>a.length?title+' ('+a.length+')\n'+a.join('، '):'';
+          const info=['المطابقة بالاسم الكامل، مع إبقاء ترتيب العام.','أسماء مطابقة: '+(names.length-added.length-restore.length)+' • جديدة: '+added.length+' • للاستعادة: '+restore.length+' • في العام فقط: '+extra.length,
+            extra.length?describe('تبقى في العام دون حذف',extra):'',
+            active.size||removed.size?describe('ستضاف في آخر القائمة',added):'',
+            describe('محذوفة سابقاً وتحتاج موافقتك لاستعادتها',restore),
+            'عدد التلاميذ بعد الدمج: '+order.length].filter(Boolean).join('\n');
+          return {lists,restore,order,info};
+        }
+        function reviewRoster(text,restoring){
+          return new Promise(resolve=>{
+            const d=document.createElement('dialog');
+            d.dir='rtl';d.style.cssText='margin:auto;width:min(92vw,600px);max-height:88vh;overflow:auto;border:none;border-radius:15px;padding:20px;color:#12324a;background:white;line-height:1.8';
+            const title=document.createElement('strong'),note=document.createElement('div');
+            title.textContent='مراجعة قائمة الشعبة قبل النقل';
+            note.style.cssText='white-space:pre-line;overflow-wrap:anywhere;margin:12px 0;font-size:16px';note.textContent=text;
+            const bar=document.createElement('div');bar.style.cssText='display:flex;gap:12px;flex-wrap:wrap';
+            const ok=document.createElement('button'),cancel=document.createElement('button');
+            cancel.textContent='إلغاء دون نقل';ok.textContent=restoring?'استعادة الأسماء المذكورة ونقل الدرجات':'تأكيد النقل إلى الخانات الفارغة';
+            for(const b of [cancel,ok]){b.type='button';b.style.cssText='padding:10px;border:1px solid #adbac7;border-radius:9px;font-weight:bold';bar.append(b)}
+            ok.style.background='#076b65';ok.style.color='white';
+            d.append(title,note,bar);document.body.append(d);
+            cancel.onclick=()=>d.close();ok.onclick=()=>d.close('yes');
+            d.onclose=()=>{d.remove();resolve(d.returnValue==='yes')};
+            d.showModal();cancel.focus({preventScroll:true});d.scrollTop=0
+          })
+        }
+        async function saveSection(plan,v,uid,preview){
           const safe=()=>isAdmin()&&sessionUser.uid===uid&&same(currentView(),v)&&!storageFailure&&!readPending().length;
           const {names,records,cls,year}=plan;
           const refs=subjects.map(s=>schoolDoc('school_system_v12',cloudDocId(year,cls,s)));
           if(!safe())throw Error('تغير الحساب أو السجل.');
+          if(!preview)throw Error('يلزم فحص الأسماء أولاً.');
+          const targets=await Promise.all(preview.restore.map(async n=>studentAccessRef(await studentRecordId(year,cls,n))));
           await runTransaction(db,async tx=>{
             const catalog=await tx.get(schoolRegistryRef(schoolId));
             if(!catalog.exists()||catalog.data().name!==schoolConfig.name||catalog.data().enabled===false)throw Error('تحقق من المدرسة المستقبلة.');
@@ -10389,29 +10447,46 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
             if(cfg.classes[c]!==cls||cfg.classArchived?.includes(c)||records.some(r=>cfg.subjects[keyForSubject(r.sub)]!==r.sub||!(cfg.classSubjects?.[c]||cfg.subjectOrder).includes(keyForSubject(r.sub))))throw Error('تغيّرت مواد الشعبة. حدّث الصفحة وأعد المعاينة.');
             const existing=await Promise.all(refs.map(r=>tx.get(r)));
             if(!safe())throw Error('تغير الحساب أو السجل.');
+            const now=reconcileNames(plan,existing);
+            if(!same(now,preview))throw Error('تغيّرت قائمة الصف بعد المعاينة. أعد اختيار الملف.');
+            const access=await Promise.all(targets.map(r=>tx.get(r)));
+            if(access.some(s=>s.exists()&&s.data().enabled===true))throw Error('يوجد رمز دخول فعّال لاسم محذوف. تحقق من رمز ولي الأمر قبل الاستعادة.');
+            if(!safe())throw Error('تغير الحساب أو السجل.');
             const writes=[];
+            const restored=new Set(now.restore);
+            const months=['تشرين الأول','تشرين الثاني','كانون الأول','نصف السنة','آذار','نيسان','أيار','الامتحان النهائي'];
             for(let j=0;j<refs.length;j++){
               const old=existing[j].exists()?existing[j].data():{},sub=subjects[j],src=records.find(r=>r.sub===sub);
-              if(old.deletedStudents?.length||old.students?.length&&!same(old.students,names))throw Error('القائمة مختلفة أو تضم أسماء محذوفة. لم يتم النقل.');
-              if(!src)continue;
+              const gone=(old.deletedStudents||[]).filter(n=>!restored.has(n));
+              if(!src){
+                if(!existing[j].exists())continue;
+                if(now.restore.some(n=>old.grades?.[n]?.some(x=>x!==null&&x!=='')))throw Error('توجد درجات سابقة لاسم مطلوب استعادته في مادة خارج الملف. راجع '+sub);
+                if(!same(old.students,now.order)||gone.length!==(old.deletedStudents||[]).length)writes.push([refs[j],{...old,students:now.order,deletedStudents:gone,updatedAt:serverTimestamp()}]);
+                continue;
+              }
               const grades={...old.grades},controlData={...old.controlData};
-              for(const n of Object.keys(grades))if(!names.includes(n))throw Error('درجات خارج قائمة الأسماء.');
+
               for(const n of names){
                 const row=grades[n]??Array(8).fill('');
                 if(!Array.isArray(row)||row.length>8)throw Error('بنية درجات مختلفة.');
                 grades[n]=src.grades[n].map((value,k)=>{
                   const prior=row[k]??'';
-                  if(prior!==''&&value!==''&&value!==prior)throw Error('تعارض في '+sub+' عند التسلسل '+(names.indexOf(n)+1)+'، الخانة '+(k+1)+'؛ لم يتم النقل.');
+                  if(restored.has(n)&&prior!==''&&value==='')throw Error('توجد درجة سابقة لاسم محذوف في '+sub+'، التسلسل '+(names.indexOf(n)+1)+' في الملف. راجع '+months[k]+' قبل الاستعادة.');
+                  if(prior!==''&&value!==''&&value!==prior)throw Error('تعارض في '+sub+' عند التسلسل '+(names.indexOf(n)+1)+' في الملف، '+months[k]+'؛ لم يتم النقل.');
                   return prior===''?value:prior
                 })
+              }
+              for(const n of now.restore){
+                const k=controlKey('second',cls,n,sub);
+                if(controlData[k]!=null&&controlData[k]!==''&&src.controlData[k]==null)throw Error('راجع درجة الدور الثاني السابقة لاسم محذوف في '+sub);
               }
               for(const [k,x] of Object.entries(src.controlData)){
                 if(controlData[k]!=null&&controlData[k]!==''&&controlData[k]!==x)throw Error('تعارض في الدور الثاني. أُلغي النقل.');
                 controlData[k]=x
               }
-              writes.push([refs[j],{...old,students:names,grades,controlData,updatedAt:serverTimestamp()}])
+              writes.push([refs[j],{...old,students:now.order,deletedStudents:gone,grades,controlData,updatedAt:serverTimestamp()}])
             }
-            if(writes.length!==records.length)throw Error('تغير فهرس المواد.');
+            if(records.some(r=>!subjects.includes(r.sub)))throw Error('تغير فهرس المواد.');
             for(const [ref,data] of writes)tx.set(ref,data)
           });
           writeGeneration++;fetchToken++;
@@ -10419,7 +10494,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
           const snapshots=await Promise.all(records.map(r=>getDocFromServer(refs[subjects.indexOf(r.sub)])));
           return snapshots.every((s,i)=>{
             const data=s.data(),src=records[i];
-            return same(data?.students,names)&&names.every(n=>src.grades[n].every((x,k)=>x===''||data.grades[n][k]===x))&&Object.entries(src.controlData).every(([k,x])=>data.controlData?.[k]===x)
+            return same(data?.students,preview.order)&&!data.deletedStudents?.some(n=>names.includes(n))&&names.every(n=>src.grades[n].every((x,k)=>x===''||data.grades[n][k]===x))&&Object.entries(src.controlData).every(([k,x])=>data.controlData?.[k]===x)
           })
         }
         window.importPrivateSection=async function(input){
@@ -10429,8 +10504,12 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
             if(file.size>3000000)throw Error('حجم غير متوقع.');
             const v=currentView(),uid=sessionUser.uid,plan=planSection(JSON.parse(await file.text()),v);
             if(!same(v,currentView())||sessionUser.uid!==uid)return;
-            if(!confirm('معاينة النقل إلى المدرسة التالية\n'+plan.summary+'\n\nتأكد من المدرسة والشعبة. هل تريد ملء الخانات الفارغة في السحابة؟'))return;
-            const verified=await saveSection(plan,v,uid);saved=true;
+            const refs=subjects.map(sub=>schoolDoc('school_system_v12',cloudDocId(v.year,v.cls,sub)));
+            const snaps=await Promise.all(refs.map(r=>getDocFromServer(r)));
+            if(!isAdmin()||uid!==sessionUser?.uid||!same(v,currentView()))return;
+            const preview=reconcileNames(plan,snaps);
+            if(!await reviewRoster(plan.summary+'\n\n'+preview.info+'\n\nإذا كان هناك اختلاف إملائي أو اسم غير متوقع، اختر إلغاء وراجع السجلين. لا تُستبدل الدرجات المختلفة.',preview.restore.length))return;
+            const verified=await saveSection(plan,v,uid,preview);saved=true;
             if(!verified)throw Error('راجع السجل في السحابة.');
             if(same(v,currentView())&&sessionUser?.uid===uid)await refreshViewFromCloud(v,true,true);
             alert('تم التحقق من السحابة بعد النقل. '+plan.names.length+' تلميذاً • '+plan.count+' خانة مطابقة. افتح النتيجة الشاملة لتحديث جميع المواد وراجع السجل قبل الاعتماد.');
