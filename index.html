@@ -839,11 +839,28 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
   display:grid!important;width:100%!important;box-sizing:border-box!important;min-width:0!important;
   margin:0!important;padding:0!important;gap:4mm;align-items:stretch;
   break-inside:avoid-page!important;page-break-inside:avoid!important;
-  break-after:page!important;page-break-after:always!important;
+  break-after:auto!important;page-break-after:auto!important;
+  break-before:auto!important;page-break-before:auto!important;
+  margin-block:0!important;
  }
- :is(#reportsContainer,#studentReportsContainer) .report-print-page:last-child{break-after:auto!important;page-break-after:auto!important}
- .report-print-single{page:comprehensive-single;grid-template-columns:minmax(0,1fr);min-height:273mm}
- .report-print-pair{page:comprehensive-pair;grid-template-columns:repeat(2,minmax(0,1fr));min-height:186mm}
+ :is(#reportsContainer,#studentReportsContainer)>.report-print-page + .report-print-page{
+  break-before:page!important;page-break-before:always!important;
+ }
+ /* Keep auxiliary UI outside the named-page flow. */
+ body:not(.entry-register-print):has(>#protectedApp:not([hidden])>#tab-report:not(.hidden) #reportsContainer>.report-print-page)>:not(#protectedApp),
+ #protectedApp:has(>#tab-report:not(.hidden) #reportsContainer>.report-print-page)>:not(#tab-report),
+ #tab-report:has(>#reportsContainer>.report-print-page)>:not(#reportsContainer),
+ body:has(>#studentPortal:not([hidden]) #studentReportsContainer>.report-print-page)>:not(#studentPortal),
+ #studentPortal:has(>#studentReportsContainer>.report-print-page)>:not(#studentReportsContainer),
+ :is(#reportsContainer,#studentReportsContainer):has(>.report-print-page)>:not(.report-print-page){
+  display:none!important;
+ }
+ :is(#protectedApp,#tab-report,#studentPortal):has(.report-print-page),
+ :is(#reportsContainer,#studentReportsContainer):has(>.report-print-page){
+  padding-block:0!important;margin-block:0!important;border:0!important;min-height:0!important;
+ }
+ .report-print-single{page:comprehensive-single;grid-template-columns:minmax(0,1fr);min-height:271mm}
+ .report-print-pair{page:comprehensive-pair;grid-template-columns:repeat(2,minmax(0,1fr));min-height:184mm}
  :is(#reportsContainer,#studentReportsContainer) .report-print-page>.ctl-comprehensive{
   page:auto!important;break-after:auto!important;page-break-after:auto!important;
   break-before:auto!important;page-break-before:auto!important;
@@ -854,10 +871,10 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
   overflow:visible!important;background:transparent!important;
  }
  :is(#reportsContainer,#studentReportsContainer) .report-print-single>.ctl-comprehensive{
-  min-height:273mm!important;height:273mm!important;
+  min-height:271mm!important;height:271mm!important;
  }
  :is(#reportsContainer,#studentReportsContainer) .report-print-pair>.ctl-comprehensive{
-  min-height:186mm!important;height:186mm!important;
+  min-height:184mm!important;height:184mm!important;
   padding:2mm!important;gap:1.7mm;
  }
  .report-print-page .ctl-comprehensive>.ctl-heading,
@@ -1650,7 +1667,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                         <option value="none">عدم طباعة توقيعات اللجان</option>
                     </select></label>
                 </div>
-                <label id="reportPageLayoutOption">توزيع النتائج على ورق A4<select id="reportPageLayout" onchange="saveControlPrintOptions()">
+                <label id="reportPageLayoutOption">توزيع النتائج على ورق A4 <small>• إصدار الطباعة ٢</small><select id="reportPageLayout" onchange="saveControlPrintOptions()">
                     <option value="one" selected>نتيجة واحدة — عمودي</option>
                     <option value="two">نتيجتان — أفقي</option>
                 </select></label>
@@ -10618,4 +10635,3 @@ window.onload = initializeLogin;
 
 
 
-⋮⋮⋮⋮
