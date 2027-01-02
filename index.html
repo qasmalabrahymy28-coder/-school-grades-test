@@ -1160,6 +1160,21 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 }
 
 </style>
+<style>
+@media print{
+ #protectedApp #entryPrintArea table.entry-official-print tbody.register-end{break-inside:avoid-page!important;page-break-inside:avoid!important}
+ #protectedApp #entryPrintArea table.entry-official-print tbody.register-end tr.reg-stat td:not(.entry-print-name){
+   padding:.55mm 0!important;font-size:8.5pt!important;text-align:center!important;line-height:1.18!important;
+   font-weight:700!important;background:var(--rowTone,#f6f8fb)!important;color:#172434!important
+ }
+ #protectedApp #entryPrintArea .reg-stat td bdi{color:inherit!important;white-space:nowrap}
+ #protectedApp #entryPrintArea .reg-stat.stat-participants{--rowTone:#f1f8ff}
+ #protectedApp #entryPrintArea .reg-stat.stat-passed{--rowTone:#effbf4}
+ #protectedApp #entryPrintArea .reg-stat.stat-failed{--rowTone:#fff4f5}
+ #protectedApp #entryPrintArea .reg-stat.stat-rate{--rowTone:#fff9ec}
+ #protectedApp #entryPrintArea .entry-official-print tbody.register-end tr.stat-total td{border-top:1.4pt solid #172434!important}
+}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
     <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (تثبيت ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
@@ -1394,7 +1409,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                         <button data-admin-only class="workspace-secondary border rounded-xl px-3 py-2" onclick="printAllGrades()">طباعة جميع المواد</button>
 <button data-admin-only class="workspace-secondary border rounded-xl px-3 py-2" onclick="document.getElementById('loadSectionFile').click()">استيراد من البرنامج الخاص ومراجعة الأسماء</button>
 <input type="file" hidden id="loadSectionFile" accept=".json" onchange="importPrivateSection(this)">
-<button onclick="printFullSubjectRegister()" class="workspace-secondary bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🖨️ طباعة السجل</button>
+<button onclick="printFullSubjectRegister()" class="workspace-secondary bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🖨️ طباعة السجل مع الإحصاءات</button>
                         <details class="workspace-menu">
                             <summary>إجراءات أخرى ▾</summary>
                             <div>
@@ -1725,7 +1740,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                         <option value="none">عدم طباعة توقيعات اللجان</option>
                     </select></label>
                 </div>
-                <label id="reportPageLayoutOption">توزيع النتائج على ورق A4 <small>• إصدار الطباعة ٣</small><select id="reportPageLayout" onchange="saveControlPrintOptions()">
+                <label id="reportPageLayoutOption">توزيع النتائج على ورق A4 <small>• إصدار الطباعة ٤</small><select id="reportPageLayout" onchange="saveControlPrintOptions()">
                     <option value="one" selected>نتيجة واحدة — عمودي</option>
                     <option value="two">نتيجتان — أفقي</option>
                 </select></label>
@@ -5838,27 +5853,33 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 return;
             }
 
-            const totalCount = studentsInClass.length;
-            const columnStats = Array(14).fill().map(() => ({
-                participants: 0,
-                passed: 0,
-                failed: 0
-            }));
-
-            studentsInClass.forEach(student => {
+            const values=studentsInClass.map(student => {
                 const rawRow = (gradesForClass(currentClass)[currentSub] && gradesForClass(currentClass)[currentSub][student])
                     ? gradesForClass(currentClass)[currentSub][student]
                     : ['', '', '', '', '', '', '', ''];
                 const metrics = computeStudentSubjectMetrics(rawRow, { stripLegacyZero: false });
                 const g = metrics.sanitized;
 
-                const columnValues = [
+                return [
                     g[0], g[1], g[2], metrics.m1,
                     g[3],
                     g[4], g[5], g[6], metrics.m2,
                     metrics.annual, g[7], metrics.finalGrade, ...entryRetakeValues(currentClass,student,currentSub,rawRow)
                 ];
 
+
+            });
+            tfoot.innerHTML = registerStatsHTML(values,currentClass,currentSub,false);
+        }
+        function registerStatsHTML(values,currentClass,sub,printing){
+            const totalCount=values.length;
+            const columnStats = Array(14).fill().map(() => ({
+                participants: 0,
+                passed: 0,
+                failed: 0
+            }));
+
+            values.forEach(columnValues=>{
                 columnValues.forEach((val, colIndex) => {
                     if (val === 'نقل' || val === 'فصل' || val === 'غائب' || isEmptyGrade(val) || val === null || val === undefined) {
                         return;
@@ -5888,30 +5909,18 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 { title: 'نسبة النجاح', key: 'rate', bg: 'bg-slate-100', text: 'text-slate-800' }
             ];
 
-            let tfootHtml = '';
-            statLabels.forEach(label => {
-                tfootHtml += `<tr class="${label.bg} ${label.text} border-t border-slate-400 font-bold text-center">`;
-                tfootHtml += `<td class="p-1.5 border-r border-slate-400 no-print"></td>`;
-                tfootHtml += `<td colspan="2" class="p-1.5 border-r border-slate-400 text-right font-black">${label.title}</td>`;
-                
-                columnStats.forEach(stat => {
-                    let displayValue = '';
-                    if (label.key === 'total') displayValue = entryNum(totalCount);
-                    if (label.key === 'participants') displayValue = entryNum(stat.participants);
-                    if (label.key === 'passed') displayValue = entryNum(stat.passed);
-                    if (label.key === 'failed') displayValue = entryNum(stat.failed);
-                    if (label.key === 'rate') {
-                        const rate = stat.participants > 0 ? ((stat.passed / stat.participants) * 100).toFixed(0) : 0;
-                        displayValue = entryNum(rate+'%');
-                    }
-                    tfootHtml += `<td class="p-1.5 border-r border-slate-400">${displayValue}</td>`;
-                });
-                
-                tfootHtml += `<td class="p-1.5 no-print"></td>`;
-                tfootHtml += `</tr>`;
-            });
 
-            tfoot.innerHTML = tfootHtml;
+            const pad=printing?'':'<td class="no-print"></td>';
+            return statLabels.map(label=>{
+              const style=printing?'reg-stat stat-'+label.key:label.bg+' '+label.text+' border-t border-slate-400 font-bold text-center';
+              const cells=columnStats.map(stat=>{
+                const value=label.key==='total'?totalCount:label.key==='rate'?
+                  (stat.participants?(100*stat.passed/stat.participants).toFixed(0):0)+'%':stat[label.key];
+                return '<td class="p-1.5 border-r border-slate-400"><bdi dir="ltr">'+html(entryNum(value,sub))+'</bdi></td>';
+              }).join('');
+              return '<tr class="'+style+'">'+pad+'<td colspan="2" class="p-1.5 border-r border-slate-400 text-right font-black">'+label.title+'</td>'+cells+pad+'</tr>';
+            }).join('');
+
         }
 
         function buildGradeInputCell(currentSub, studentIndex, gradeIndex, rawVal, extraClasses = '') {
@@ -5971,8 +5980,9 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
           const val=v=>v===null||v===undefined?'':html(typeof v==='number'?entryNum(v,d.sub):String(v));
           const title=html(schoolConfig?.name||globalSchoolName),sub=html(d.sub),cls=html(classCaption(d.cls)),year=html(d.year);
           const cols='<col style="width:4%"><col style="width:24%">'+Array.from({length:14},()=>'<col style="width:'+72/14+'%">').join('');
+          const stats=registerStatsHTML(d.rows.map(row=>row.slice(2)),d.cls,d.sub,true);
           // One flowing table with repeating header and unsplit rows. The final signature section stays together.
-          return '<table class="entry-official-print"><colgroup>'+cols+'</colgroup><thead><tr><th colspan="16" class="entry-print-title"><strong>'+title+'</strong><br><strong class="register-caption">سجل درجات مادة '+sub+' — '+cls+'</strong><br>العام الدراسي: '+year+' — الدرجة العظمى: '+gradeMax(d.cls)+'</th></tr><tr><th rowspan="2">ت</th><th rowspan="2">اسم الطالب</th><th colspan="4">النصف الأول</th><th class="verticalGrade" rowspan="2"><span>'+html(d.heads[6])+'</span></th><th colspan="4">النصف الثاني</th><th class="verticalGrade" rowspan="2"><span>المعدل السنوي</span></th><th colspan="2">الدور الأول</th><th colspan="2">الدور الثاني</th></tr><tr>'+[2,3,4,5,7,8,9,10,12,13,14,15].map(i=>'<th class="verticalGrade"><span>'+html(d.heads[i])+'</span></th>').join('')+'</tr></thead><tbody>'+d.rows.map(row=>'<tr>'+row.map((v,i)=>'<td'+(i===1?' class="entry-print-name"':'')+'>'+val(v)+'</td>').join('')+'</tr>').join('')+'</tbody><tfoot><tr><td colspan="16"><div class="entry-print-signatures"><span>توقيع معلم المادة: '+html(teachersMap[d.sub]||'')+'<br>___________________</span><span>توقيع مدير المدرسة: '+html(globalPrincipalName||'')+'<br>___________________</span></div></td></tr></tfoot></table>';
+          return '<table class="entry-official-print"><colgroup>'+cols+'</colgroup><thead><tr><th colspan="16" class="entry-print-title"><strong>'+title+'</strong><br><strong class="register-caption">سجل درجات مادة '+sub+' — '+cls+'</strong><br>العام الدراسي: '+year+' — الدرجة العظمى: '+gradeMax(d.cls)+'</th></tr><tr><th rowspan="2">ت</th><th rowspan="2">اسم الطالب</th><th colspan="4">النصف الأول</th><th class="verticalGrade" rowspan="2"><span>'+html(d.heads[6])+'</span></th><th colspan="4">النصف الثاني</th><th class="verticalGrade" rowspan="2"><span>المعدل السنوي</span></th><th colspan="2">الدور الأول</th><th colspan="2">الدور الثاني</th></tr><tr>'+[2,3,4,5,7,8,9,10,12,13,14,15].map(i=>'<th class="verticalGrade"><span>'+html(d.heads[i])+'</span></th>').join('')+'</tr></thead><tbody>'+d.rows.map((row,i)=>(i===d.rows.length-1?'</tbody><tbody class="register-end">':'')+'<tr>'+row.map((v,i)=>'<td'+(i===1?' class="entry-print-name"':'')+'>'+val(v)+'</td>').join('')+'</tr>').join('')+stats+'</tbody><tfoot><tr><td colspan="16"><div class="entry-print-signatures"><span>توقيع معلم المادة: '+html(teachersMap[d.sub]||'')+'<br>___________________</span><span>توقيع مدير المدرسة: '+html(globalPrincipalName||'')+'<br>___________________</span></div></td></tr></tfoot></table>';
           }
         function buildEntryPrint(){schoolUI('entryPrintArea').innerHTML=entryPrintHTML(registerSnapshot());document.body.classList.add('entry-register-print');
         }
