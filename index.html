@@ -2016,10 +2016,26 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 #scan7 textarea{width:100%;padding:6px;border:1px solid #ccc;background:white;font:15px monospace}
 @media(max-width:630px){#scan7 td,#scan7 th{padding:2px;font-size:12px}#scan7 td>div{flex-direction:column}#scan7 td canvas{width:62px;height:42px}#scan7 header,#scan7 footer{padding:7px;font-size:12px}}
 </style>
+<style>
+#ai9{margin:auto;width:min(96vw,590px);max-height:94dvh;overflow:auto;padding:18px;background:white;color:#143248;border-radius:15px;line-height:1.65}
+#ai9::backdrop{background:#132e47bc}#ai9 button,#scan7 #s7ai{padding:7px 12px;border-radius:8px;background:#086561;color:white;font-weight:bold}
+#ai9 button:disabled{opacity:.45}#ai9 #ai9cancel{background:#44576c}#ai9img{margin:auto;width:400px;max-width:100%}
+#ai9status,#s7report{font-weight:bold;color:#923c11}#ai9 input{border:1px solid #64748b}
+</style>
+<dialog id="ai9" dir="rtl" aria-label="مراجعة الصورة قبل الإرسال">
+<strong>قراءة ثانية عبر OpenAI • مدفوعة واختيارية</strong>
+<p>هذه هي الصورة التي ستُرسل عبر Firebase مع عدد الأسطر والدرجة القصوى. الأرقام الزرقاء لترتيب السطور فقط. ألغِ العملية إذا ظهر أي اسم أو معرّف أو إذا انزاحت الخانات. استخدم بيانات وهمية في النسخة التجريبية.</p>
+<details><summary>إعداد الخدمة • معرّف حسابي</summary><input id="ai9uid" readonly dir="ltr" style="width:100%" onclick="this.select()"></details>
+<p id="ai9order"></p>
+<div style="max-height:42vh;overflow:auto;background:#eff6fb"><img id="ai9img" alt="معاينة خانات الدرجات"></div>
+<label><input type="checkbox" id="ai9check"> راجعت الصورة كاملة وهي خالية من المعرّفات ولدي إذن بإرسالها للخدمة المدفوعة.</label>
+<p id="ai9status" role="status"></p>
+<button id="ai9send" type="button" disabled>إرسال للمقارنة</button> <button id="ai9cancel" type="button">رجوع</button>
+</dialog>
 <dialog id="scan7" dir="rtl" aria-labelledby="s7title"><header>
-<h3 id="s7title">مطابقة الصورة والدرجات • V8</h3><div id="s7scope"></div>
+<h3 id="s7title">مطابقة الصورة والدرجات • V9</h3><div id="s7scope"></div>
 راجع الأرقام والتسلسل المفترض حتى في الأسطر الجاهزة. انتبه خصوصاً للدرجة ١٠٠ والفراغات. لا تحفظ قبل المطابقة. اضغط على صورة الدرجة لتكبيرها، وصحّح الرقم ثم علّم السطر. اكتب «فارغ» لتجاوز الخانة دون مسح قيمة سابقة.
-<div id="s7state" role="status"></div></header>
+<button id="s7ai" type="button">مقارنة مع OpenAI • V9</button><span id="s7report" role="status"></span><div id="s7state" role="status"></div></header>
 <div id="s7list"></div>
 <footer><button id="s7next" type="button">أول سطر ملتبس</button>
 <button id="s7copy" type="button">نسخ الصفحة</button>
@@ -2068,12 +2084,12 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 <p id="matrixModeHint" class="text-xs text-slate-600"></p>
                 <div class="border border-emerald-200 bg-emerald-50 rounded-xl p-3 space-y-2">
                         <h4 class="font-bold text-emerald-900 text-sm">قراءة الصور داخل البرنامج (تجريبية)</h4>
-                        <p class="text-xs text-emerald-900">التقط صورة أو اخترها، ثم حدّد حدود خانات الدرجات ونطاق الطلاب. سيقرأ البرنامج كل خانة على الجهاز ويعرضها للمراجعة. قد تحتاج الأرقام اليدوية إلى تصحيح. يتطلب التحميل الأول لمكتبة القراءة اتصالاً بالإنترنت.</p>
+                        <p class="text-xs text-emerald-900">التقط صورة أو اخترها، ثم حدّد حدود خانات الدرجات ونطاق الطلاب. القراءة الأولى محلية. يمكنك بعدها طلب مقارنة مدفوعة عبر OpenAI بعد مراجعة الصورة والموافقة. قد تحتاج الأرقام اليدوية إلى تصحيح. يتطلب التحميل الأول لمكتبة القراءة اتصالاً بالإنترنت.</p>
                         <div class="flex flex-wrap items-center gap-2">
                             <label class="inline-flex items-center cursor-pointer bg-emerald-700 text-white rounded-xl px-3 py-2 font-bold text-sm">📷 تصوير السجل
                                 <input id="matrixCameraFile" type="file" accept="image/*" capture="environment" onchange="loadMatrixImages('matrixCameraFile')" class="sr-only">
                             </label>
-                            <button type="button" id="matrixOpenOCR" onclick="openMatrixOCR(true)" class="bg-emerald-700 text-white rounded-xl px-3 py-2 font-bold text-sm">قراءة تلقائية • V8</button>
+                            <button type="button" id="matrixOpenOCR" onclick="openMatrixOCR(true)" class="bg-emerald-700 text-white rounded-xl px-3 py-2 font-bold text-sm">قراءة محلية • V9</button>
                         </div>
                         <p class="text-xs text-slate-600">صوّر صفحة مستقيمة تشمل عمود الأسماء والخطوط. القارئ السريع تجريبي للأرقام 0–99 المكتوبة بالشكل 123. راجع المئة والحالات الخاصة يدوياً. يبدأ الفحص فوراً للأشهر الثلاثة الأولى. ابدأ بالصفحة الأولى وراجع نطاق التسلسل المقترح قبل النقل. لا تُقرأ أرقام التسلسل من الورقة.</p>
                     <label class="block text-sm font-bold">اختيار صور السجل من الجهاز (يمكن اختيار عدة صور)
@@ -5158,7 +5174,76 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
               rows.push({number,tr,tick,cells});
             }
             const current=()=>scope===matrixContext&&matrixContextCurrent()&&source===matrixOcrSource&&same(opt.chosen,matrixSelectedColumns())&&matrixUI('matrixRawText').value===raw;
-            ui('next').onclick=()=>{const row=rows.find(a=>!a.tick.checked);if(row){row.tr.scrollIntoView({block:'center'});(row.cells.find(x=>!valid(clean(x.value)))||row.tick).focus({preventScroll:true})}};
+                        const ai=k=>matrixUI('ai9'+k),dialog9=ai('');
+            let flight9=null;
+            function clear9(){
+              flight9?.abort();flight9=null;ai('img').removeAttribute('src');ai('uid').value='';
+              ai('check').checked=false;ai('send').disabled=true;
+            }
+            function compare9(result){
+              const max=Number(gradeMax(scope.view.cls));
+              if(!Array.isArray(result)||result.length!==rows.length||result.some(a=>!Array.isArray(a)||a.length!==3||a.some(v=>typeof v!=='string'||!(v==='?'||v==='فارغ'||(/^(0|[1-9]\d{0,2})$/.test(v)&&Number(v)<=max)))))throw Error('شكل النتيجة غير مطابق.');
+              let flagged=0;
+              rows.forEach((row,r)=>row.cells.forEach((x,i)=>{
+                const td=x.closest('td'),v=result[r][i],prior=clean(x.value)||'?';
+                const mismatch=v==='?'||prior!==v;
+                const hint=add(td,'small','OpenAI • '+(v==='?'?'غير واضح':v));
+                if(!mismatch)return;
+                flagged++;row.tick.checked=false;td.classList.add('warn');
+                hint.style.color='#982c0d';hint.style.fontWeight='bold';
+                if(v!=='?'){
+                  const use=add(td,'button','اختيار '+v);use.type='button';
+                  use.onclick=()=>{x.value=v;x.dataset.edited='yes';x.oninput();x.focus()};
+                }
+              }));
+              refresh();ui('ai').disabled=true;
+              ui('report').textContent='خانات مختلفة أو غير واضحة • '+flagged+' | راجع الأصل ثم علّم السطر. حتى القراءتان المتفقتان قد تخطئان.';
+            }
+            ui('report').textContent='';ui('ai').disabled=false;
+            ui('ai').onclick=()=>{
+              if(!current()||!auth.currentUser||auth.currentUser.uid!==scope.owner)return alert('أعد فتح السجل بحسابك.');
+              if(opt.chosen.length!==3||rows.length>45)return alert('اختر ثلاثة أعمدة ومن ١ إلى ٤٥ سطراً.');
+              const grid=document.createElement('canvas');grid.width=400;grid.height=rows.length*76;
+              const g=grid.getContext('2d');g.fillStyle='white';g.fillRect(0,0,400,grid.height);
+              g.font='bold 22px sans-serif';g.textAlign='center';g.textBaseline='middle';
+              rows.forEach((row,r)=>{
+                const y=r*76;g.fillStyle='#d9efff';g.fillRect(0,y,54,75);g.fillStyle='#11416e';g.fillText(String(r+1),27,y+38);
+                row.cells.forEach((x,i)=>g.drawImage(x.closest('td').querySelector('canvas'),60+i*114,y+4,106,68));
+              });
+              ai('img').src=grid.toDataURL('image/png');ai('uid').value=scope.owner;
+              ai('order').textContent='بعد الترقيم، من اليسار إلى اليمين • '+opt.chosen.map((c,i)=>(i+1)+' '+spec[c].label).join('، ');
+              ai('check').checked=false;ai('check').disabled=false;ai('send').disabled=true;ai('status').textContent='';
+              dialog9.showModal();
+            };
+            dialog9.onclose=clear9;ai('cancel').onclick=()=>dialog9.close();
+            ai('check').onchange=()=>ai('send').disabled=!ai('check').checked||!!flight9;
+            ai('send').onclick=async()=>{
+              if(!dialog9.open||!d.open||!current()||flight9||!ai('check').checked||auth.currentUser?.uid!==scope.owner)return;
+              const ctl=flight9=new AbortController(),timeout=setTimeout(()=>ctl.abort(),100000);
+              ai('send').disabled=ai('check').disabled=true;
+              ai('status').textContent='جارٍ طلب القراءة… الرجوع بعد الإرسال لا يلغي التكلفة.';
+              let failure='تعذر الاتصال. تحقق من نشر خدمة V9 والإنترنت. القراءة المحلية متاحة.';
+              try{
+                const token=await auth.currentUser.getIdToken();
+                if(!dialog9.open||!current()||flight9!==ctl||auth.currentUser?.uid!==scope.owner)return;
+                const res=await fetch('https://us-central1-school-grades-test.cloudfunctions.net/readGradeGridV9',{
+                  method:'POST',credentials:'omit',redirect:'error',signal:ctl.signal,referrerPolicy:'no-referrer',
+                  headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+                  body:JSON.stringify({data:{image:ai('img').src,count:rows.length,max:Number(gradeMax(scope.view.cls))}})
+                });
+                const body=await res.json();
+                if(!res.ok||body.error){failure=body.error?.message||failure;throw Error()}
+                if(!dialog9.open||!d.open||flight9!==ctl||!current()||auth.currentUser?.uid!==scope.owner)return;
+                failure='تعذرت مطابقة الخانات. راجع الصورة يدوياً.';
+                compare9(body.result?.rows);dialog9.close();
+              }catch{
+                if(dialog9.open&&flight9===ctl)ai('status').textContent=ctl.signal.aborted?'انتهت مهلة القراءة.':failure;
+              }finally{
+                clearTimeout(timeout);
+                if(flight9===ctl){flight9=null;ai('check').disabled=false;ai('check').checked=false;ai('send').disabled=true}
+              }
+            };
+ui('next').onclick=()=>{const row=rows.find(a=>!a.tick.checked);if(row){row.tr.scrollIntoView({block:'center'});(row.cells.find(x=>!valid(clean(x.value)))||row.tick).focus({preventScroll:true})}};
             const verify8=()=>confirm('هل راجعت قراءة الصورة وترتيب التلاميذ من '+opt.range.start+' إلى '+opt.range.end+'؟ التسلسل مفترض والخط اليدوي قد يُقرأ خطأ.');
             ui('copy').onclick=async()=>{
               if(!current())return d.close();
@@ -5186,7 +5271,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             d.onkeydown=e=>e.stopPropagation();
             refresh();d.showModal();ui('list').scrollTop=0;
             const timer=setInterval(()=>{if(!current())d.close()},400);
-            d.onclose=()=>{clearInterval(timer);ui('list').replaceChildren();ui('text').value='';ui('scope').textContent='';
+            d.onclose=()=>{clearInterval(timer);if(dialog9.open)dialog9.close();clear9();dialog9.onclose=ai('send').onclick=ai('check').onchange=ai('cancel').onclick=ui('ai').onclick=null;ui('list').replaceChildren();ui('text').value='';ui('scope').textContent='';
               for(const k of ['next','copy','done','close'])ui(k).onclick=null;
               d.oncancel=d.onclose=d.onkeydown=null};
           }catch(e){matrixOcrStatus(e.message,true)}
@@ -10941,7 +11026,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
             const sum=nums.length?residueColumn(nums):null;
             lines.push('\n'+heads[c]+' • '+nums.length+' درجة صحيحة من ٠ إلى ١٠٠');
             if(mask.some(Boolean))lines.push('حالات منفصلة حسب التسلسل  '+mask.map((v,i)=>v?(i+1)+' ('+v+')':'').filter(Boolean).join('، '));
-            if(sum)lines.push('قيم التحقق الحالية  ⁦'+sum.join(' , ')+'⁩');
+            if(sum)lines.push('قيم التحقق الحالية  \u2066'+sum.join(' , ')+'\u2069');
             if(!aligned)return;
             const old=ref.cols[c],oldMask=old.map(v=>/^\d{1,3}$/.test(v)&&+v<=100?null:v);
             if(!equal(mask,oldMask))lines.push('تغيّرت مواضع الحالات الخاصة أو قيمها. تُراجع الخانات مباشرة.');
