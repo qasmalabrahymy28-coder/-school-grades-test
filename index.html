@@ -1102,6 +1102,64 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 #entryPrintArea table+table{break-before:page}
 }
 </style>
+<style>
+:root{--termA:#f0f7ff;--termB:#effbf4;--mid:#fff8e9;--annual:#f7f3ff;--headingRed:#a12432}
+#protectedApp #tab-entry #currentSubjectTitle,
+:is(#protectedApp,#studentPortal) :is(#reportsContainer,#studentReportsContainer) .ctl-sheet .ctl-heading-main strong,
+#protectedApp #entryPrintArea .entry-official-print .entry-print-title .register-caption{
+ color:var(--headingRed)!important;font-weight:800!important
+}
+@media screen{
+ #protectedApp #tab-entry #subjectTable thead th{
+  vertical-align:middle!important;text-align:center!important;border:0!important;
+  border-inline-end:1px solid #7c8b98!important;border-bottom:1px solid #7c8b98!important;
+  background:#f5f8fb!important;font-size:13px!important
+ }
+ #protectedApp #tab-entry #subjectTable #tableBody td{border-inline-end:1px solid #a6b3bf!important;border-inline-start:0!important;border-bottom:1px solid #b4c0cb!important}
+ #protectedApp #tab-entry #subjectTable thead th textarea.header-input{font-weight:700!important;color:#172e41!important;font-size:13px!important}
+ #protectedApp #tab-entry #subjectTable thead th textarea:is([id^=head_bot_],#head_top_2,#head_top_4,#head_top_5,#head_top_6),
+ #protectedApp #tab-entry #subjectTable thead tr:last-child th.entry-round-two span{
+  display:block!important;box-sizing:border-box;writing-mode:vertical-rl;transform:rotate(180deg);
+  width:26px!important;height:138px!important;margin:0 auto!important;padding:3px 2px!important;line-height:22px!important;white-space:nowrap;text-align:center!important;resize:none
+ }
+ #protectedApp #tab-entry #subjectTable thead th textarea:is(#head_top_1,#head_top_3){display:block;height:32px!important;line-height:26px!important;margin:auto;text-align:center!important}
+ #protectedApp #tab-entry #subjectTable thead th:is(:has(#head_top_1),:has(#head_bot_1,#head_bot_2,#head_bot_3,#head_bot_4),.entry-round-one,.bg-indigo-100){background:var(--termA)!important}
+ #protectedApp #tab-entry #subjectTable thead th:is(:has(#head_top_3),:has(#head_bot_5,#head_bot_6,#head_bot_7,#head_bot_8),.entry-round-two){background:var(--termB)!important}
+ #protectedApp #tab-entry #subjectTable thead th:has(#head_top_2,#head_top_5){background:var(--mid)!important}
+ #protectedApp #tab-entry #subjectTable thead th:has(#head_top_4){background:var(--annual)!important}
+}
+:is(#reportsContainer,#studentReportsContainer) .ctl-sheet.ctl-comprehensive .report-grid thead th.rep-first,
+#reportsContainer .ctl-sheet .ctl-individual-grid thead tr:last-child th:nth-child(-n+3){background:var(--termA)!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-sheet.ctl-comprehensive .report-grid thead th.rep-second,
+#reportsContainer .ctl-sheet .ctl-individual-grid thead tr:last-child th:nth-child(n+4){background:var(--termB)!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-sheet.ctl-comprehensive .report-grid thead th.rep-exam{background:var(--mid)!important}
+:is(#reportsContainer,#studentReportsContainer) .ctl-sheet.ctl-comprehensive .report-grid thead th.rep-annual{background:var(--annual)!important}
+@media print{
+ #protectedApp #entryPrintArea table.entry-official-print th.verticalGrade{
+  transform:none!important;writing-mode:horizontal-tb!important;height:32mm!important;padding:.4mm 0!important
+ }
+ #protectedApp #entryPrintArea table.entry-official-print th.verticalGrade>span{
+  display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;vertical-align:middle;line-height:1.2;font-size:8.5pt;font-weight:700
+ }
+ #protectedApp #entryPrintArea .entry-official-print :is(thead,tbody) :is(th,td),
+ :is(#protectedApp,#studentPortal) :is(#reportsContainer,#studentReportsContainer) .ctl-sheet :is(.report-grid,.ctl-individual-grid) :is(th,td){
+  border:.85pt solid #262e36!important;vertical-align:middle!important
+ }
+ #protectedApp #entryPrintArea .entry-official-print thead tr th,
+ :is(#protectedApp,#studentPortal) :is(#reportsContainer,#studentReportsContainer) .ctl-sheet :is(.report-grid,.ctl-individual-grid) thead tr th{
+  border:1pt solid #202932!important;text-align:center!important;font-weight:700!important;transform:none!important
+ }
+ #protectedApp #entryPrintArea .entry-official-print thead tr:not(:first-child) th{background:#f8fafc!important}
+ #protectedApp #entryPrintArea .entry-official-print thead tr:nth-child(2) th:is(:nth-child(3),:nth-child(7)),
+ #protectedApp #entryPrintArea .entry-official-print thead tr:nth-child(3) th:is(:nth-child(-n+4),:nth-child(10)){background:var(--termA)!important}
+ #protectedApp #entryPrintArea .entry-official-print thead tr:nth-child(2) th:is(:nth-child(5),:nth-child(8)),
+ #protectedApp #entryPrintArea .entry-official-print thead tr:nth-child(3) th:is(:nth-child(n+5):nth-child(-n+8),:nth-child(12)){background:var(--termB)!important}
+ #protectedApp #entryPrintArea .entry-official-print thead tr:nth-child(2) th:nth-child(4),
+ #protectedApp #entryPrintArea .entry-official-print thead tr:nth-child(3) th:is(:nth-child(9),:nth-child(11)){background:var(--mid)!important}
+ #protectedApp #entryPrintArea .entry-official-print thead tr:nth-child(2) th:nth-child(6){background:var(--annual)!important}
+}
+
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
     <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (تثبيت ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
@@ -1471,7 +1529,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                                 </th>
                                 <th rowspan="2" class="p-0 border-r border-slate-400 bg-amber-100 hover:bg-amber-200 transition-colors align-middle">
                                     <button type="button" onclick="selectGradeColumn(3)" title="تحديد عمود نصف السنة" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_top_2" oninput="updateHeader('top_2', this.value)" class="header-input h-16 text-[11px] font-bold">نصف السنة</textarea>
+                                    <textarea id="head_top_2" onblur="this.value=this.parentElement.querySelector('.print-header-text').textContent" oninput="updateHeader('top_2', this.value)" class="header-input h-16 text-[11px] font-bold">نصف السنة</textarea>
                                     <span class="print-header-text">نصف السنة</span>
                                 </th>
                                 <th colspan="4" class="p-0 border-r border-slate-400 bg-emerald-100 hover:bg-emerald-200 transition-colors">
@@ -1488,17 +1546,17 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                             <tr class="bg-slate-100 text-slate-800 border-b border-slate-400 align-middle">
                                 <th class="p-0 border-r border-slate-400 bg-blue-50 hover:bg-blue-100 transition-colors">
                                     <button type="button" onclick="selectGradeColumn(0)" title="تحديد العمود" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_bot_1" oninput="updateHeader('bot_1', this.value)" class="header-input h-11 text-[11px] font-bold">تشرين الأول</textarea>
+                                    <textarea id="head_bot_1" onblur="this.value=this.parentElement.querySelector('.print-header-text').textContent" oninput="updateHeader('bot_1', this.value)" class="header-input h-11 text-[11px] font-bold">تشرين الأول</textarea>
                                     <span class="print-header-text">تشرين الأول</span>
                                 </th>
                                 <th class="p-0 border-r border-slate-400 bg-blue-50 hover:bg-blue-100 transition-colors">
                                     <button type="button" onclick="selectGradeColumn(1)" title="تحديد العمود" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_bot_2" oninput="updateHeader('bot_2', this.value)" class="header-input h-11 text-[11px] font-bold">تشرين الثاني</textarea>
+                                    <textarea id="head_bot_2" onblur="this.value=this.parentElement.querySelector('.print-header-text').textContent" oninput="updateHeader('bot_2', this.value)" class="header-input h-11 text-[11px] font-bold">تشرين الثاني</textarea>
                                     <span class="print-header-text">تشرين الثاني</span>
                                 </th>
                                 <th class="p-0 border-r border-slate-400 bg-blue-50 hover:bg-blue-100 transition-colors">
                                     <button type="button" onclick="selectGradeColumn(2)" title="تحديد العمود" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_bot_3" oninput="updateHeader('bot_3', this.value)" class="header-input h-11 text-[11px] font-bold">كانون الأول</textarea>
+                                    <textarea id="head_bot_3" onblur="this.value=this.parentElement.querySelector('.print-header-text').textContent" oninput="updateHeader('bot_3', this.value)" class="header-input h-11 text-[11px] font-bold">كانون الأول</textarea>
                                     <span class="print-header-text">كانون الأول</span>
                                 </th>
                                 <th class="p-0 border-r border-slate-400 bg-blue-200 hover:bg-blue-300 transition-colors">
@@ -1507,17 +1565,17 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                                 </th>
                                 <th class="p-0 border-r border-slate-400 bg-emerald-50 hover:bg-emerald-100 transition-colors">
                                     <button type="button" onclick="selectGradeColumn(4)" title="تحديد العمود" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_bot_5" oninput="updateHeader('bot_5', this.value)" class="header-input h-11 text-[11px] font-bold">آذار</textarea>
+                                    <textarea id="head_bot_5" onblur="this.value=this.parentElement.querySelector('.print-header-text').textContent" oninput="updateHeader('bot_5', this.value)" class="header-input h-11 text-[11px] font-bold">آذار</textarea>
                                     <span class="print-header-text">آذار</span>
                                 </th>
                                 <th class="p-0 border-r border-slate-400 bg-emerald-50 hover:bg-emerald-100 transition-colors">
                                     <button type="button" onclick="selectGradeColumn(5)" title="تحديد العمود" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_bot_6" oninput="updateHeader('bot_6', this.value)" class="header-input h-11 text-[11px] font-bold">نيسان</textarea>
+                                    <textarea id="head_bot_6" onblur="this.value=this.parentElement.querySelector('.print-header-text').textContent" oninput="updateHeader('bot_6', this.value)" class="header-input h-11 text-[11px] font-bold">نيسان</textarea>
                                     <span class="print-header-text">نيسان</span>
                                 </th>
                                 <th class="p-0 border-r border-slate-400 bg-emerald-50 hover:bg-emerald-100 transition-colors">
                                     <button type="button" onclick="selectGradeColumn(6)" title="تحديد العمود" class="col-select-btn no-print">تحديد</button>
-                                    <textarea id="head_bot_7" oninput="updateHeader('bot_7', this.value)" class="header-input h-11 text-[11px] font-bold">أيار</textarea>
+                                    <textarea id="head_bot_7" onblur="this.value=this.parentElement.querySelector('.print-header-text').textContent" oninput="updateHeader('bot_7', this.value)" class="header-input h-11 text-[11px] font-bold">أيار</textarea>
                                     <span class="print-header-text">أيار</span>
                                 </th>
                                 <th class="p-0 border-r border-slate-400 bg-emerald-200 hover:bg-emerald-300 transition-colors">
@@ -1531,7 +1589,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                                 <th  class="p-0 border-r border-slate-400 bg-indigo-100 hover:bg-indigo-200 transition-colors align-middle">
                                     <textarea id="head_top_6" oninput="updateHeader('top_6', this.value)" class="header-input h-20 text-indigo-950 text-[11px] font-bold">نهائية الدور الأول</textarea>
                                     <span class="print-header-text">نهائية الدور الأول</span>
-                                </th><th class="entry-round-two">امتحان الدور الثاني</th><th class="entry-round-two">نهائية الدور الثاني</th>
+                                </th><th class="entry-round-two"><span>امتحان الدور الثاني</span></th><th class="entry-round-two"><span>نهائية الدور الثاني</span></th>
                             </tr>
                         </thead>
                         <tbody id="tableBody"></tbody>
@@ -1667,7 +1725,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                         <option value="none">عدم طباعة توقيعات اللجان</option>
                     </select></label>
                 </div>
-                <label id="reportPageLayoutOption">توزيع النتائج على ورق A4 <small>• إصدار الطباعة ٢</small><select id="reportPageLayout" onchange="saveControlPrintOptions()">
+                <label id="reportPageLayoutOption">توزيع النتائج على ورق A4 <small>• إصدار الطباعة ٣</small><select id="reportPageLayout" onchange="saveControlPrintOptions()">
                     <option value="one" selected>نتيجة واحدة — عمودي</option>
                     <option value="two">نتيجتان — أفقي</option>
                 </select></label>
@@ -3698,7 +3756,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 
         function getCurrentHeaderLabel(key, fallback) {
             const val = (customHeaders[key] || '').trim();
-            return val || fallback;
+            return friendlyEntryHeader(key,val) || fallback;
         }
 
         function syncBulkGradesOptions() {
@@ -5455,10 +5513,13 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         }
 
         function friendlyEntryHeader(key,value){
-            const labels={bot_1:['ت ١','تشرين الأول'],bot_2:['ت ٢','تشرين الثاني'],bot_3:['ك ١','كانون الأول']};
-            const item=labels[key];
-            return item&&normalizeWesternDigits(String(value??'')).replace(/\s+/g,'')===normalizeWesternDigits(item[0]).replace(/\s+/g,'')?item[1]:value;
+          const item=matrixMonths.find(m=>m.key===key);
+          if(!item||key==='top_5')return value;
+          const text=String(value??'').trim();
+          const norm=x=>normalizeWesternDigits(x).replace(/[\s.ـ]+/g,'').replace(/[أإآ]/g,'ا');
+          return !text||[item.old,item.label,...item.aliases.filter(x=>/[0-9]/.test(x))].some(x=>norm(x)===norm(text))?item.label:text;
         }
+        function periodTitle(key){return friendlyEntryHeader(key,customHeaders[key]);}
         function syncHeaderInputsFromState() {
             for (let key in customHeaders) {
                 let el = document.getElementById('head_' + key);
@@ -5515,7 +5576,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             customHeaders[key] = value;
             document.querySelectorAll(`textarea[id="head_${key}"]`).forEach(ta => {
                 const span = ta.parentElement.querySelector('.print-header-text');
-                if(span) span.innerText = value;
+                if(span) span.innerText = friendlyEntryHeader(key,value);
             });
             syncBulkGradesOptions();
             persistLocally();
@@ -5884,7 +5945,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
           if(!(isAdmin()||isTeacher()))throw Error('لا توجد صلاحية لنسخ السجل.');
           const cls=schoolUI('classSectionSelect').value,sub=selected||schoolUI('subjectSelect').value,year=schoolUI('globalAcademicYear').value;
           if(isTeacher()&&(cls!==sessionClass||sub!==sessionSubject))throw Error('السجل ليس ضمن صلاحيتك.');
-          const heads=['ت','اسم الطالب',customHeaders.bot_1||'تشرين الأول',customHeaders.bot_2||'تشرين الثاني',customHeaders.bot_3||'كانون الأول','معدل النصف الأول','نصف السنة',customHeaders.bot_5||'آذار',customHeaders.bot_6||'نيسان',customHeaders.bot_7||'أيار','معدل النصف الثاني','المعدل السنوي','امتحان الدور الأول','نهائية الدور الأول','امتحان الدور الثاني','نهائية الدور الثاني'];
+          const heads=['ت','اسم الطالب',periodTitle('bot_1'),periodTitle('bot_2'),periodTitle('bot_3'),'معدل النصف الأول',periodTitle('top_2'),periodTitle('bot_5'),periodTitle('bot_6'),periodTitle('bot_7'),'معدل النصف الثاني','المعدل السنوي','امتحان الدور الأول','نهائية الدور الأول','امتحان الدور الثاني','نهائية الدور الثاني'];
           const rows=(classStudentsMap[cls]||[]).map((student,i)=>{
             const raw=source?source.grades?.[student]:gradesForClass(cls)[sub]?.[student],m=computeStudentSubjectMetrics(raw),g=m.sanitized;
             const exam=source?.controlData?.[controlKey('second',cls,student,sub)];
@@ -5911,7 +5972,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
           const title=html(schoolConfig?.name||globalSchoolName),sub=html(d.sub),cls=html(classCaption(d.cls)),year=html(d.year);
           const cols='<col style="width:4%"><col style="width:24%">'+Array.from({length:14},()=>'<col style="width:'+72/14+'%">').join('');
           // One flowing table with repeating header and unsplit rows. The final signature section stays together.
-          return '<table class="entry-official-print"><colgroup>'+cols+'</colgroup><thead><tr><th colspan="16" class="entry-print-title"><strong>'+title+'</strong><br>سجل درجات مادة '+sub+' — '+cls+'<br>العام الدراسي: '+year+' — الدرجة العظمى: '+gradeMax(d.cls)+'</th></tr><tr><th rowspan="2">ت</th><th rowspan="2">اسم الطالب</th><th colspan="4">النصف الأول</th><th class="verticalGrade" rowspan="2">نصف السنة</th><th colspan="4">النصف الثاني</th><th class="verticalGrade" rowspan="2">المعدل السنوي</th><th colspan="2">الدور الأول</th><th colspan="2">الدور الثاني</th></tr><tr>'+[2,3,4,5,7,8,9,10,12,13,14,15].map(i=>'<th class="verticalGrade">'+html(d.heads[i])+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(row=>'<tr>'+row.map((v,i)=>'<td'+(i===1?' class="entry-print-name"':'')+'>'+val(v)+'</td>').join('')+'</tr>').join('')+'</tbody><tfoot><tr><td colspan="16"><div class="entry-print-signatures"><span>توقيع معلم المادة: '+html(teachersMap[d.sub]||'')+'<br>___________________</span><span>توقيع مدير المدرسة: '+html(globalPrincipalName||'')+'<br>___________________</span></div></td></tr></tfoot></table>';
+          return '<table class="entry-official-print"><colgroup>'+cols+'</colgroup><thead><tr><th colspan="16" class="entry-print-title"><strong>'+title+'</strong><br><strong class="register-caption">سجل درجات مادة '+sub+' — '+cls+'</strong><br>العام الدراسي: '+year+' — الدرجة العظمى: '+gradeMax(d.cls)+'</th></tr><tr><th rowspan="2">ت</th><th rowspan="2">اسم الطالب</th><th colspan="4">النصف الأول</th><th class="verticalGrade" rowspan="2"><span>'+html(d.heads[6])+'</span></th><th colspan="4">النصف الثاني</th><th class="verticalGrade" rowspan="2"><span>المعدل السنوي</span></th><th colspan="2">الدور الأول</th><th colspan="2">الدور الثاني</th></tr><tr>'+[2,3,4,5,7,8,9,10,12,13,14,15].map(i=>'<th class="verticalGrade"><span>'+html(d.heads[i])+'</span></th>').join('')+'</tr></thead><tbody>'+d.rows.map(row=>'<tr>'+row.map((v,i)=>'<td'+(i===1?' class="entry-print-name"':'')+'>'+val(v)+'</td>').join('')+'</tr>').join('')+'</tbody><tfoot><tr><td colspan="16"><div class="entry-print-signatures"><span>توقيع معلم المادة: '+html(teachersMap[d.sub]||'')+'<br>___________________</span><span>توقيع مدير المدرسة: '+html(globalPrincipalName||'')+'<br>___________________</span></div></td></tr></tfoot></table>';
           }
         function buildEntryPrint(){schoolUI('entryPrintArea').innerHTML=entryPrintHTML(registerSnapshot());document.body.classList.add('entry-register-print');
         }
@@ -6724,11 +6785,11 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 const cols=[row.g[0],row.g[1],row.g[2],row.m1,row.g[3],row.g[4],row.g[5],row.g[6],row.m2,row.annual,row.g[7]];
                 return '<tr><th class="ctl-name">'+html(subjectLabel(sub,cls))+'</th>'+cols.map(x=>gradeCell(x,cls)).join('')+resultCell(row,cls)+'<td>'+secondInput(cls,student,last)+'</td>'+resultCell(last,cls)+'</tr>';
             }).join('');
-            const heads=['تشرين الأول','تشرين الثاني','كانون الأول','معدل الفصل الأول','امتحان نصف السنة','آذار','نيسان','أيار','معدل الفصل الثاني','معدل السعي السنوي','الامتحان النهائي','الدرجة النهائية','الدور الثاني','الدرجة الأخيرة'];
+            const heads=[...['bot_1','bot_2','bot_3'].map(periodTitle),'معدل الفصل الأول',periodTitle('top_2'),...['bot_5','bot_6','bot_7'].map(periodTitle),'معدل الفصل الثاني','معدل السعي السنوي','الامتحان النهائي','الدرجة النهائية','الدور الثاني','الدرجة الأخيرة'];
             const result=first.status==='مكمل'&&second.status!=='غير مكتملة'?second:first;
             return '<article class="ctl-sheet ctl-portrait ctl-individual">'+ctlHeader(cls,year,'سجل درجات '+classCaption(cls))+
                 '<div class="ctl-student-meta"><div>درجة النجاح الكبرى: '+gradeMax(cls)+'<br>درجة النجاح الصغرى: '+passMark(cls)+'</div><div>التسلسل: '+toArabicDigits(index)+'<br>اسم التلميذ: '+html(student)+'<br>الصف والشعبة: '+html(classCaption(cls))+'<br>رقم القيد: '+registrationUI(cls,student)+'</div></div>'+
-                '<table class="ctl-grid ctl-individual-grid"><colgroup><col style="width:22%">'+heads.map(()=>'<col>').join('')+'</colgroup><thead><tr><th rowspan="2">المواد الدراسية</th><th colspan="3">النصف الأول</th><th rowspan="2" class="ctl-vertical"><span>'+heads[3]+'</span></th><th rowspan="2" class="ctl-vertical"><span>'+heads[4]+'</span></th><th colspan="3">النصف الثاني</th>'+heads.slice(8).map(x=>'<th rowspan="2" class="ctl-vertical"><span>'+x+'</span></th>').join('')+'</tr><tr>'+[...heads.slice(0,3),...heads.slice(5,8)].map(x=>'<th class="ctl-vertical"><span>'+x+'</span></th>').join('')+'</tr></thead><tbody>'+rows+
+                '<table class="ctl-grid ctl-individual-grid"><colgroup><col style="width:22%">'+heads.map(()=>'<col>').join('')+'</colgroup><thead><tr><th rowspan="2">المواد الدراسية</th><th colspan="3">النصف الأول</th><th rowspan="2" class="ctl-vertical"><span>'+heads[3]+'</span></th><th rowspan="2" class="ctl-vertical"><span>'+html(heads[4])+'</span></th><th colspan="3">النصف الثاني</th>'+heads.slice(8).map(x=>'<th rowspan="2" class="ctl-vertical"><span>'+html(x)+'</span></th>').join('')+'</tr><tr>'+[...heads.slice(0,3),...heads.slice(5,8)].map(x=>'<th class="ctl-vertical"><span>'+html(x)+'</span></th>').join('')+'</tr></thead><tbody>'+rows+
                 '<tr><th>المجموع</th><td colspan="9"></td><td class="numericGrade">'+gradeText(annual.total)+'</td><td></td><td class="numericGrade">'+gradeText(first.total)+'</td><td></td><td class="numericGrade">'+gradeText(result.total)+'</td></tr></tbody></table>'+
                 '<p class="ctl-summary">النتيجة: <strong>'+html(result.result)+'</strong> — المجموع: '+gradeText(result.total)+' '+html(arabicNumberWords(result.total))+'</p>'+
                 decisionUI(cls,student,'first',first)+resetDecisionUI(cls,student,'first')+ctlFooter(cls,index,(classStudentsMap[cls]||[]).length)+'</article>';
@@ -6877,16 +6938,16 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             };
             const vertical=(label,css,span=1)=>'<th rowspan="'+span+'" class="report-v '+css+'"><span>'+html(label)+'</span></th>';
             const group=(label,cols,css)=>'<th colspan="'+cols+'" class="report-group '+css+'">'+html(label)+'</th>';
-            const month=(key,abbrev,full)=>!customHeaders[key]||customHeaders[key]===abbrev?full:customHeaders[key];
+            const month=periodTitle;
             const headers='<tr><th rowspan="2" class="rep-subject">'+html(customHeaders.rep_sub==='الدروس'?'المواد الدراسية':customHeaders.rep_sub||'المواد الدراسية')+'</th>'+
                 group(customHeaders.top_1||'النصف الأول',3,'rep-first')+
-                vertical('معدل الفصل الأول','rep-first',2)+vertical('امتحان نصف السنة','rep-exam',2)+
+                vertical('معدل الفصل الأول','rep-first',2)+vertical(periodTitle('top_2'),'rep-exam',2)+
                 group(customHeaders.top_3||'النصف الثاني',3,'rep-second')+
                 vertical('معدل الفصل الثاني','rep-second',2)+vertical('معدل السعي السنوي','rep-annual',2)+
                 group('الدور الأول',2,'rep-first')+group('الدور الثاني',2,'rep-second')+
                 '<th rowspan="2" class="rep-note">'+html(customHeaders.rep_note||'الملاحظات')+'</th></tr>'+
-                '<tr>'+[month('bot_1','تشرين الأول','تشرين الأول'),month('bot_2','تشرين الثاني','تشرين الثاني'),month('bot_3','كانون الأول','كانون الأول')].map(x=>vertical(x,'rep-first')).join('')+
-                [customHeaders.bot_5||'آذار',customHeaders.bot_6||'نيسان',customHeaders.bot_7||'أيار'].map(x=>vertical(x,'rep-second')).join('')+
+                '<tr>'+[month('bot_1'),month('bot_2'),month('bot_3')].map(x=>vertical(x,'rep-first')).join('')+
+                [periodTitle('bot_5'),periodTitle('bot_6'),periodTitle('bot_7')].map(x=>vertical(x,'rep-second')).join('')+
                 vertical('الامتحان النهائي','rep-exam')+vertical('الدرجة النهائية','rep-final')+
                 vertical('امتحان الدور الثاني','rep-exam')+vertical('الدرجة النهائية','rep-final')+'</tr>';
             const rows=first.rows.map(row=>{
