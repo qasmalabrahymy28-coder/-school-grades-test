@@ -994,7 +994,7 @@ button{transition:filter .12s}button:hover{filter:brightness(.96)}
 #cellSelectionToolbar button:not(.workspace-danger){background:#f4f6f8!important;color:#294154!important;border:1px solid #d0dae2!important}
 #cellSelectionToolbar button.workspace-danger{background:#fff2f2!important;color:#992b32!important}
 }
-@page entry-register-a4{size:A4 landscape;margin:10mm 10mm 10mm 10mm!important}
+@page entry-register-a4{size:A4 portrait;margin:10mm 10mm 10mm 10mm!important}
 @media print{
 body.entry-register-print{page:entry-register-a4}
 body.entry-register-print > :not(#protectedApp){display:none!important}
@@ -1065,7 +1065,27 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
 .account-password-strength[data-level="2"] strong{color:#8a5a18}
 .account-password-strength[data-level="3"] strong{color:#21634f}
 .account-password-strength p{margin-top:5px;line-height:1.5}
-</style></head>
+</style><style>
+.gradeTools {display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#15344a;font:bold 13px Arial;padding:6px}
+.gradeTools :is(button,select),#gradeOrder{padding:6px 9px!important;border-radius:6px!important;background:white!important;color:#154762!important;border:1px solid #bbcbd6!important;min-height:32px}
+.gradeTools output{min-width:2em;text-align:center}
+#schoolSubjectList li[draggable=true]{cursor:grab}
+#schoolSubjectList li.dragHere{outline:2px solid #147572;background:#edf8ff}
+@media screen{
+#protectedApp #tab-entry #subjectTable #tableBody td:is(.grade-cell-editable,[class*="calc-"],.entry-second-exam,.entry-second-final),#protectedApp #tab-entry #subjectTable #tableBody td.grade-cell-editable input{font-size:var(--entryGrade,18px)!important;line-height:1.35!important}
+#protectedApp #tab-entry #subjectTable #tableBody td.grade-cell-editable input{padding-inline:0;min-width:2.4em!important}
+#protectedApp #subjectTable{min-width:max(1220px,calc(49 * var(--entryGrade,18px) + 320px))!important}
+#protectedApp #subjectTable thead th textarea:is([id^=head_bot_],#head_top_2,#head_top_4,#head_top_5,#head_top_6){writing-mode:vertical-rl;transform:rotate(180deg);height:120px!important;width:100%;padding:5px;line-height:1.6;text-align:center}
+#protectedApp #reportsContainer .ctl-sheet :is(td.numericGrade,.report-total td,.ctl-retake,.rep-exam,.ctl-stats-table td){font-size:var(--reportGrade,14px)!important;line-height:1.15!important}
+}
+@media print{
+#protectedApp #reportsContainer .ctl-sheet :is(td.numericGrade,.report-total td,.ctl-retake,.rep-exam,.ctl-stats-table td){font-size:var(--reportPt,9pt)!important;line-height:1.04!important;padding-inline:0!important}
+#protectedApp #entryPrintArea table.entry-official-print tbody td:not(.entry-print-name){font-size:var(--entryPt,9pt)!important;line-height:1.1!important;padding:.75mm 0!important;white-space:nowrap!important}
+#protectedApp #entryPrintArea table.entry-official-print th.verticalGrade{writing-mode:vertical-rl;transform:rotate(180deg);height:32mm;white-space:nowrap!important;font-size:8pt!important}
+#entryPrintArea table+table{break-before:page}
+}
+</style>
+</head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen p-4 md:p-6">
     <div class="print:hidden mb-3 p-2 rounded-lg bg-amber-100 text-amber-900 font-bold text-center" role="note">نسخة اختبار فقط (تثبيت ترتيب المواد) — لا تدخل أسماء الطلاب الحقيقيين أو درجاتهم.</div>
 
@@ -1290,12 +1310,16 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                         <button data-admin-only onclick="addNewStudent()" class="workspace-primary bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition">➕ إضافة طالب</button>
                         <button onclick="openBulkGradesModal()" class="workspace-secondary bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">📋 لصق عمود / إملاء صوتي</button>
                         <button onclick="openMatrixGradesModal()" class="workspace-secondary bg-indigo-700 hover:bg-indigo-800 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition">▦ لصق عدة أشهر</button>
+                        <button type="button" onclick="openReadAudit()" class="workspace-secondary border rounded-xl px-4 py-2 font-bold">🔊 التدقيق الصوتي</button>
                         <button data-admin-only onclick="openImportModal()" class="workspace-secondary bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">📥 استيراد بيانات</button>
                     </div>
                     <div class="workspace-actions-group workspace-output">
                         <button id="cloudSaveButton" onclick="saveDataToCloud()" class="workspace-save bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition">☁ حفظ في السحابة</button>
                         <button onclick="copyFullSubjectRegister()" class="workspace-secondary bg-white border rounded-xl px-4 py-2">نسخ سجل الصف كاملاً</button>
-                        <button onclick="printFullSubjectRegister()" class="workspace-secondary bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🖨️ طباعة السجل</button>
+                        <button data-admin-only class="workspace-secondary border rounded-xl px-3 py-2" onclick="printAllGrades()">طباعة جميع المواد</button>
+<button data-admin-only class="workspace-secondary border rounded-xl px-3 py-2" onclick="document.getElementById('loadSectionFile').click()">استيراد من البرنامج الخاص</button>
+<input type="file" hidden id="loadSectionFile" accept=".json" onchange="importPrivateSection(this)">
+<button onclick="printFullSubjectRegister()" class="workspace-secondary bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow transition flex items-center gap-1">🖨️ طباعة السجل</button>
                         <details class="workspace-menu">
                             <summary>إجراءات أخرى ▾</summary>
                             <div>
@@ -1382,7 +1406,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 </div>
             </div>
 
-            <!-- سجل الدرجات -->
+            <div class="gradeTools no-print"><div class="gradeTools no-print"><span>حجم الدرجات</span><button type="button" aria-label="تصغير الدرجات" dir="ltr" onclick="scaleGrades('entry',-1)">A−</button><output id="entryReadout"></output><button type="button" dir="ltr" aria-label="تكبير الدرجات" onclick="scaleGrades('entry',1)">A+</button><button type="button" title="الحجم الأصلي" onclick="scaleGrades('entry',0)">↺</button><small id="entryPoints"></small></div><label>أرقام المادة <select id="localDigits" onchange="subjectDigits(this.value)"><option value="auto">حسب الإعداد العام</option><option value="arabic">عربية ١٢٣</option><option value="western">إنجليزية 123</option></select></label><label data-admin-only>ترتيب الصفوف <select id="gradeOrder" onchange="orderGrades(this.value)"><option value="up">تصاعدي</option><option value="down">تنازلي</option></select></label></div>
             <div class="workspace-register bg-white rounded-2xl shadow-sm overflow-hidden border-2 border-slate-400 pb-6">
                 <div class="workspace-register-title p-4 bg-indigo-50 border-b border-indigo-200 flex justify-between items-center">
                     <h3 id="currentSubjectTitle" class="font-bold text-indigo-900 text-sm md:text-base">سجل درجات المادة</h3>
@@ -1612,7 +1636,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                     <option value="control">الكنترول / خلاصة الدرجات</option>
                     <option value="register">سجل درجات التلاميذ</option>
                 </select></label>
-                <div class="ctl-options" id="controlOptions" hidden>
+                <div class="gradeTools no-print"><span>حجم الدرجات</span><button type="button" aria-label="تصغير الدرجات" dir="ltr" onclick="scaleGrades('report',-1)">A−</button><output id="reportReadout"></output><button type="button" dir="ltr" aria-label="تكبير الدرجات" onclick="scaleGrades('report',1)">A+</button><button type="button" title="الحجم الأصلي" onclick="scaleGrades('report',0)">↺</button><small id="reportPoints"></small></div><div class="ctl-options" id="controlOptions" hidden>
                     <label>الامتحان أو الدور<select id="controlStage" onchange="generateStudentReport()">
                         <option value="first">الدور الأول</option><option value="second">الدور الثاني</option>
                         <option value="annual">السعي السنوي</option><option value="midterm">نصف السنة</option>
@@ -2123,7 +2147,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         <section class="rounded-xl bg-slate-50 p-3 space-y-3">
             <h3 class="font-bold">مواد المدرسة</h3>
             <p class="text-xs text-slate-600">غيّر تسلسل المواد باستخدام الأسهم، ثم احفظ الترتيب. سيظهر هذا الترتيب في السجلات والنتائج والتقارير لجميع مستخدمي هذه المدرسة بعد تحديث الصفحة.</p>
-            <ol id="schoolSubjectList" class="space-y-1.5 list-none" aria-label="ترتيب المواد الدراسية"></ol>
+            <p>اسحب المادة وأفلتها في موضعها ثم احفظ الترتيب.</p><ol id="schoolSubjectList" class="space-y-1.5 list-none" aria-label="ترتيب المواد الدراسية"></ol>
             <div class="flex flex-wrap items-center gap-2">
                 <button type="button" id="saveSchoolSubjectOrder" onclick="saveSchoolSubjectOrder()" class="bg-emerald-700 text-white px-3 py-2 rounded-lg font-bold disabled:opacity-40">حفظ ترتيب المواد</button>
                 <button type="button" id="resetSchoolSubjectOrder" onclick="resetSchoolSubjectOrder()" class="bg-white border border-slate-300 px-3 py-2 rounded-lg font-bold disabled:opacity-40">إلغاء تعديل الترتيب</button>
@@ -2135,6 +2159,40 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         </section>
         <p id="schoolMgmtStatus" class="mt-3 font-bold text-indigo-900 text-sm whitespace-pre-line" role="status"></p>
     </dialog>
+
+    <style>
+#readAudit{margin:auto;padding:20px;width:min(94vw,570px);max-height:91dvh;overflow:auto;border:1px solid #cddbe6;border-radius:18px;color:#142f47;background:white;font:15px/1.65 Tahoma,Arial,sans-serif;text-align:right}
+#readAudit::backdrop{background:#071f37aa}
+#readAudit header,#readAudit .group{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:9px 0}
+#readAudit header{justify-content:space-between;font-size:19px}
+#readAudit label{flex:1 1 130px;font-weight:bold}
+#readAudit :is(select,button){border:1px solid #bdcfda;border-radius:9px;padding:8px;background:white;color:#12344a;font-size:15px;cursor:pointer}
+#readAudit select{display:block;width:100%;min-height:40px}
+#readAudit button:disabled{opacity:.5;cursor:default}
+#readAudit #raGo{background:#056b62;color:white;flex:auto}
+#raCard{background:#edf6fa;text-align:center;padding:12px;border-radius:12px}
+#raValue{display:block;font-size:36px;color:#075f58;font-weight:bold}
+#raMsg{color:#794201;font-size:14px}
+#readAudit progress{width:100%;accent-color:#08786d;height:7px}
+#raFlags{display:flex;flex-wrap:wrap;gap:5px}
+@media print{#readAudit{display:none!important}}
+</style>
+<dialog id="readAudit" dir="rtl" aria-labelledby="raTitle">
+<header><b id="raTitle">التدقيق الصوتي</b><button id="raClose">إغلاق ×</button></header>
+<div id="raScope"></div>
+<div class="group">
+<label>طريقة القراءة<select id="raMode"><option>عمود للصف</option><option>سجل تلميذ واحد</option></select></label>
+<label id="raLabel">العمود<select id="raCol"></select></label>
+<label>تسلسل البداية<select id="raFirst"></select></label>
+</div>
+<div id="raCard"><div id="raLine"></div><strong id="raValue"></strong><small id="raCount"></small><progress id="raBar"></progress></div>
+<div class="group"><label>سرعة القراءة<select id="raRate"><option value=".65">بطيئة</option><option value=".9" selected>عادية</option><option value="1.15">سريعة</option></select></label><label>الصوت العربي المحلي<select id="raVoice"></select></label></div>
+<div class="group"><button id="raGo">بدء القراءة</button><button id="raPause">إيقاف مؤقت</button><button id="raAgain">إعادة</button><button id="raBack">السابق</button><button id="raNext">التالي</button></div>
+<div id="raMsg" role="status"></div>
+<div class="group"><button id="raMark">تحديد للمراجعة</button><button id="raJump">الانتقال إلى الخانة</button></div>
+<div id="raFlags"></div>
+<small>طابق القراءة مع سجل المعلم. لا تُنطق الأسماء ولا تتغير الدرجات. علامات المراجعة مؤقتة حتى إغلاق النافذة.</small>
+</dialog>
 
     <script type="module">
         import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -2468,6 +2526,16 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 name.className='flex-1 min-w-0 text-sm font-bold break-words';
                 name.textContent=schoolConfig.subjects[key];
                 row.append(number,name);
+                row.draggable=true;
+                row.ondragstart=e=>{e.dataTransfer.setData('application/x-school-order',key)};
+                row.ondragover=e=>{e.preventDefault();row.classList.add('dragHere')};
+                row.ondragleave=()=>row.classList.remove('dragHere');
+                row.ondrop=e=>{
+                   e.preventDefault();row.classList.remove('dragHere');
+                   const from=subjectOrderDraft.indexOf(e.dataTransfer.getData('application/x-school-order'));
+                   if(!isAdmin()||schoolMgmtBusy||from<0||from===i)return;
+                   subjectOrderDraft.splice(i,0,subjectOrderDraft.splice(from,1)[0]);orderMessage='';renderSubjectOrder()
+                };
                 for(const direction of [-1,1]){
                     const btn=document.createElement('button');
                     const label=(direction===-1?'رفع ':'خفض ')+name.textContent;
@@ -4061,6 +4129,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         });
 
         document.addEventListener('keydown', async (e) => {
+            if(document.getElementById('readAudit')?.open)return;
             if (!loggedIn()||isReadOnly()) return;
             const activeTag = document.activeElement ? document.activeElement.tagName : '';
             const isTypingInField = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
@@ -5519,6 +5588,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         }
 
         function editingInput() {
+            if(document.getElementById('readAudit')?.open)return true;
             // لا تغيّر قائمة الأسماء أثناء اختيار موضع الإدراج.
             if (accessBusy || document.getElementById('schoolManagement').open || !document.getElementById('subjectAccessPanel').hidden) return true;
             if (!document.getElementById('matrixGradesModal').hidden) return true;
@@ -5530,13 +5600,13 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 el.type !== 'checkbox' && el.type !== 'radio';
         }
 
-        async function refreshViewFromCloud(view, force = false) {
+        async function refreshViewFromCloud(view, force = false, fullImport = false) {
             if (!loggedIn() || isStudent() || (isViewer() && !view.report) || (isTeacher() && (view.report || view.sub !== sessionSubject || view.cls !== sessionClass))) return false;
             if (!view.year || !navigator.onLine || storageFailure || !baseline) { pendingStatus(); return false; }
             if (!force && editingInput()) return false;
             const token = ++fetchToken;
             const generation = writeGeneration;
-            const subs = view.report ? subjectBaseKeys.map(subjectForKey) : [view.sub];
+            const subs = view.report || fullImport ? subjectBaseKeys.map(subjectForKey) : [view.sub];
             try {
                 const headerId = "global_headers_" + buildYearSafeKey(view.year);
                 const ids = [headerId, ...subs.map(sub => cloudDocId(view.year, view.cls, sub))];
@@ -5742,13 +5812,13 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 
                 columnStats.forEach(stat => {
                     let displayValue = '';
-                    if (label.key === 'total') displayValue = toArabicDigits(totalCount);
-                    if (label.key === 'participants') displayValue = toArabicDigits(stat.participants);
-                    if (label.key === 'passed') displayValue = toArabicDigits(stat.passed);
-                    if (label.key === 'failed') displayValue = toArabicDigits(stat.failed);
+                    if (label.key === 'total') displayValue = entryNum(totalCount);
+                    if (label.key === 'participants') displayValue = entryNum(stat.participants);
+                    if (label.key === 'passed') displayValue = entryNum(stat.passed);
+                    if (label.key === 'failed') displayValue = entryNum(stat.failed);
                     if (label.key === 'rate') {
                         const rate = stat.participants > 0 ? ((stat.passed / stat.participants) * 100).toFixed(0) : 0;
-                        displayValue = toArabicDigits(rate) + '٪';
+                        displayValue = entryNum(rate+'%');
                     }
                     tfootHtml += `<td class="p-1.5 border-r border-slate-400">${displayValue}</td>`;
                 });
@@ -5764,7 +5834,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             const key = cellKey(studentIndex, gradeIndex);
             const isSelected = selectedGradeCells.has(key);
             const val = parseGradeToken(rawVal, { stripLegacyZero: false });
-            const displayVal = formatGradeForDisplay(val);
+            const displayVal = entryNum(val);
             const statusClass = getGradeStatusBadgeClass(val);
 
             return `
@@ -5784,17 +5854,19 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         function updateEntryRetake(tr,cls,name,sub,g){
           const values=entryRetakeValues(cls,name,sub,g);
           const a=tr.querySelector('.entry-second-exam'),b=tr.querySelector('.entry-second-final');
-          if(a)a.textContent=values[0]===null?'':formatGradeForDisplay(values[0]);
-          if(b)b.textContent=values[1]===null?'':formatGradeForDisplay(values[1]);
+          if(a)a.textContent=values[0]===null?'':entryNum(values[0]);
+          if(b)b.textContent=values[1]===null?'':entryNum(values[1]);
         }
-        function registerSnapshot(){
+        function registerSnapshot(selected,source){
           if(!(isAdmin()||isTeacher()))throw Error('لا توجد صلاحية لنسخ السجل.');
-          const cls=schoolUI('classSectionSelect').value,sub=schoolUI('subjectSelect').value,year=schoolUI('globalAcademicYear').value;
+          const cls=schoolUI('classSectionSelect').value,sub=selected||schoolUI('subjectSelect').value,year=schoolUI('globalAcademicYear').value;
           if(isTeacher()&&(cls!==sessionClass||sub!==sessionSubject))throw Error('السجل ليس ضمن صلاحيتك.');
           const heads=['ت','اسم الطالب',customHeaders.bot_1||'تشرين الأول',customHeaders.bot_2||'تشرين الثاني',customHeaders.bot_3||'كانون الأول','معدل النصف الأول','نصف السنة',customHeaders.bot_5||'آذار',customHeaders.bot_6||'نيسان',customHeaders.bot_7||'أيار','معدل النصف الثاني','المعدل السنوي','امتحان الدور الأول','نهائية الدور الأول','امتحان الدور الثاني','نهائية الدور الثاني'];
           const rows=(classStudentsMap[cls]||[]).map((student,i)=>{
-            const raw=gradesForClass(cls)[sub]?.[student],m=computeStudentSubjectMetrics(raw),g=m.sanitized;
-            return [i+1,student,g[0],g[1],g[2],m.m1,g[3],g[4],g[5],g[6],m.m2,m.annual,g[7],m.finalGrade,...entryRetakeValues(cls,student,sub,raw)];
+            const raw=source?source.grades?.[student]:gradesForClass(cls)[sub]?.[student],m=computeStudentSubjectMetrics(raw),g=m.sanitized;
+            const exam=source?.controlData?.[controlKey('second',cls,student,sub)];
+            const retake=source?(exam==null||exam===''||m.annual==null||m.finalGrade==null||m.finalGrade>=passMark(cls)?[null,null]:[exam,typeof exam==='number'?schoolRound((m.annual+exam)/2):null]):entryRetakeValues(cls,student,sub,raw);
+            return [i+1,student,g[0],g[1],g[2],m.m1,g[3],g[4],g[5],g[6],m.m2,m.annual,g[7],m.finalGrade,...retake];
           });
           return {cls,sub,year,heads,rows};
         }
@@ -5809,24 +5881,26 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             await copyDirectText(tsv);
           }catch(e){alert(e.message);}
         };
-        function buildEntryPrint(){
-          const d=registerSnapshot();if(!d.rows.length)throw Error('لا توجد أسماء في الصف.');
-          const area=schoolUI('entryPrintArea');
-          const val=v=>v===null||v===undefined?'':html(typeof v==='number'?formatGradeForDisplay(v):String(v));
+        function entryPrintHTML(d){
+          if(!d.rows.length)throw Error('لا توجد أسماء في الصف.');
+          
+          const val=v=>v===null||v===undefined?'':html(typeof v==='number'?entryNum(v,d.sub):String(v));
           const title=html(schoolConfig?.name||globalSchoolName),sub=html(d.sub),cls=html(d.cls),year=html(d.year);
           const cols='<col style="width:4%"><col style="width:24%">'+Array.from({length:14},()=>'<col style="width:'+72/14+'%">').join('');
           // One flowing table with repeating header and unsplit rows. The final signature section stays together.
-          area.innerHTML='<table class="entry-official-print"><colgroup>'+cols+'</colgroup><thead><tr><th colspan="16" class="entry-print-title"><strong>'+title+'</strong><br>سجل درجات مادة '+sub+' — '+cls+'<br>العام الدراسي: '+year+' — الدرجة العظمى: '+gradeMax(d.cls)+'</th></tr><tr><th rowspan="2">ت</th><th rowspan="2">اسم الطالب</th><th colspan="4">النصف الأول</th><th rowspan="2">نصف السنة</th><th colspan="4">النصف الثاني</th><th rowspan="2">المعدل السنوي</th><th colspan="2">الدور الأول</th><th colspan="2">الدور الثاني</th></tr><tr>'+[2,3,4,5,7,8,9,10,12,13,14,15].map(i=>'<th>'+html(d.heads[i])+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(row=>'<tr>'+row.map((v,i)=>'<td'+(i===1?' class="entry-print-name"':'')+'>'+val(v)+'</td>').join('')+'</tr>').join('')+'</tbody><tfoot><tr><td colspan="16"><div class="entry-print-signatures"><span>توقيع معلم المادة: '+html(teachersMap[d.sub]||'')+'<br>___________________</span><span>توقيع مدير المدرسة: '+html(globalPrincipalName||'')+'<br>___________________</span></div></td></tr></tfoot></table>';
-          document.body.classList.add('entry-register-print');
+          return '<table class="entry-official-print"><colgroup>'+cols+'</colgroup><thead><tr><th colspan="16" class="entry-print-title"><strong>'+title+'</strong><br>سجل درجات مادة '+sub+' — '+cls+'<br>العام الدراسي: '+year+' — الدرجة العظمى: '+gradeMax(d.cls)+'</th></tr><tr><th rowspan="2">ت</th><th rowspan="2">اسم الطالب</th><th colspan="4">النصف الأول</th><th class="verticalGrade" rowspan="2">نصف السنة</th><th colspan="4">النصف الثاني</th><th class="verticalGrade" rowspan="2">المعدل السنوي</th><th colspan="2">الدور الأول</th><th colspan="2">الدور الثاني</th></tr><tr>'+[2,3,4,5,7,8,9,10,12,13,14,15].map(i=>'<th class="verticalGrade">'+html(d.heads[i])+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(row=>'<tr>'+row.map((v,i)=>'<td'+(i===1?' class="entry-print-name"':'')+'>'+val(v)+'</td>').join('')+'</tr>').join('')+'</tbody><tfoot><tr><td colspan="16"><div class="entry-print-signatures"><span>توقيع معلم المادة: '+html(teachersMap[d.sub]||'')+'<br>___________________</span><span>توقيع مدير المدرسة: '+html(globalPrincipalName||'')+'<br>___________________</span></div></td></tr></tfoot></table>';
+          }
+        function buildEntryPrint(){schoolUI('entryPrintArea').innerHTML=entryPrintHTML(registerSnapshot());document.body.classList.add('entry-register-print');
         }
         window.printFullSubjectRegister=function(){
           try{buildEntryPrint();window.print();}catch(e){alert(e.message);}
         };
         window.addEventListener('beforeprint',()=>{
-          if(loggedIn()&&(isAdmin()||isTeacher())&&!schoolUI('tab-entry').classList.contains('hidden'))try{buildEntryPrint();}catch(_){}
+          if(!printingAll&&loggedIn()&&(isAdmin()||isTeacher())&&!schoolUI('tab-entry').classList.contains('hidden'))try{buildEntryPrint();}catch(_){}
         });
-        window.addEventListener('afterprint',()=>{document.body.classList.remove('entry-register-print');schoolUI('entryPrintArea').replaceChildren();});
+        window.addEventListener('afterprint',()=>{printingAll=false;document.body.classList.remove('entry-register-print');schoolUI('entryPrintArea').replaceChildren();});
         window.renderTable = function() {
+            fontPrefs('entry');schoolUI('gradeOrder').value=prefGet('sort','up');
             if (!loggedIn() || isReadOnly()) return;
             const currentSub = document.getElementById('subjectSelect').value;
             const currentClass = document.getElementById('classSectionSelect').value;
@@ -5856,7 +5930,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                         <input type="checkbox" data-admin-only class="student-checkbox w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" data-student-index="${index}">
                     </td>
                     <td class="p-1.5 border-b border-r border-slate-400 font-bold">
-                        <div>${toArabicDigits(index + 1)}</div>
+                        <div>${entryNum(index + 1)}</div>
                         <button type="button" onclick="selectGradeRow(${index})" title="تحديد صف الطالب" class="row-select-btn no-print">صف</button>
                     </td>
                     <td class="p-2 border-b border-r border-slate-400 text-right student-name-cell ${isNameSelected ? 'name-cell-selected' : ''}" data-student-index="${index}">
@@ -5998,7 +6072,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             if (!student) return;
 
             const parsedVal = parseGradeToken(input.value, { stripLegacyZero: false });
-            if(!validEntryGrade(parsedVal,currentClass)) { input.setCustomValidity('الدرجة خارج الحد المسموح'); input.reportValidity(); input.value=formatGradeForDisplay(gradesForClass(currentClass)[subject]?.[student]?.[index]); input.setCustomValidity(''); return; }
+            if(!validEntryGrade(parsedVal,currentClass)) { input.setCustomValidity('الدرجة خارج الحد المسموح'); input.reportValidity(); input.value=entryNum(gradesForClass(currentClass)[subject]?.[student]?.[index]); input.setCustomValidity(''); return; }
             if (!gradesForClass(currentClass)[subject]) gradesForClass(currentClass)[subject] = {};
             if (!gradesForClass(currentClass)[subject][student]) {
                 gradesForClass(currentClass)[subject][student] = ['', '', '', '', '', '', '', ''];
@@ -6022,23 +6096,23 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             if (!student) return;
 
             const val = parseGradeToken(input.value, { stripLegacyZero: false });
-            if(!validEntryGrade(val,currentClass)){ input.value=formatGradeForDisplay(gradesForClass(currentClass)[subject]?.[student]?.[index]);return;}
+            if(!validEntryGrade(val,currentClass)){ input.value=entryNum(gradesForClass(currentClass)[subject]?.[student]?.[index]);return;}
             if (!gradesForClass(currentClass)[subject]) gradesForClass(currentClass)[subject] = {};
             if (!gradesForClass(currentClass)[subject][student]) {
                 gradesForClass(currentClass)[subject][student] = ['', '', '', '', '', '', '', ''];
             }
             gradesForClass(currentClass)[subject][student][index] = val;
-            input.value = formatGradeForDisplay(val);
+            input.value = entryNum(val);
             persistLocally();
         }
 
         window.calcRowValues = function(row, g) {
             const metrics = computeStudentSubjectMetrics(g, { stripLegacyZero: false });
 
-            row.querySelector('.calc-m1').innerText = metrics.specialStatus || (metrics.m1 !== null ? toArabicDigits(metrics.m1) : '');
-            row.querySelector('.calc-m2').innerText = metrics.specialStatus || (metrics.m2 !== null ? toArabicDigits(metrics.m2) : '');
-            row.querySelector('.calc-annual').innerText = metrics.specialStatus || (metrics.canShowAnnual && metrics.annual !== null ? toArabicDigits(metrics.annual) : '');
-            row.querySelector('.calc-final').innerText = metrics.specialStatus || (metrics.canShowFinal && metrics.finalGrade !== null ? toArabicDigits(metrics.finalGrade) : '');
+            row.querySelector('.calc-m1').innerText = metrics.specialStatus || (metrics.m1 !== null ? entryNum(metrics.m1) : '');
+            row.querySelector('.calc-m2').innerText = metrics.specialStatus || (metrics.m2 !== null ? entryNum(metrics.m2) : '');
+            row.querySelector('.calc-annual').innerText = metrics.specialStatus || (metrics.canShowAnnual && metrics.annual !== null ? entryNum(metrics.annual) : '');
+            row.querySelector('.calc-final').innerText = metrics.specialStatus || (metrics.canShowFinal && metrics.finalGrade !== null ? entryNum(metrics.finalGrade) : '');
         }
 
         window.saveDataToCloud = async function() {
@@ -6441,7 +6515,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         const gradeText=v=>v===null||v===undefined?'':html(formatGradeForDisplay(v));
         const gradeCell=(value,cls,extra='')=>{
             const fail=typeof value==='number'&&value<passMark(cls);
-            return '<td class="'+(fail?'ctl-fail ':'')+extra+'">'+gradeText(value)+'</td>';
+            return '<td class="numericGrade '+(fail?'ctl-fail ':'')+extra+'">'+gradeText(value)+'</td>';
         };
         // خيارات العرض منفصلة تماماً عن محرك القرار، والسعي والمجموع المعتمد.
         function decisionGradeMarkup(row,mode) {
@@ -6456,7 +6530,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             if(row.byGrace && row.effective===passMark(cls)){
                 const mode=controlDecisionDisplay();
                 if(mode==='after')return gradeCell(row.effective,cls);
-                return '<td class="ctl-fail">'+decisionGradeMarkup(row,mode)+'</td>';
+                return '<td class="numericGrade ctl-fail">'+decisionGradeMarkup(row,mode)+'</td>';
             }
             return gradeCell(row.effective,cls);
         }
@@ -6616,7 +6690,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             const orderedSubjects=subjectsForClass(cls);
             const rowHeads=orderedSubjects.map(sub=>'<th class="ctl-vertical"><span>'+html(subjectLabel(sub,cls))+'</span></th>').join('');
             return '<table class="ctl-grid"><colgroup><col style="width:4%"><col style="width:7%"><col style="width:20%">'+orderedSubjects.map(()=>'<col style="width:'+(portrait?4:4.6)+'%">').join('')+'<col style="width:6%"><col style="width:12%"><col></colgroup><thead><tr><th rowspan="2">ت</th><th rowspan="2">رقم القيد</th><th rowspan="2">اسم التلميذ</th>'+rowHeads.replaceAll('<th class="ctl-vertical">','<th rowspan="2" class="ctl-vertical">')+'<th colspan="2">المجموع</th><th rowspan="2">النتيجة</th></tr><tr><th>رقماً</th><th>كتابةً</th></tr></thead><tbody>'+
-                evals.map((e,i)=>'<tr><td>'+toArabicDigits(allNames.indexOf(names[i])+1)+'</td><td>'+registrationUI(cls,names[i])+'</td><td class="ctl-name">'+html(names[i])+'</td>'+orderedSubjects.map(sub=>resultCell(e.rows.find(row=>row.sub===sub),cls)).join('')+'<td>'+gradeText(e.total)+'</td><td>'+html(arabicNumberWords(e.total))+'</td><td class="ctl-result">'+html(e.result)+'</td></tr>').join('')+'</tbody></table>';
+                evals.map((e,i)=>'<tr><td>'+toArabicDigits(allNames.indexOf(names[i])+1)+'</td><td>'+registrationUI(cls,names[i])+'</td><td class="ctl-name">'+html(names[i])+'</td>'+orderedSubjects.map(sub=>resultCell(e.rows.find(row=>row.sub===sub),cls)).join('')+'<td class="numericGrade">'+gradeText(e.total)+'</td><td>'+html(arabicNumberWords(e.total))+'</td><td class="ctl-result">'+html(e.result)+'</td></tr>').join('')+'</tbody></table>';
         }
         function ctlIndividualRecord(cls,student,year,index,policy) {
             const first=evaluateControlStudent(cls,student,'first',policy), second=evaluateControlStudent(cls,student,'second',policy);
@@ -6632,7 +6706,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             return '<article class="ctl-sheet ctl-portrait ctl-individual">'+ctlHeader(cls,year,'سجل درجات '+cls)+
                 '<div class="ctl-student-meta"><div>درجة النجاح الكبرى: '+gradeMax(cls)+'<br>درجة النجاح الصغرى: '+passMark(cls)+'</div><div>التسلسل: '+toArabicDigits(index)+'<br>اسم التلميذ: '+html(student)+'<br>الصف والشعبة: '+html(cls)+'<br>رقم القيد: '+registrationUI(cls,student)+'</div></div>'+
                 '<table class="ctl-grid ctl-individual-grid"><colgroup><col style="width:22%">'+heads.map(()=>'<col>').join('')+'</colgroup><thead><tr><th rowspan="2">المواد الدراسية</th><th colspan="3">النصف الأول</th><th rowspan="2" class="ctl-vertical"><span>'+heads[3]+'</span></th><th rowspan="2" class="ctl-vertical"><span>'+heads[4]+'</span></th><th colspan="3">النصف الثاني</th>'+heads.slice(8).map(x=>'<th rowspan="2" class="ctl-vertical"><span>'+x+'</span></th>').join('')+'</tr><tr>'+[...heads.slice(0,3),...heads.slice(5,8)].map(x=>'<th class="ctl-vertical"><span>'+x+'</span></th>').join('')+'</tr></thead><tbody>'+rows+
-                '<tr><th>المجموع</th><td colspan="9"></td><td>'+gradeText(annual.total)+'</td><td></td><td>'+gradeText(first.total)+'</td><td></td><td>'+gradeText(result.total)+'</td></tr></tbody></table>'+
+                '<tr><th>المجموع</th><td colspan="9"></td><td class="numericGrade">'+gradeText(annual.total)+'</td><td></td><td class="numericGrade">'+gradeText(first.total)+'</td><td></td><td class="numericGrade">'+gradeText(result.total)+'</td></tr></tbody></table>'+
                 '<p class="ctl-summary">النتيجة: <strong>'+html(result.result)+'</strong> — المجموع: '+gradeText(result.total)+' '+html(arabicNumberWords(result.total))+'</p>'+
                 decisionUI(cls,student,'first',first)+resetDecisionUI(cls,student,'first')+ctlFooter(cls,index,(classStudentsMap[cls]||[]).length)+'</article>';
         }
@@ -6651,7 +6725,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 const portrait=kind==='register', actual=stage;
                 const evals=list.map(name=>evaluateControlStudent(cls,name,actual,policy));
                 const requestedRows=Number(ctlUI('controlRows').value);
-                const per=Math.max(5,Math.min(kind==='control'?24:36,Number.isFinite(requestedRows)&&requestedRows>0?Math.floor(requestedRows):24));
+                const per=Math.max(5,Math.min(kind==='control'?Math.min(24,Math.floor(335/fontPrefs('report'))):Math.min(36,Math.floor(505/fontPrefs('report'))),Number.isFinite(requestedRows)&&requestedRows>0?Math.floor(requestedRows):24));
                 const pages=Math.ceil(list.length/per);
                 const signaturePlacement=kind==='control'?controlSignaturePlacement():'none';
                 const allEvals=allNames.filter(name=>stage!=='second'||evaluateControlStudent(cls,name,'first',policy).status==='مكمل').map(n=>evaluateControlStudent(cls,n,actual,policy));
@@ -6719,7 +6793,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
         window.generateStudentReport = function() {
             if (!canViewReports() && !(isStudent() && studentAccessMeta)) return;
             const studentOnly = isStudent();
-            if(!studentOnly)syncControlPrintOptions();
+            if(!studentOnly){fontPrefs('report');syncControlPrintOptions();}
             const displayMode=studentOnly?'both':controlDecisionDisplay();
             const mode = studentOnly ? 'single' : document.getElementById('reportPrintMode').value;
             const selectedClass = studentOnly ? studentAccessMeta.cls : document.getElementById('reportClassFilter').value;
@@ -6775,7 +6849,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
             const gradeFinal=(r,css)=>{
                 if(r.invalid)return '<td class="ctl-fail '+css+'">راجع الدرجة</td>';
                 if(r.specialStatus)return '<td class="'+css+'">'+html(r.specialStatus)+'</td>';
-                if(r.byGrace)return '<td class="'+css+'">'+decisionGradeMarkup(r,displayMode)+'</td>';
+                if(r.byGrace)return '<td class="numericGrade '+css+'">'+decisionGradeMarkup(r,displayMode)+'</td>';
                 return gradeCell(r.effective,cls,css);
             };
             const vertical=(label,css,span=1)=>'<th rowspan="'+span+'" class="report-v '+css+'"><span>'+html(label)+'</span></th>';
@@ -6811,7 +6885,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                     (eligible?gradeFinal(last,'rep-final'):'<td class="rep-final"></td>')+
                     '<td class="report-notes">'+html(note)+'</td></tr>';
             }).join('');
-            const totals='<tr class="report-total"><th scope="row">المجموع</th><td colspan="9"></td><td>'+gradeText(annual.total)+'</td><td></td><td>'+gradeText(first.total)+'</td><td></td><td>'+gradeText(retakeApplicable?second.total:null)+'</td><td></td></tr>';
+            const totals='<tr class="report-total"><th scope="row">المجموع</th><td colspan="9"></td><td class="numericGrade">'+gradeText(annual.total)+'</td><td></td><td class="numericGrade">'+gradeText(first.total)+'</td><td></td><td class="numericGrade">'+gradeText(retakeApplicable?second.total:null)+'</td><td></td></tr>';
             const summary=(label,e)=>'<p><strong>'+label+': '+html(e.result)+'</strong>'+(e.total!==null?' — المجموع: '+gradeText(e.total)+' ('+html(arabicNumberWords(e.total))+') — المعدل: '+gradeText(e.average):'')+'</p>';
             const identity='<div class="report-meta"><div class="report-identity">'+(studentOnly?'':'التسلسل: '+toArabicDigits(index)+'<br>')+
                 '<strong>اسم الطالب: '+html(student)+'</strong><br>الصف والشعبة: '+html(cls)+
@@ -6917,7 +6991,7 @@ body.entry-register-print #entryPrintArea{display:block!important;page:entry-reg
                 location.reload(); return;
             }
             if (!user) {
-                sessionAssignments=[];sessionUser = null; sessionRole = null; sessionSubject = null; sessionSubjectKey = null; sessionClassKey = null; sessionClass = null; sessionStudentId = null; studentAccessMeta = null;
+                document.getElementById('readAudit')?.close?.();sessionAssignments=[];sessionUser = null; sessionRole = null; sessionSubject = null; sessionSubjectKey = null; sessionClassKey = null; sessionClass = null; sessionStudentId = null; studentAccessMeta = null;
                 appEl.hidden = true; gate.hidden = false;
                 document.getElementById('loginButton').disabled = false;
                 if(schoolUI('loginStatus').textContent==='جاري التحقق من جلسة الدخول…')loginStatus('');
@@ -9536,7 +9610,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
         /* Independent accounts and configurable curricula — test project. */
         const vocationalBranches={"الصناعي": ["الكهرباء", "النجارة", "الطباعة", "الميكانيك", "الاجهزة الطبية", "المكننة الزراعية", "تكنولوجيا السباكة", "تكنولوجيا الاعلام", "الصناعات الغذائية", "الالكترونيك والسيطرة", "صيانة منظومات الليزر", "اللحام وتشكيل المعادن", "توليد الطاقة الكهربائية ونقلها", "البناء", "النسيج", "المساحة", "السيارات", "الاتصالات", "الخزف والزجاج", "تكنولوجيا صناعية", "تكييف الهواء والتثليج", "معالجة المياه وشبكاته", "ميكاترونكس السيارات", "الصناعات البتروكيمياوية", "صيانة المصاعد الكهربائية", "تكرير النفط ومعالجة الغاز"], "الحاسوب وتقنية المعلومات": ["تجميع وصيانة الحاسوب", "شبكات الحاسوب", "اجهزة الهاتف والحاسوب المحمولة", "الادارة الالكترونية", "الامن السيبراني"], "التجاري": ["المحاسبة", "الادارة"], "الفنون التطبيقية": ["فن التربية الاسرية", "فن الديكور"], "السياحة والفندقة": ["السياحة", "فن الضيافة وانتاج الاطعمة", "الاسكان الفندقي"], "الزراعي": ["الفرع الزراعي"], "العلوم الرياضية": ["العلوم الرياضية"]};
         const vocationalCurricula={"الكهرباء": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"]], "النجارة": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"]], "الميكانيك": [["الطبيعيات", "اللغة العربية", "التدريب العملي", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "الرسم الصناعي", "التدريب العملي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "الرسم الصناعي", "اللغة الانكليزية", "العلوم الصناعية", "التدريب العملي"]], "الاجهزة الطبية": [["العلوم الصناعية", "الطبيعيات", "التدريب العملي", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "الرسم الصناعي"], ["العلوم الصناعية", "الرسم الصناعي", "التدريب العملي", "الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات"], ["العلوم الصناعية", "الرسم الصناعي", "التدريب العملي", "الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية"]], "تكنولوجيا السباكة": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["العلوم الصناعية", "الرسم الصناعي", "الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "التدريب العملي", "الرياضيات"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية", "الرسم الصناعي", "التدريب العملي"]], "الالكترونيك والسيطرة": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "التدريب العملي", "العلوم الصناعية", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "التدريب العملي", "الرسم الصناعي", "العلوم الصناعية"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "التدريب العملي", "العلوم الصناعية", "الرسم الصناعي"]], "صيانة منظومات الليزر": [["العلوم الصناعية", "الطبيعيات", "التدربب العملي", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "الرسم الصناعي"], ["الطبيعيات", "الرسم الصناعي", "التدريب العملي", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية"], ["الطبيعيات", "الرسم الصناعي", "التدريب العملي", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية"]], "توليد الطاقة الكهربائية ونقلها": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"]], "البناء": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "التدريب العملي", "الرياضيات", "العلوم الصناعية", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "التدريب العملي", "العلوم الصناعية", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "التدريب العملي", "اللغة الانكليزية", "العلوم الصناعية", "الرسم الصناعي"]], "السيارات": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["العلوم الصناعية", "الرسم الصناعي", "التدريب العملي", "الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية"]], "الاتصالات": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"]], "تكنولوجيا صناعية": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "التدريب العملي", "العلوم الصناعية", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "التدريب العملي", "العلوم الصناعية", "الرسم الصناعي"], ["الطبيعيات", "الرسم الصناعي", "التدريب العملي", "الرياضيات", "اللغة العربية", "اللغة الانكليزية", "العلوم الصناعية"]], "معالجة المياه وشبكاته": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "الرسم الصناعي", "العلوم الصناعية", "التدريب العملي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "الرسم الصناعي", "العلوم الصناعية", "التدريب العملي"], ["العلوم الصناعية", "اللغة العربية", "التدريب العملي", "الطبيعيات", "الرياضيات", "الرسم الصناعي", "اللغة الانكليزية"]], "الصناعات البتروكيمياوية": [["الطبيعيات", "اللغة العربية", "العلوم الصناعية", "اللغة الانكليزية", "الرياضيات", "التدريب العملي", "الرسم الصناعي"], ["الرسم الصناعي", "الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "التدريب العملي", "العلوم الصناعية", "الرياضيات"], ["العلوم الصناعية", "الرسم الصناعي", "الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "التدريب العملي"]], "تكرير النفط ومعالجة الغاز": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الهندسي والصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "التدريب العملي", "الرسم الصناعي", "العلوم الصناعية"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "الرسم الصناعي", "العلوم الصناعية", "التدريب العملي"]], "الفرع الزراعي": [["اللغة العربية", "المشاتل ونباتات الزينة", "تربية الحيوان", "تربية النحل", "مبادئ انتاج المحاصيل الحقلية", "مكننة زراعية", "الرياضيات"], ["تربية الاسماك", "محاصيل الخضر والزراعة المحمية", "اللغة العربية", "الاقتصاد الزراعي", "التربة والري", "الصناعات الغذائية", "مكننة زراعية", "الرياضيات", "اللغة الانكليزية", "انتاج المحاصيل الحقلية"], ["تربية الدواجن", "اللغة الانكليزية", "انتاج الفاكهة", "صناعة الالبان", "محاصيل حقلية", "وقاية مزروعات", "الرياضيات"]], "المحاسبة": [["اللغة العربية", "الرياضيات", "القانون التجاري", "اللغة الانكليزية", "مبادئ الاحصاء", "مبادئ المحاسبة", "مبادئ الادارة", "مبادئ التسويق", "مبادئ المالية والمصرفية", "تطبيقات الحاسوب"], ["اللغة العربية", "المحاسبة المتوسطة", "النظام المحاسبي الموحد", "الرياضيات المالية", "اللغة الانكليزية", "الاقتصاد الجزئي", "مبادئ محاسبة التكاليف", "تدقيق ورقابة مالية", "المحاسبة الحكومية", "تطبيقات الحاسوب"], ["مبادئ الاقتصاد الكلي", "اللغة العربية", "اللغة الانكليزية", "المحاسبة الادارية", "محاسبة الشركات", "محاسبة المنشات المالية", "محاسبة التكاليف"]], "الادارة": [["اللغة العربية", "الرياضيات", "القانون التجاري", "اللغة الانكليزية", "مبادئ الاحصاء", "مبادئ المحاسبة", "مبادئ الادارة", "مبادئ التسويق", "مبادئ المالية والمصرفية", "تطبيقات الحاسوب"], ["اللغة العربية", "المحاسبة المتوسطة", "الرياضيات المالية", "اللغة الانكليزية", "الاقتصاد الجزئي", "مبادئ محاسبة التكاليف", "الأساسيات في الادارة الحديثة", "ادارة المنشأت المالية", "تطبيقات الحاسوب", "تقنيات التسويق"], ["مبادئ الاقتصاد الكلي", "ادارة الموارد البشرية", "اللغة العربية", "المحاسبة الادارية", "الادارة المالية", "اللغة الانكليزية", "ادارة الانتاج والعمليات"]], "فن الضيافة وانتاج الاطعمة": [["اللغة العربية", "مبادئ السياحة والفندقة", "المهارات العملية", "اللغة الانكليزية"], ["اللغة العربية", "التغذية", "اللغة الانكليزية", "مهارات عملية", "انتاج الاطعمة", "فن الضيافة", "العلاقات العامة", "المحاسبة الفندقية"], ["ادارة السفر والحجز الالكتروني", "السياحة المستدامة", "اللغة العربية", "اللغة الانكليزية", "المهارات العملية", "منهاج اليونسكو (TVET)", "المحاسبة الفندقية", "انتاج الاطعمة", "تغذية"]], "الاسكان الفندقي": [["اللغة العربية", "المهارات العملية", "مبادئ السياحة", "اللغة الانكليزية"], ["اللغة العربية", "التدبير الفندقي", "المكتب الامامي", "معالم واثار العراق", "العلاقات العامة", "المحاسبة الفندقية", "اللغة الانكليزية"], ["اللغة الانكليزية", "ادارة السفر والحجز الالكتروني", "اللغة العربية", "الارشاد السياحي", "التخطيط السياحي", "التدبير الفندقي", "المحاسبة الفندقية", "مهارات عملية"]], "فن التربية الاسرية": [["الاشغال اليدوية", "اسس التصميم", "التخطيط والالوان", "اللغة العربية", "اللغة الانكليزية", "التغذية", "فن التفصيل والخياطة /ملابس الأطفال", "الرياضيات"], ["التغذية", "الرياضيات", "اللغة العربية", "اللغة الانكليزية", "الاشغال اليدوية", "تربية الطفل والعلاقات الأسرية", "فن التفصيل والخياطة/ملابس نسائية"], ["التغذية", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "تربية الطفل والعلاقات الاسرية", "فن الاناقة والازياء", "فن التفصيل والخياطة/ الملابس الرجالية"]], "فن الديكور": [["اسس التصميم", "اللغة الانكليزية", "التخطيط والالوان", "اللغة العربية", "الرسم الصناعي والهندسي", "الأشغال اليدوية", "الرياضيات", "فن تصميم ديكور المنزل"], ["اللغة العربية", "اللغة الانكليزية", "تقنيات الديكور", "المنظور", "الرياضيات", "الاشغال اليدوية", "الخامات والمواد"], ["اللغة العربية", "اللغة الانكليزية", "اخراج واظهار", "تقنيات الديكور", "صناعة الاثاث", "مكملات الديكور", "الرياضيات"]], "تجميع وصيانة الحاسوب": [["تطبيقات الحاسوب", "اساسيات الكهرباء والالكترونيك", "مبادئ الاتصال والشبكات", "تجميع الحاسوب", "الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "المبادئ الاساسية للحاسوب"], ["التصميم المنطقي", "الطبيعيات", "اللغة العربية", "الرياضيات", "صيانة الحاسوب", "شبكات الحاسوب", "تطبيقات الحاسوب", "اللغة الانكليزية"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "المعالجات الدقيقة", "صيانة الحاسوب", "مختبر وشبكات الانترنت", "اللغة الانكليزية"]], "شبكات الحاسوب": [["المبادئ الاساسية", "الاساسيات الكهرباء والاكترونيك", "تجميع الحاسوب", "مبادئ الاتصالات والشبكات", "الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "تطبيقات الحاسوب"], ["التصميم المنطقي", "الطبيعيات", "اللغة العربية", "الرياضيات", "شبكات الحاسوب", "صيانة الحاسوب", "تطبيقات الحاسوب", "اللغة الانكليزية"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "المعالجات الدقيقة", "تطبيقات الاتصالات(العملي)", "شبكات الحاسوب", "اللغة الانكليزية", "الاتصالات (نظري)"]], "اجهزة الهاتف والحاسوب المحمولة": [["المبادئ الاساسية", "الاساسيات الكهرباء والالكترونيك", "مبادئ الاتصالات والشبكات", "الطبيعيات", "اللغة العربية", "تجميع الحاسوب", "اللغة الانكليزية", "الرياضيات", "تطبيقات الحاسوب"], ["التصميم المنطقي", "الطبيعيات", "اللغة العربية", "الشبكات اللاسلكية", "الرياضيات", "تقنيات الأجهزة الخلوية", "تطبيقات الحاسوب", "الحوسبة المتنقلة", "اللغة الانكليزية"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "الشبكات المتحسسة اللاسلكية", "صيانة الاجهزة الخلوية", "تكنولوجيا المحمول والاجهزة اللوحية", "اللغة الانكليزية"]], "الامن السيبراني": [["اللغة العربية", "الطبيعيات", "تطبيقات الحاسوب", "اساسيات الكهرباء والالكترونيك", "المبادئ الاساسية للحاسوب", "تجميع الحاسوب", "مبادئ الاتصالات والشبكات", "رياضيات", "اللغة الانكليزية"], ["اللغة العربية", "الطبيعيات", "رياضيات", "اللغة الانكليزية", "امن الشبكات", "حماية انظمة التشغيل", "اساسيات الامن السيبراني"], []], "العلوم الرياضية": [["اللغة العربية", "التدريب الرياضي", "التطبيقات العملية", "اللغة الانكليزية", "بايوميكانيك", "التعلم الحركي", "تطبيقات الحاسوب", "رياضيات"], ["اللغة العربية", "اللغة الانكليزية", "التدريب الرياضي", "بايوميكانيك", "التعلم الحركي", "التطبيقات العملية", "تطبيقات الحاسوب", "رياضيات", "طبيعيات"], []], "المكننة الزراعية": [["التدريب العملي", "الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "الرسم الصناعي", "العلوم الصناعي"], ["التدريب العملي", "الرسم الصناعي", "الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "الرسم الصناعي", "التدريب العملي", "العلوم الصناعية"]], "تكنولوجيا الاعلام": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الهندسي والصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"]], "الصناعات الغذائية": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"]], "اللحام وتشكيل المعادن": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"]], "النسيج": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"]], "المساحة": [["اللغة العربية", "التدريب العملي", "العلوم الصناعية", "الرسم الهندسي والصناعي", "اللغة الانكليزية", "طبيعيات", "رياضيات"], ["اللغة العربية", "رياضيات", "طبيعيات", "علوم", "رسم", "التدريب العملي", "اللغة الانكليزية"], ["اللغة العربية", "رياضيات", "طبيعيات", "اللغة الانكليزية", "التدريب العملي", "العلوم الصناعية", "الرسم الصناعي"]], "الخزف والزجاج": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["العلوم الصناعية", "الرسم الصناعي", "التدريب العملي", "الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات"], ["العلوم الصناعية", "الرسم الصناعي", "التدريب العملي", "الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية"]], "تكييف الهواء والتثليج": [["التدريب العملي", "الطبيعيات", "اللغة العربية", "العلوم الصناعية", "اللغة الانكليزية", "الرياضيات", "الرسم الصناعي"], ["العلوم الصناعية", "الرسم الصناعي", "التدريب العملي", "الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي", "اللغة الانكليزية"]], "ميكاترونكس السيارات": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "الرسم الصناعي", "التدريب العملي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "التدريب العملي", "الرسم الصناعي", "العلوم الصناعية"]], "صيانة المصاعد الكهربائية": [["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"], ["الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية", "العلوم الصناعية", "التدريب العملي", "الرسم الصناعي"]], "الطباعة": [["العلوم الصناعية", "الطبيعيات", "التدريب العملي", "اللغة العربية", "اللغة الانكليزية", "الرياضيات", "الرسم الصناعي"], ["العلوم الصناعية", "الرسم الصناعي", "التدريب العملي", "الطبيعيات", "اللغة العربية", "اللغة الانكليزية", "الرياضيات"], ["العلوم الصناعية", "الرسم الصناعي", "التدريب العملي", "الطبيعيات", "اللغة العربية", "الرياضيات", "اللغة الانكليزية"]]};
-        function visibleClasses(){return classesList.filter(c=>!(schoolConfig?.classArchived||[]).includes(keyForClass(c)));}
+        function visibleClasses(){return sortedClasses(classesList.filter(c=>!(schoolConfig?.classArchived||[]).includes(keyForClass(c))));}
         function subjectsForClass(cls){
           const ids=schoolConfig?.classSubjects?.[keyForClass(cls)];
           return ids ? subjectKeys.filter(k=>ids.includes(k)).map(subjectForKey) : [...subjects];
@@ -10152,6 +10226,7 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
         });
         document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.hidden=true;});
         document.addEventListener('keydown',e=>{
+            if(document.getElementById('readAudit')?.open)return;
           if(!loggedIn()||isReadOnly()||schoolUI('tab-entry').classList.contains('hidden'))return;
           const inside=gridBody.contains(document.activeElement)||selectedGradeCells.size||selectedStudentIndices.size;
           if(!inside)return;
@@ -10163,7 +10238,257 @@ window.showMyLinkQR=()=>{if(isTeacher())try{openLinkQR(buildDirectAccessLink(sch
           }
         },true);
 
-        window.onload = initializeLogin;
+        window.openReadAudit=function(){
+          const view=currentView(),uid=sessionUser?.uid;
+          if(!matrixAuthAllowed(view))return alert('انتظر اكتمال تحميل السجل وتحقق من صلاحية الدخول.');
+          const $=id=>document.getElementById('ra'+id),d=document.getElementById('readAudit'),syn=window.speechSynthesis;
+          const rows=[...document.querySelectorAll('#tableBody tr')],names=[...(classStudentsMap[view.cls]||[])];
+          if(!names.length||rows.length!==names.length||!rows.every(r=>r.querySelector('.calc-m1')))return alert('لا يوجد سجل جاهز للقراءة.');
+          const labels=matrixSpecs().map(x=>x.label);
+          const columns=[0,1,2,'calc-m1',3,4,5,6,'calc-m2','calc-annual',7,'calc-final','entry-second-exam','entry-second-final'];
+          const heads=columns.map(x=>typeof x==='number'?labels[x]:({'calc-m1':'معدل الفصل الأول','calc-m2':'معدل الفصل الثاني','calc-annual':'السعي السنوي','calc-final':'نهائية الدور الأول','entry-second-exam':'امتحان الدور الثاني','entry-second-final':'نهائية الدور الثاني'})[x]);
+          const cell=(r,c)=>rows[r].querySelector(typeof columns[c]==='number'?'[data-grade-index="'+columns[c]+'"] input':'.'+columns[c]);
+          function grade(el){return matrixDigits(el.value??el.textContent).trim()||'فارغ'}
+          const valid=()=>matrixAuthAllowed(currentView())&&uid===sessionUser?.uid&&same(view,currentView())&&same(names,classStudentsMap[view.cls])&&rows.every(r=>r.isConnected)&&!document.getElementById('tab-entry').classList.contains('hidden');
+          $('Scope').textContent=[view.cls,view.sub,view.year].join('  •  ');
+          $('Col').replaceChildren(...heads.map((h,i)=>new Option(h,i)));
+          $('First').replaceChildren(...names.map((_,i)=>new Option(toArabicDigits(i+1),i)));
+          $('Mode').selectedIndex=0;
+          let list=[],pos=0,playing=false,ticket=0,timer,watch,voices=[],utter,ended=false;
+          const flags=new Map(),supported=syn&&window.SpeechSynthesisUtterance;
+          function voicesReady(){
+            const old=$('Voice').value;
+            voices=supported?syn.getVoices().filter(v=>/^ar([-_]|$)/i.test(v.lang)&&v.localService):[];
+            $('Voice').replaceChildren(...voices.map(v=>new Option(v.name,v.voiceURI)));
+            if(voices.some(v=>v.voiceURI===old))$('Voice').value=old;
+            if(!voices.length)$('Voice').add(new Option('غير متوفر',''));
+            $('Go').disabled=$('Again').disabled=!voices.length;
+            $('Msg').textContent=voices.length?'':'لم يُعثر على صوت عربي محلي. ثبّت صوتاً عربياً في إعدادات الجهاز ثم أعد فتح النافذة. يمكنك المراجعة بصرياً الآن.';
+          }
+          function stop(){
+            ticket++;clearTimeout(timer);clearTimeout(watch);
+            if(utter){utter.onend=utter.onerror=null;utter=null;syn.cancel()}
+            playing=false;$('Pause').disabled=true;
+          }
+          function draw(){
+            const {r,c,el}=list[pos];
+            $('Line').textContent='التسلسل '+toArabicDigits(r+1)+' • '+heads[c];
+            $('Value').textContent=toArabicDigits(grade(el));
+            $('Count').textContent=toArabicDigits(pos+1)+' من '+toArabicDigits(list.length);
+            $('Bar').max=list.length;$('Bar').value=pos+1;
+            $('Mark').textContent=flags.has(el)?'إلغاء العلامة':'تحديد للمراجعة';
+            $('Back').disabled=!pos;$('Next').disabled=pos===list.length-1;
+            $('Go').textContent=ended?'من البداية':pos?'استئناف':'بدء القراءة';
+            $('Go').disabled=playing||!voices.length;$('Pause').disabled=!playing;
+          }
+          function reset(){
+            stop();ended=false;pos=0;
+            const one=$('Mode').selectedIndex===1,start=+$('First').value;
+            $('Label').hidden=one;
+            list=(one?columns.map((_,c)=>[start,c]):rows.slice(start).map((_,i)=>[start+i,+$('Col').value])).map(([r,c])=>({r,c,el:cell(r,c)}));
+            if(list.some(x=>!x.el)){d.close();return alert('حدّث السجل ثم أعد المحاولة.')}
+            if(voices.length)$('Msg').textContent='';
+            draw()
+          }
+          function jump(el){
+            if(!valid())return d.close();
+            d.close();el.scrollIntoView({block:'center',inline:'center'});
+            if(el.tagName==='INPUT')el.focus({preventScroll:true});
+            el.animate?.([{outline:'4px solid #ed8400'},{outline:'3px solid transparent'}],2400);
+          }
+          function speak(single=false){
+            stop();
+            if(!valid()||!d.open)return d.close();
+            const voice=voices[$('Voice').selectedIndex];if(!voice)return voicesReady();
+            playing=true;ended=false;draw();$('Msg').textContent='';
+            const id=ticket,{r,c,el}=list[pos],value=grade(el);
+            const text=$('Mode').selectedIndex?heads[c]:'التسلسل '+(r+1);
+            const u=utter=new SpeechSynthesisUtterance(text+'، '+(value==='فارغ'?'خانة فارغة':value==='غائب'?'غائب':'الدرجة '+value));
+            u.voice=voice;u.lang=voice.lang;u.rate=+$('Rate').value;
+            function fail(){if(id!==ticket)return;stop();draw();$('Msg').textContent='تعذّر تشغيل الصوت. جرّب صوتاً عربياً محلياً آخر أو أعد المحاولة.'}
+            u.onerror=fail;watch=setTimeout(fail,20000);
+            u.onend=()=>{
+              if(id!==ticket)return;clearTimeout(watch);utter=null;
+              if(single||pos===list.length-1){stop();ended=!single;draw();$('Msg').textContent=ended?'اكتملت القراءة. راجع الخانات المحددة.':'';return}
+              timer=setTimeout(()=>{if(ticket===id){pos++;speak()}},650);
+            };
+            try{syn.speak(u)}catch{fail()}
+          }
+          $('Mark').onclick=()=>{
+            const {r,c,el}=list[pos];
+            if(flags.has(el))flags.delete(el);else flags.set(el,'ت '+(r+1)+' • '+heads[c]);
+            $('Flags').replaceChildren(...Array.from(flags,([e,label])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>jump(e);return b}));
+            draw()
+          };
+          $('Jump').onclick=()=>jump(list[pos].el);
+          $('Go').onclick=()=>{if(ended)pos=0;speak()};
+          $('Pause').onclick=()=>{stop();draw();$('Go').textContent='استئناف'};
+          $('Again').onclick=()=>speak(!playing);
+          function move(delta){const resume=playing;stop();ended=false;pos=Math.min(list.length-1,Math.max(0,pos+delta));draw();if(resume)speak()}
+          $('Next').onclick=()=>move(1);$('Back').onclick=()=>move(-1);
+          for(const i of ['Mode','Col','First'])$(i).onchange=reset;
+          $('Rate').onchange=$('Voice').onchange=()=>{if(playing)speak()};
+          $('Close').onclick=()=>d.close();
+          const visibility=()=>{if(document.hidden&&playing)$('Pause').click()};
+          document.addEventListener('visibilitychange',visibility);
+          syn?.addEventListener('voiceschanged',voicesReady);
+          const check=setInterval(()=>{if(!valid())d.close()},350);
+          d.onclose=()=>{
+            stop();clearInterval(check);syn?.removeEventListener('voiceschanged',voicesReady);
+            document.removeEventListener('visibilitychange',visibility);
+            for(const id of ['Flags','Scope','Line','Value','Count','First','Col'])$(id).replaceChildren();
+            d.querySelectorAll('button,select').forEach(x=>{x.onclick=x.onchange=null});d.onclose=null
+          };
+          d.showModal();voicesReady();reset();
+        };
+
+                function planSection(f,v){
+          const bad=msg=>{throw Error(msg)},cls=v.cls;
+          if(!isAdmin()||v.report||!baseline||!navigator.onLine||storageFailure||readPending().length)bad('أكمل المزامنة بحساب مدير المدرسة أولاً.');
+          if(!f||f.format!=='school-class-1'||f.year!==buildYearSafeKey(v.year)||!validateYear(v.year)||f.cls!==cls||!visibleClasses().includes(cls))bad('اختر الشعبة نفسها والعام نفسه في البرنامجين قبل الاستيراد.');
+          if(!['الخامس الابتدائي - أ','الخامس الابتدائي - ب','السادس الابتدائي - أ'].includes(cls))bad('هذه الشعبة خارج نطاق النقل.');
+          if(!f.school||matrixNameKey(f.school)!==matrixNameKey(schoolConfig.name))bad('اسم المدرسة في ملف النقل لا يطابق اسم المدرسة المستقبلة. تحقق من المدرستين قبل النقل.');
+          const {names,subs,rows}=f;
+          if(![names,subs,rows].every(Array.isArray)||!names.length||names.length>500||!subs.length||subs.length!==rows.length||subs.length>24)bad('ملف غير مكتمل.');
+          const norm=s=>s.trim().replace(/\s+/g,' ').replace(/[أإآ]/g,'ا').replace(/ـ/g,'');
+          for(const a of [names,subs])if(a.some(s=>typeof s!=='string'||!s.trim()||s.length>150||/[<>\x00-\x1f]/.test(s)||s in Object.prototype)||new Set(a.map(norm)).size!==a.length)bad('اسم مكرر أو غير صالح. راجع الأسماء والمواد.');
+          const alias=s=>norm(s).replace(/^الرياضيات الحديثة$/,'الرياضيات').replace(/^التربية الفنية والنشيد$/,'التربية الفنية').replace(/^اللغة الانجليزية$/,'اللغة الانكليزية');
+          const active=subjectsForClass(cls);
+          const mapped=subs.map(s=>{
+            if(active.includes(s))return s;
+            const opts=active.filter(a=>alias(a)===alias(s));
+            if(opts.length!==1)bad('راجع مواد الصف. لا توجد مطابقة وحيدة لمادة '+s);
+            return opts[0]
+          });
+          if(new Set(mapped).size!==mapped.length)bad('مادتان تقابلان المادة نفسها.');
+          let count=0;
+          const records=mapped.map((sub,i)=>{
+            if(!Array.isArray(rows[i])||rows[i].length!==names.length)bad('عدد الصفوف غير مطابق.');
+            const grades={},controlData={};
+            names.forEach((name,j)=>{
+              const arr=rows[i][j];
+              if(!Array.isArray(arr)||arr.length!==9||!arr.every((x,k)=>x===''||typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=gradeMax(cls)||x==='غائب'||k<8&&['نقل','فصل'].includes(x)))bad('قيمة غير صالحة في '+sub+' عند التسلسل '+(j+1));
+              grades[name]=arr.slice(0,8);
+              if(arr[8]!=='')controlData[controlKey('second',cls,name,sub)]=arr[8];
+              count+=arr.filter(x=>x!=='').length;
+            });
+            return {sub,grades,controlData}
+          });
+          if(!count)bad('لا توجد درجات.');
+          return {records,count,names,cls,year:v.year,summary:[schoolConfig.name,cls,v.year,names.length+' تلميذاً، '+count+' خانة مسجلة',...mapped.map((s,i)=>s===subs[i]?s:subs[i]+' ← '+s),'ينقل الأسماء ودرجات الأشهر والامتحانات فقط. لا ينقل الحسابات أو قرارات اللجنة.'].join('\n')}
+        }
+        async function saveSection(plan,v,uid){
+          const safe=()=>isAdmin()&&sessionUser.uid===uid&&same(currentView(),v)&&!storageFailure&&!readPending().length;
+          const {names,records,cls,year}=plan;
+          const refs=subjects.map(s=>schoolDoc('school_system_v12',cloudDocId(year,cls,s)));
+          if(!safe())throw Error('تغير الحساب أو السجل.');
+          await runTransaction(db,async tx=>{
+            const catalog=await tx.get(schoolRegistryRef(schoolId));
+            if(!catalog.exists()||catalog.data().name!==schoolConfig.name||catalog.data().enabled===false)throw Error('تحقق من المدرسة المستقبلة.');
+            const cfg=normalizeCatalog(catalog.data(),schoolId),c=keyForClass(cls);
+            if(cfg.classes[c]!==cls||cfg.classArchived?.includes(c)||records.some(r=>cfg.subjects[keyForSubject(r.sub)]!==r.sub||!(cfg.classSubjects?.[c]||cfg.subjectOrder).includes(keyForSubject(r.sub))))throw Error('تغيّرت مواد الشعبة. حدّث الصفحة وأعد المعاينة.');
+            const existing=await Promise.all(refs.map(r=>tx.get(r)));
+            if(!safe())throw Error('تغير الحساب أو السجل.');
+            const writes=[];
+            for(let j=0;j<refs.length;j++){
+              const old=existing[j].exists()?existing[j].data():{},sub=subjects[j],src=records.find(r=>r.sub===sub);
+              if(old.deletedStudents?.length||old.students?.length&&!same(old.students,names))throw Error('القائمة مختلفة أو تضم أسماء محذوفة. لم يتم النقل.');
+              if(!src)continue;
+              const grades={...old.grades},controlData={...old.controlData};
+              for(const n of Object.keys(grades))if(!names.includes(n))throw Error('درجات خارج قائمة الأسماء.');
+              for(const n of names){
+                const row=grades[n]??Array(8).fill('');
+                if(!Array.isArray(row)||row.length>8)throw Error('بنية درجات مختلفة.');
+                grades[n]=src.grades[n].map((value,k)=>{
+                  const prior=row[k]??'';
+                  if(prior!==''&&value!==''&&value!==prior)throw Error('تعارض في '+sub+' عند التسلسل '+(names.indexOf(n)+1)+'، الخانة '+(k+1)+'؛ لم يتم النقل.');
+                  return prior===''?value:prior
+                })
+              }
+              for(const [k,x] of Object.entries(src.controlData)){
+                if(controlData[k]!=null&&controlData[k]!==''&&controlData[k]!==x)throw Error('تعارض في الدور الثاني. أُلغي النقل.');
+                controlData[k]=x
+              }
+              writes.push([refs[j],{...old,students:names,grades,controlData,updatedAt:serverTimestamp()}])
+            }
+            if(writes.length!==records.length)throw Error('تغير فهرس المواد.');
+            for(const [ref,data] of writes)tx.set(ref,data)
+          });
+          writeGeneration++;fetchToken++;
+          if(!safe())return false;
+          const snapshots=await Promise.all(records.map(r=>getDocFromServer(refs[subjects.indexOf(r.sub)])));
+          return snapshots.every((s,i)=>{
+            const data=s.data(),src=records[i];
+            return same(data?.students,names)&&names.every(n=>src.grades[n].every((x,k)=>x===''||data.grades[n][k]===x))&&Object.entries(src.controlData).every(([k,x])=>data.controlData?.[k]===x)
+          })
+        }
+        window.importPrivateSection=async function(input){
+          const file=input.files[0];input.value='';if(!file||!isAdmin())return;
+          let saved=false;
+          try{
+            if(file.size>3000000)throw Error('حجم غير متوقع.');
+            const v=currentView(),uid=sessionUser.uid,plan=planSection(JSON.parse(await file.text()),v);
+            if(!same(v,currentView())||sessionUser.uid!==uid)return;
+            if(!confirm('معاينة النقل إلى المدرسة التالية\n'+plan.summary+'\n\nتأكد من المدرسة والشعبة. هل تريد ملء الخانات الفارغة في السحابة؟'))return;
+            const verified=await saveSection(plan,v,uid);saved=true;
+            if(!verified)throw Error('راجع السجل في السحابة.');
+            if(same(v,currentView())&&sessionUser?.uid===uid)await refreshViewFromCloud(v,true,true);
+            alert('تم التحقق من السحابة بعد النقل. '+plan.names.length+' تلميذاً • '+plan.count+' خانة مطابقة. افتح النتيجة الشاملة لتحديث جميع المواد وراجع السجل قبل الاعتماد.');
+          }catch(e){alert((saved?'راجع النقل. ':'تعذر إتمام النقل أو التحقق منه. ')+e.message)}
+        };
+        function prefGet(k,f){try{return localStorage.getItem('display-v2:'+schoolId+':'+k)||f}catch{return f}}
+        function prefSet(k,v){try{localStorage.setItem('display-v2:'+schoolId+':'+k,v)}catch{}}
+        function gradeDigits(sub){return prefGet('digits:'+keyForSubject(sub),'auto')}
+        function entryNum(v,sub=schoolUI('subjectSelect').value){
+          if(v==null)return '';
+          const mode=gradeDigits(sub);
+          return mode==='auto'?toArabicDigits(v):mode==='western'?normalizeWesternDigits(String(v)).replace(/٪/g,'%'):String(v).replace(/[0-9]/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]).replace(/%/g,'٪')
+        }
+        window.subjectDigits=function(v){prefSet('digits:'+keyForSubject(schoolUI('subjectSelect').value),v);renderTable()};
+        function fontPrefs(area,delta){
+          const entry=area==='entry',k=entry?'entry':schoolUI('controlDocKind').value,def=entry?18:14;
+          let n=+prefGet(k,def)||def;
+          if(delta!==undefined){n=delta===0?def:Math.min(30,Math.max(entry?12:10,n+delta));prefSet(k,n)}
+          const pt=Math.min(entry?12:13,Math.max(7,9+(n-def)*.38)).toFixed(1);
+          schoolUI(area+'Readout').textContent=n;
+          schoolUI(area+'Points').textContent='الطباعة '+pt+' نقطة';
+          const target=entry?schoolUI('protectedApp'):schoolUI('reportsContainer');
+          if(target?.style?.setProperty){target.style.setProperty('--'+area+'Grade',n+'px');target.style.setProperty('--'+area+'Pt',pt+'pt')}
+          if(entry)schoolUI('localDigits').value=gradeDigits(schoolUI('subjectSelect').value);
+          return n
+        }
+        window.scaleGrades=(k,d)=>{fontPrefs(k,d);if(k==='report')generateStudentReport()};
+        function sortedClasses(classes){
+          const dir=prefGet('sort','up')==='up'?1:-1;
+          const rank=c=>ordinal.indexOf(c.split(' ')[0]);
+          return [...classes].sort((a,b)=>dir*(rank(a)-rank(b))||a.localeCompare(b,'ar',{numeric:true}))
+        }
+        window.orderGrades=value=>{
+          prefSet('sort',value);
+          for(const id of ['classSectionSelect','reportClassFilter']){
+            const el=schoolUI(id),keep=el.value,opts=[...el.options];
+            for(const v of sortedClasses(opts.map(o=>o.value)))el.appendChild(opts.find(o=>o.value===v));
+            el.value=keep
+          }
+        };
+        let printingAll=false;
+        window.printAllGrades=async()=>{
+          if(!isAdmin())return;
+          const v=currentView(),uid=sessionUser.uid;
+          try{
+            await requireSyncedSchool();
+            const subjectsNow=subjectsForClass(v.cls);
+            const snaps=await Promise.all(subjectsNow.map(s=>getDocFromServer(schoolDoc('school_system_v12',cloudDocId(v.year,v.cls,s)))));
+            if(!isAdmin()||uid!==sessionUser.uid||!same(v,currentView())||readPending().length)throw Error('تغيّر السجل. أعد المحاولة.');
+            const docs=snaps.map(s=>s.exists()?s.data():{}),names=classStudentsMap[v.cls];
+            if(!names?.length||docs.some(s=>s.students?.length&&!same(s.students.filter(n=>!s.deletedStudents?.includes(n)),names)))throw Error('قوائم الأسماء غير متطابقة. راجع الشعبة قبل الطباعة.');
+            const area=schoolUI('entryPrintArea');
+            area.innerHTML=docs.map((data,i)=>entryPrintHTML(registerSnapshot(subjectsNow[i],data))).join('');
+            printingAll=true;document.body.classList.add('entry-register-print');window.print()
+          }catch(e){printingAll=false;alert('تعذرت طباعة الشعبة. '+e.message)}
+        };
+
+window.onload = initializeLogin;
     </script>
 </body>
 </html>
